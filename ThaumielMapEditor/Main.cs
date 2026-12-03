@@ -23,6 +23,7 @@ using ThaumielMapEditor.Events;
 using ThaumielMapEditor.API.Components.Tools;
 using ThaumielMapEditor.API.Binary;
 using ThaumielMapEditor.API.Components.Tools.Helpers;
+using ThaumielMapEditor.API.Serialization;
 
 namespace ThaumielMapEditor
 {
@@ -32,7 +33,7 @@ namespace ThaumielMapEditor
         public override string Name => "Thaumiel Map Editor";
         public override string Description => ":3";
         public override string Author => "Mr. Baguetter";
-        public override Version Version { get; } = new(0, 11, 0);
+        public override Version Version { get; } = new(0, 12, 0);
         public override Version RequiredApiVersion { get; } = LabApiProperties.CurrentVersion;
         public override LoadPriority Priority { get; } = LoadPriority.Medium;
         public string HarmonyId { get; private set; } = string.Empty;
@@ -46,8 +47,11 @@ namespace ThaumielMapEditor
         {
             Instance = this;
             
-            Loader.Init();
             BinaryTypeNames.Register(typeof(Permission), "Permission");
+            BinaryTypeNames.Register(typeof(BlockyPayload), "CodeExportPayload");
+            BinaryTypeNames.RegisterAlias(typeof(BlockyPayload), "Assets.Scripts.Networking.Blocky.CodeExportPayload");
+
+            Loader.Init();
 
             PlayerHandler.Register();
             ServerHandler.Register();

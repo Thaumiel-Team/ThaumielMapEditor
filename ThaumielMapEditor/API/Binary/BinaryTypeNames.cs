@@ -39,6 +39,13 @@ namespace ThaumielMapEditor.API.Binary
             MissCache.Clear();
         }
 
+        public static void RegisterAlias(Type type, string alias)
+        {
+            Registered[alias] = type;
+            ResolveCache.Clear();
+            MissCache.Clear();
+        }
+
         public static void Refresh()
         {
             lock (IndexLock)
@@ -183,13 +190,17 @@ namespace ThaumielMapEditor.API.Binary
             if (Registered.TryGetValue(key, out Type? reg))
                 return reg;
 
+            int dot = Math.Max(key.LastIndexOf('.'), key.LastIndexOf('+'));
+            string simple = dot < 0 ? key : key.Substring(dot + 1);
+
             Dictionary<string, List<Type>> index = GetIndex();
 
-            if (!index.TryGetValue(key, out var list))
+            if (!index.TryGetValue(key, out var list) && !index.TryGetValue(simple, out list))
             {
-                int dot = Math.Max(key.LastIndexOf('.'), key.LastIndexOf('+'));
-                if (dot < 0 || !index.TryGetValue(key.Substring(dot + 1), out list))
-                    return null;
+                if (dot >= 0 && Registered.TryGetValue(simple, out Type? alias))
+                    return alias;
+
+                return null;
             }
 
             if (list.Count > 1)
