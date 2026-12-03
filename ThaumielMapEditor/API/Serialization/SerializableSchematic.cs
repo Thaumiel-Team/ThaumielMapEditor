@@ -63,10 +63,16 @@ namespace ThaumielMapEditor.API.Serialization
         public IEnumerable<SerializableObject> GetObjects()
         {
             foreach (SerializableObject obj in Objects)
-                yield return obj;
+            {
+                if (obj is not null)
+                    yield return obj;
+            }
 
             foreach (SerializableObject obj in ServerSideObjects)
-                yield return obj;
+            {
+                if (obj is not null)
+                    yield return obj;
+            }
         }
 
         /// <summary>

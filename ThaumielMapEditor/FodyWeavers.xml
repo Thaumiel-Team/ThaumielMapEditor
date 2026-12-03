@@ -1,11 +1,12 @@
 ﻿<Weavers xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="FodyWeavers.xsd">
   <Costura>
     <IncludeAssemblies>
-      0Harmony
       LabApiExtensions
+      MessagePack
+      MessagePack.Annotations
+      Microsoft.NET.StringTools
+      System.Threading.Tasks.Extensions
       SecretLabNAudio.Core
-      NAudio
-      NAudio.Core
     </IncludeAssemblies>
   </Costura>
 </Weavers>

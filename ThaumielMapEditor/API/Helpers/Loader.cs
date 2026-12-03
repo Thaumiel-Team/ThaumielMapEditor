@@ -268,15 +268,49 @@ namespace ThaumielMapEditor.API.Helpers
         {
             try
             {
-                if (content is { Length: 0 })
+                content ??= File.ReadAllBytes(path);
+
+                if (content.Length == 0)
                     return null;
 
-                return content is null ? BinarySerializer.DeserializeFromFile<T>(path) : BinarySerializer.Deserialize<T>(content);
+                T? value = BinarySerializer.Deserialize<T>(content);
+                if (value != null && BinarySerializer.IsLegacyFormat(content))
+                    ConvertLegacyFile(path, value);
+
+                return value;
             }
             catch (Exception ex)
             {
                 LogManager.Warn($"Exception when trying to parse binary file '{path}'.\n\n{ex}");
                 return null;
+            }
+        }
+
+        private static void ConvertLegacyFile<T>(string path, T value) where T : class
+        {
+            string tempPath = path + ".converting";
+
+            try
+            {
+                BinarySerializer.SerializeToFile(tempPath, value);
+                File.Replace(tempPath, path, null);
+                LogManager.Debug($"Converted '{path}' to the new binary format");
+            }
+            catch (Exception ex)
+            {
+                LogManager.Warn($"Failed to convert '{path}' to the new binary format.\n\n{ex}");
+            }
+            finally
+            {
+                try
+                {
+                    if (File.Exists(tempPath))
+                        File.Delete(tempPath);
+                }
+                catch
+                {
+                    // Ignore temp cleanup failures.
+                }
             }
         }
 
@@ -459,7 +493,7 @@ namespace ThaumielMapEditor.API.Helpers
         }
 
         // Hopefuly this will stop clients from crashing when spawning large schematics.
-        private static async Task SpawnObjectsBatchedAsync(SerializableSchematic schematic, SchematicData schematicData, uint rootNetId, Action? onComplete = null)
+        private static async Task SpawnObjectsBatchedAsync(SerializableSchematic schematic, SchematicData schematicData, uint rootNetId, Action<SchematicData>? onComplete = null)
         {
             try
             {
@@ -516,11 +550,17 @@ namespace ThaumielMapEditor.API.Helpers
 
                     foreach (SerializableObject obj in schematic.ServerSideObjects)
                     {
+                        if (obj is null)
+                            continue;
+
                         CacheObject(obj, serverObjectsByParent, true);
                     }
 
                     foreach (SerializableObject obj in schematic.Objects)
                     {
+                        if (obj is null)
+                            continue;
+
                         CacheObject(obj, objectsByParent);
                     }
 
@@ -651,7 +691,7 @@ namespace ThaumielMapEditor.API.Helpers
                             finally
                             {
                                 completionTcs.TrySetResult(true);
-                                onComplete?.Invoke();
+                                onComplete?.Invoke(schematicData);
                             }
                         });
                     }
@@ -821,7 +861,7 @@ namespace ThaumielMapEditor.API.Helpers
         /// <param name="position">The world position at which to place the schematic.</param>
         /// <param name="onComplete">Invoked when the schematic is fully spawned.</param>
         /// <returns>A <see cref="SchematicData"/> instance representing the spawned schematic, or <see langword="null"/> if the schematic could not be loaded.</returns>
-        public static SchematicData? SpawnSchematicFromDirectory(string directory, string schematicName, Vector3 position, Action? onComplete = null)
+        public static SchematicData? SpawnSchematicFromDirectory(string directory, string schematicName, Vector3 position, Action<SchematicData>? onComplete = null)
         {
             SerializableSchematic? schematic = TryLoadSchematicFromDirectory(directory, schematicName);
             if (schematic == null)
@@ -839,7 +879,7 @@ namespace ThaumielMapEditor.API.Helpers
         /// <param name="rotation">The rotation to apply to the schematic.</param>
         /// <param name="onComplete">Invoked when the schematic is fully spawned.</param>
         /// <returns>A <see cref="SchematicData"/> instance representing the spawned schematic, or <see langword="null"/> if the schematic could not be loaded.</returns>
-        public static SchematicData? SpawnSchematicFromDirectory(string directory, string schematicName, Vector3 position, Quaternion rotation, Action? onComplete = null)
+        public static SchematicData? SpawnSchematicFromDirectory(string directory, string schematicName, Vector3 position, Quaternion rotation, Action<SchematicData>? onComplete = null)
         {
             SerializableSchematic? schematic = TryLoadSchematicFromDirectory(directory, schematicName);
             if (schematic == null)
@@ -858,7 +898,7 @@ namespace ThaumielMapEditor.API.Helpers
         /// <param name="scale">The scale to apply to the schematic.</param>
         /// <param name="onComplete">Invoked when the schematic is fully spawned.</param>
         /// <returns>A <see cref="SchematicData"/> instance representing the spawned schematic, or <see langword="null"/> if the schematic could not be loaded.</returns>
-        public static SchematicData? SpawnSchematicFromDirectory(string directory, string schematicName, Vector3 position, Quaternion rotation, Vector3 scale, Action? onComplete = null)
+        public static SchematicData? SpawnSchematicFromDirectory(string directory, string schematicName, Vector3 position, Quaternion rotation, Vector3 scale, Action<SchematicData>? onComplete = null)
         {
             SerializableSchematic? schematic = TryLoadSchematicFromDirectory(directory, schematicName);
             if (schematic == null)
@@ -874,7 +914,7 @@ namespace ThaumielMapEditor.API.Helpers
         /// <param name="position">The world position at which to place the schematic.</param>
         /// <param name="onComplete">Invoked when the schematic is fully spawned.</param>
         /// <returns>A <see cref="SchematicData"/> instance representing the spawned schematic, or <see langword="null"/> if the file could not be loaded.</returns>
-        public static SchematicData? SpawnSchematicFromPath(string path, Vector3 position, Action? onComplete = null)
+        public static SchematicData? SpawnSchematicFromPath(string path, Vector3 position, Action<SchematicData>? onComplete = null)
         {
             SerializableSchematic? schematic = TryLoadSchematicFromPath(path);
             if (schematic == null)
@@ -891,7 +931,7 @@ namespace ThaumielMapEditor.API.Helpers
         /// <param name="rotation">The rotation to apply to the schematic.</param>
         /// <param name="onComplete">Invoked when the schematic is fully spawned.</param>
         /// <returns>A <see cref="SchematicData"/> instance representing the spawned schematic, or <see langword="null"/> if the file could not be loaded.</returns>
-        public static SchematicData? SpawnSchematicFromPath(string path, Vector3 position, Quaternion rotation, Action? onComplete = null)
+        public static SchematicData? SpawnSchematicFromPath(string path, Vector3 position, Quaternion rotation, Action<SchematicData>? onComplete = null)
         {
             SerializableSchematic? schematic = TryLoadSchematicFromPath(path);
             if (schematic == null)
@@ -909,7 +949,7 @@ namespace ThaumielMapEditor.API.Helpers
         /// <param name="scale">The scale to apply to the schematic.</param>
         /// <param name="onComplete">Invoked when the schematic is fully spawned.</param>
         /// <returns>A <see cref="SchematicData"/> instance representing the spawned schematic, or <see langword="null"/> if the file could not be loaded.</returns>
-        public static SchematicData? SpawnSchematicFromPath(string path, Vector3 position, Quaternion rotation, Vector3 scale, Action? onComplete = null)
+        public static SchematicData? SpawnSchematicFromPath(string path, Vector3 position, Quaternion rotation, Vector3 scale, Action<SchematicData>? onComplete = null)
         {
             SerializableSchematic? schematic = TryLoadSchematicFromPath(path);
             if (schematic == null)
@@ -949,7 +989,7 @@ namespace ThaumielMapEditor.API.Helpers
         /// <param name="scale">The scale to apply to the schematic.</param>
         /// <param name="onComplete">Invoked when the schematic is fully spawned.</param>
         /// <returns>A <see cref="SchematicData"/> instance representing the spawned schematic.</returns>
-        public static SchematicData SpawnSchematic(SerializableSchematic schematic, Vector3 position, Quaternion rotation, Vector3 scale, Action? onComplete = null)
+        public static SchematicData SpawnSchematic(SerializableSchematic schematic, Vector3 position, Quaternion rotation, Vector3 scale, Action<SchematicData>? onComplete = null)
         {
             SchematicData schematicData = new()
             {
@@ -969,7 +1009,7 @@ namespace ThaumielMapEditor.API.Helpers
         /// <param name="rotation">The rotation to apply to the schematic.</param>
         /// <param name="onComplete">Invoked when the schematic is fully spawned.</param>
         /// <returns>A <see cref="SchematicData"/> instance representing the spawned schematic.</returns>
-        public static SchematicData SpawnSchematic(SerializableSchematic schematic, Vector3 position, Quaternion rotation, Action? onComplete = null)
+        public static SchematicData SpawnSchematic(SerializableSchematic schematic, Vector3 position, Quaternion rotation, Action<SchematicData>? onComplete = null)
         {
             SchematicData schematicData = new()
             {
@@ -988,7 +1028,7 @@ namespace ThaumielMapEditor.API.Helpers
         /// <param name="position">The world position at which to place the schematic.</param>
         /// <param name="onComplete">Invoked when the schematic is fully spawned.</param>
         /// <returns>A <see cref="SchematicData"/> instance representing the spawned schematic.</returns>
-        public static SchematicData SpawnSchematic(SerializableSchematic schematic, Vector3 position, Action? onComplete = null)
+        public static SchematicData SpawnSchematic(SerializableSchematic schematic, Vector3 position, Action<SchematicData>? onComplete = null)
         {
             SchematicData schematicData = new()
             {
@@ -1007,7 +1047,7 @@ namespace ThaumielMapEditor.API.Helpers
         /// <param name="position">The world position at which to place the schematic.</param>
         /// <param name="onComplete">Invoked when the schematic is fully spawned.</param>
         /// <returns>A <see cref="SchematicData"/> instance representing the spawned schematic.</returns>
-        public static SchematicData? SpawnSchematic(string schematicname, Vector3 position, Action? onComplete = null)
+        public static SchematicData? SpawnSchematic(string schematicname, Vector3 position, Action<SchematicData>? onComplete = null)
         {
             SerializableSchematic? schematic = GetSchematicByName(schematicname);
             if (schematic == null)
@@ -1031,7 +1071,7 @@ namespace ThaumielMapEditor.API.Helpers
         /// <param name="rotation">The rotation to apply to the schematic.</param>
         /// <param name="onComplete">Invoked when the schematic is fully spawned.</param>
         /// <returns>A <see cref="SchematicData"/> instance representing the spawned schematic.</returns>
-        public static SchematicData? SpawnSchematic(string schematicname, Vector3 position, Quaternion rotation, Action? onComplete = null)
+        public static SchematicData? SpawnSchematic(string schematicname, Vector3 position, Quaternion rotation, Action<SchematicData>? onComplete = null)
         {
             SerializableSchematic? schematic = GetSchematicByName(schematicname);
             if (schematic == null)
@@ -1057,7 +1097,7 @@ namespace ThaumielMapEditor.API.Helpers
         /// <param name="scale">The scale to apply to the schematic.</param>
         /// <param name="onComplete">Invoked when the schematic is fully spawned.</param>
         /// <returns>A <see cref="SchematicData"/> instance representing the spawned schematic.</returns>
-        public static SchematicData? SpawnSchematic(string schematicname, Vector3 position, Quaternion rotation, Vector3 scale, Action? onComplete = null)
+        public static SchematicData? SpawnSchematic(string schematicname, Vector3 position, Quaternion rotation, Vector3 scale, Action<SchematicData>? onComplete = null)
         {
             SerializableSchematic? schematic = GetSchematicByName(schematicname);
             if (schematic == null)
@@ -1166,7 +1206,7 @@ namespace ThaumielMapEditor.API.Helpers
         /// <param name="tools">Optional tools to attach to the object.</param>
         /// <param name="onComplete">Invoked when the schematic is fully spawned.</param>
         /// <returns>A <see cref="SchematicData"/> containing the single spawned object, or <see langword="null"/> when validation fails.</returns>
-        public static SchematicData? SpawnSingleObject(ObjectType type, Vector3 position, Quaternion rotation, Vector3? scale = null, Dictionary<string, object>? values = null, bool serverSide = false, string? name = null, bool isStatic = false, byte movementSmoothing = 0, List<SerializableTool>? tools = null, Action? onComplete = null)
+        public static SchematicData? SpawnSingleObject(ObjectType type, Vector3 position, Quaternion rotation, Vector3? scale = null, Dictionary<string, object>? values = null, bool serverSide = false, string? name = null, bool isStatic = false, byte movementSmoothing = 0, List<SerializableTool>? tools = null, Action<SchematicData>? onComplete = null)
         {
             if (type is ObjectType.None or ObjectType.Schematic)
             {
@@ -1241,7 +1281,7 @@ namespace ThaumielMapEditor.API.Helpers
         /// <param name="tools">Optional tools to attach.</param>
         /// <param name="onComplete">Invoked when the schematic is fully spawned.</param>
         /// <returns>A <see cref="SchematicData"/> containing the single spawned object, or <see langword="null"/> when validation fails.</returns>
-        public static SchematicData? SpawnSingleObject(ObjectType type, Vector3 position, Vector3 rotationEuler, Vector3? scale = null, Dictionary<string, object>? values = null, bool serverSide = false, string? name = null, bool isStatic = false, byte movementSmoothing = 0, List<SerializableTool>? tools = null, Action? onComplete = null) =>
+        public static SchematicData? SpawnSingleObject(ObjectType type, Vector3 position, Vector3 rotationEuler, Vector3? scale = null, Dictionary<string, object>? values = null, bool serverSide = false, string? name = null, bool isStatic = false, byte movementSmoothing = 0, List<SerializableTool>? tools = null, Action<SchematicData>? onComplete = null) =>
             SpawnSingleObject(type, position, Quaternion.Euler(rotationEuler), scale, values, serverSide, name, isStatic, movementSmoothing, tools, onComplete);
 
         private static void ApplySingleObjectDefaults(ObjectType type, Dictionary<string, object> values)
@@ -1383,7 +1423,7 @@ namespace ThaumielMapEditor.API.Helpers
             return false;
         }
 
-        private static void SpawnSchematic(SerializableSchematic schematic, SchematicData schematicData, Vector3 position, Quaternion rotation, Vector3 scale, Action? onComplete = null)
+        private static void SpawnSchematic(SerializableSchematic schematic, SchematicData schematicData, Vector3 position, Quaternion rotation, Vector3 scale, Action<SchematicData>? onComplete = null)
         {
             SchematicSpawningEventArgs spawning = new(schematic, schematicData);
             SchematicHandler.OnSchematicSpawning(spawning);
@@ -1436,25 +1476,38 @@ namespace ThaumielMapEditor.API.Helpers
         {
             Dictionary<int, SerializableObject> objectsById = [];
             foreach (SerializableObject obj in schematic.Objects)
+            {
+                if (obj is null)
+                    continue;
+
                 objectsById[obj.ObjectId] = obj;
+            }
 
             foreach (SerializableObject obj in schematic.ServerSideObjects)
+            {
+                if (obj is null)
+                    continue;
+
                 objectsById[obj.ObjectId] = obj;
+            }
 
             HashSet<int> serverIds = [];
             foreach (SerializableObject obj in schematic.ServerSideObjects)
             {
-                if (obj.ObjectType == ObjectType.CullingParent)
+                if (obj is not null && obj.ObjectType == ObjectType.CullingParent)
                     serverIds.Add(obj.ObjectId);
             }
 
             HashSet<int> visiting = [];
             foreach (SerializableObject obj in schematic.Objects)
-                EnsureServerSideTransform(obj, objectsById, schematicData, visiting, serverIds);
+            {
+                if (obj is not null)
+                    EnsureServerSideTransform(obj, objectsById, schematicData, visiting, serverIds);
+            }
 
             foreach (SerializableObject obj in schematic.ServerSideObjects)
             {
-                if (obj.ObjectType == ObjectType.GameObject)
+                if (obj is not null && obj.ObjectType == ObjectType.GameObject)
                     EnsureServerSideTransform(obj, objectsById, schematicData, visiting, serverIds);
             }
         }
@@ -1621,11 +1674,17 @@ namespace ThaumielMapEditor.API.Helpers
         {
             foreach (SerializableObject serializable in schematic.Objects)
             {
+                if (serializable is null)
+                    continue;
+
                 ApplyAnimatorAndToolsForObject(serializable, schematic, schematicData, serverObjectsById);
             }
 
             foreach (SerializableObject serializable in schematic.ServerSideObjects)
             {
+                if (serializable is null)
+                    continue;
+
                 ApplyAnimatorAndToolsForObject(serializable, schematic, schematicData, serverObjectsById);
             }
         }
