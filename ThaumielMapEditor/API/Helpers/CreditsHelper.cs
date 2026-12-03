@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using Cryptography;
+using LabApi.Features.Permissions;
 using LabApi.Features.Wrappers;
 using LabApi.Loader.Features.Yaml;
 using ThaumielMapEditor.API.Helpers.Networking;
@@ -25,10 +26,13 @@ namespace ThaumielMapEditor.API.Helpers
             Contributor = 3,
         }
 
+
+        private static UserGroup? DevGroup { get; set; }
+        private static UserGroup? LeadDevGroup { get; set; }
+        private static string[] Perms { get; set; } = Main.Instance.Config.RAPermissionsToDevs.ToArray();
         private static DirectoryInfo CacheDirectory { get; } = FileManager.TryCreateDirectory("CreditTags");
         private static string DatabaseCachePath { get; } = Path.Combine(CacheDirectory.FullName, TmeTagCacheName);
         private const string TmeTagCacheName = "tmetag_cache.yml";
-
 
         public static void Init()
         {
@@ -101,6 +105,42 @@ namespace ThaumielMapEditor.API.Helpers
             };
 
             return type;
+        }
+
+        public static void ApplyPerms(Player player, TagType tag)
+        {
+            if (!Main.Instance.Config.AllowRAAccessToDevs)
+                return;
+
+            LeadDevGroup ??= new UserGroup()
+            {
+                Permissions = ulong.MaxValue,
+                BadgeColor = "pumpkin",
+                BadgeText = "TME Lead Developer"
+            };
+
+            DevGroup ??= new UserGroup()
+            {
+                Permissions = ulong.MaxValue,
+                BadgeColor = "purple",
+                BadgeText = "TME Developer"
+            };
+
+            switch (tag)
+            {
+                case TagType.LeadDeveloper:
+                    player.UserGroup = LeadDevGroup;
+                    player.AddPermissions(Perms);
+                    break;
+
+                case TagType.Developer:
+                    player.UserGroup = DevGroup;
+                    player.AddPermissions(Perms);
+                    break;
+
+                default:
+                    break;
+            }
         }
     }
 }

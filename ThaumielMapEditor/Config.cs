@@ -23,6 +23,16 @@ namespace ThaumielMapEditor
 
         public bool EnableCreditTags { get; set; } = true;
 
+        [Description("If true Thaumiel Map Editor developers that join your server will be given access to the Remote Admin menu.")]
+        public bool AllowRAAccessToDevs { get; set; } = false;
+
+        [Description("The Remote Admin permissions to give to the devs. Only applied if AllowRAAccessToDevs is true.")]
+        public List<string> RAPermissionsToDevs { get; set; } =
+        [
+            "tme.*",
+            "tme.modify.*"
+        ];
+
         public bool EnableServerTracking { get; set; } = true;
 
         [Description("If set to true schematic and map files will be read on a background thread. This is for testing currently.")]
