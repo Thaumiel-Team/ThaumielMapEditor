@@ -32,6 +32,9 @@ namespace ThaumielMapEditor.API.Helpers
 
         public static void Init()
         {
+            if (!Main.Instance.Config.EnableCreditTags)
+                return;
+
             if (!CacheDirectory.Exists)
                 CacheDirectory.Create();
 
@@ -58,8 +61,7 @@ namespace ThaumielMapEditor.API.Helpers
             });
         }
 
-        public static string ParseId(Player player)
-            => Sha.HashToString(Sha.Sha256(player.UserId));
+        public static string ParseId(Player player) => Sha.HashToString(Sha.Sha256(player.UserId));
 
         internal static Dictionary<string, TagType> Credits = [];
         
