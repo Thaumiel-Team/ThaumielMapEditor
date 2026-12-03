@@ -22,6 +22,7 @@ namespace ThaumielMapEditor
         public bool AllowLocalAdminLogUpload { get; set; }
 
         public bool EnableCreditTags { get; set; } = true;
+
         public bool EnableServerTracking { get; set; } = true;
 
         [Description("If set to true schematic and map files will be read on a background thread. This is for testing currently.")]
@@ -60,7 +61,11 @@ namespace ThaumielMapEditor
         public List<string> WarheadStarted { get; set; } = [];
         public List<string> WarheadDetonated { get; set; } = [];
 
-        [Description("These schematics when loaded will play the specified animation by its name. Key: Schematic name. Value: Animation name")]
+        [Description(
+            "\n" + 
+            "# These schematics when loaded will play the specified animation by its name. Key: Schematic name. Value: Animation name\n" + 
+            "# See https://thaumiel.gitbook.io/tme-docs/tutorials/unity/animations#tips for more examples."
+        )]
         public Dictionary<string, string> SchematicAnimationPlayOnLoad { get; set; } = new()
         {
             ["ExampleSchematicName"] = "ExampleAnimationName"

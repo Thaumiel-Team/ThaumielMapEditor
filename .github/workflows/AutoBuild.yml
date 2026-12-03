@@ -58,7 +58,7 @@ jobs:
       - name: Build ToolGun
         run: dotnet build ThaumielMapEditor.ToolGun/ThaumielMapEditor.ToolGun.csproj --configuration Release --output build-toolgun "-p:SL_REFERENCES=${{ env.SL_REFERENCES }}"
 
-      - name: Package ToolGun dependencies
+      - name: Package dependencies
         run: |
           mkdir -p toolgun-deps/plugins/global toolgun-deps/dependencies/global
 
@@ -74,8 +74,14 @@ jobs:
           test -n "$LAE" || { echo "LabApiExtensions.dll not found"; exit 1; }
           cp "$LAE" toolgun-deps/dependencies/global/LabApiExtensions.dll
 
-          (cd toolgun-deps && zip -r ../Toolgun-Dependencies.zip plugins dependencies)
-          unzip -l Toolgun-Dependencies.zip
+          HARMONY_VERSION=$(grep 'PackageReference Include="Lib.Harmony"' ThaumielMapEditor.ToolGun/ThaumielMapEditor.ToolGun.csproj | sed -n 's/.*Version="\([^"]*\)".*/\1/p' | head -n 1)
+          echo "Harmony version: $HARMONY_VERSION"
+          curl -fsSL "https://www.nuget.org/api/v2/package/Lib.Harmony/${HARMONY_VERSION}" -o Lib.Harmony.nupkg
+          unzip -j -o Lib.Harmony.nupkg "lib/net48/0Harmony.dll" -d toolgun-deps/dependencies/global/
+          rm Lib.Harmony.nupkg
+
+          (cd toolgun-deps && zip -r ../dependencies.zip plugins dependencies)
+          unzip -l dependencies.zip
           
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
@@ -85,11 +91,11 @@ jobs:
             build/
             build-toolgun/ThaumielMapEditor.ToolGun.dll
 
-      - name: Upload ToolGun dependencies artifact
+      - name: Upload dependencies artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Toolgun-Dependencies
-          path: Toolgun-Dependencies.zip
+          name: dependencies
+          path: dependencies.zip
 
       - name: Extract version
         id: get_version
@@ -107,13 +113,13 @@ jobs:
           name: "Build #${{ github.run_number }} — ${{ github.sha }}"
           body: |
             > [!NOTE]
-            > The Assemblies in Toolgun-Dependencies.zip are both plugins and dependencies. You should be able to directly copy them into the SLSERVER/LabApi/... directory.
+            > The Assemblies in dependencies.zip are both plugins and dependencies. You should be able to directly copy them into the SLSERVER/LabApi/... directory.
             
             Automated release for version ${{ steps.get_version.outputs.plugin_version }}.
           files: |
             build/ThaumielMapEditor.dll
             build-toolgun/ThaumielMapEditor.ToolGun.dll
-            Toolgun-Dependencies.zip
+            dependencies.zip
           skip-if-release-exists: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
