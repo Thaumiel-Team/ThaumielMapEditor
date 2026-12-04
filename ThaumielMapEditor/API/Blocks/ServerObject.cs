@@ -148,7 +148,7 @@ namespace ThaumielMapEditor.API.Blocks
                 base.Position = value;
                 if (Object != null)
                 {
-                    Object.transform.position = value;
+                    Object.transform.SetPositionAndRotation(value, Rotation);
                     PositionSync?.Network_position = base.Position;
                     MarkSyncNeeded(SyncFlags.Position);
                 }
@@ -189,7 +189,7 @@ namespace ThaumielMapEditor.API.Blocks
                 base.Rotation = value;
                 if (Object != null)
                 {
-                    Object.transform.rotation = value;
+                    Object.transform.SetPositionAndRotation(Position, value);
                     PositionSync?.Network_rotationY = (sbyte)Mathf.RoundToInt(base.Rotation.eulerAngles.y / 5.625f);
                     MarkSyncNeeded(SyncFlags.Rotation);
                 }
