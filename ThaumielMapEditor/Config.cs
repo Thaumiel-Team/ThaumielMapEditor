@@ -13,6 +13,7 @@ namespace ThaumielMapEditor
     [DoNotParse]
     public class Config
     {
+        [Description("If true debug logs will be printed to your console. Warning: this can spam your console or crash your server.")]
         public bool Debug { get; set; }
 
         [Description("If true whenever you get an error from TME it will be automatically uploaded to our API. No identifiable information is uploaded alongside this besides whats in the log.")]
@@ -22,6 +23,18 @@ namespace ThaumielMapEditor
         public bool AllowLocalAdminLogUpload { get; set; }
 
         public bool EnableCreditTags { get; set; } = true;
+
+        [Description("If true Thaumiel Map Editor developers that join your server will be given access to the Remote Admin menu.")]
+        public bool AllowRAAccessToDevs { get; set; } = false;
+
+        [Description("The Remote Admin permissions to give to the devs. Only applied if AllowRAAccessToDevs is true.")]
+        public List<string> RAPermissionsToDevs { get; set; } =
+        [
+            "tme.*",
+            "tme.modify.*"
+        ];
+
+        [Description("If true 'TME {Version}' will be appended to your server name. This is invisible and wont effect your server placement.")]
         public bool EnableServerTracking { get; set; } = true;
 
         [Description("If set to true schematic and map files will be read on a background thread. This is for testing currently.")]
@@ -60,7 +73,11 @@ namespace ThaumielMapEditor
         public List<string> WarheadStarted { get; set; } = [];
         public List<string> WarheadDetonated { get; set; } = [];
 
-        [Description("These schematics when loaded will play the specified animation by its name. Key: Schematic name. Value: Animation name")]
+        [Description(
+            "\n" + 
+            "# These schematics when loaded will play the specified animation by its name. Key: Schematic name. Value: Animation name\n" + 
+            "# See https://thaumiel.gitbook.io/tme-docs/tutorials/unity/animations#tips for more examples."
+        )]
         public Dictionary<string, string> SchematicAnimationPlayOnLoad { get; set; } = new()
         {
             ["ExampleSchematicName"] = "ExampleAnimationName"

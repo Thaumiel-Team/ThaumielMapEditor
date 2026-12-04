@@ -16,7 +16,7 @@ namespace ThaumielMapEditor.API.Components
     public class TriggerHandler : MonoBehaviour
     {
         /// <summary>
-        /// Gets the box collider associated with the trigger.
+        /// Gets the <see cref="BoxCollider"/> associated with the trigger.
         /// </summary>
         public BoxCollider? Collider { get; private set; }
 
@@ -25,6 +25,7 @@ namespace ThaumielMapEditor.API.Components
             if (!TryGetComponent<BoxCollider>(out var collider))
                 collider = gameObject.AddComponent<BoxCollider>();
 
+            collider.enabled = true;
             collider.isTrigger = true;
             Collider = collider;
         }
