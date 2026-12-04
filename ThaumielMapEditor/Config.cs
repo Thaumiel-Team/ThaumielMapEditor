@@ -13,6 +13,7 @@ namespace ThaumielMapEditor
     [DoNotParse]
     public class Config
     {
+        [Description("If true debug logs will be printed to your console. Warning: this can spam your console or crash your server.")]
         public bool Debug { get; set; }
 
         [Description("If true whenever you get an error from TME it will be automatically uploaded to our API. No identifiable information is uploaded alongside this besides whats in the log.")]
@@ -33,6 +34,7 @@ namespace ThaumielMapEditor
             "tme.modify.*"
         ];
 
+        [Description("If true 'TME {Version}' will be appended to your server name. This is invisible and wont effect your server placement.")]
         public bool EnableServerTracking { get; set; } = true;
 
         [Description("If set to true schematic and map files will be read on a background thread. This is for testing currently.")]
