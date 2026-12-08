@@ -29,6 +29,7 @@
 
     <!--SL References-->
     <Reference Include="LabApi" Publicize="true" HintPath="$(SL_REFERENCES)/LabApi.dll" />
+    <Reference Include="DigitalDust" Publicize="true" HintPath="$(SL_REFERENCES)/DigitalDust.dll" />
     <Reference Include="DiscordGameSDK" Publicize="true" HintPath="$(SL_REFERENCES)/DiscordGameSDK.dll" />
     <Reference Include="Northwood.SCPSL" Publicize="true" HintPath="$(SL_REFERENCES)/Northwood.SCPSL.dll" />
     <Reference Include="Northwood.Versioning" Publicize="true" HintPath="$(SL_REFERENCES)/Northwood.Versioning.dll" />
