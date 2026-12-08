@@ -8,6 +8,7 @@
 using System.Linq;
 using System.Reflection;
 using HarmonyLib;
+using InventorySystem.Items;
 using LabApi.Features.Wrappers;
 using PlayerRoles;
 using ThaumielMapEditor.API.Blocks;

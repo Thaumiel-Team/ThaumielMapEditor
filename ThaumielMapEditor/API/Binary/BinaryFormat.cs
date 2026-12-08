@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using AdminToys;
 using ThaumielMapEditor.API.Enums;
 using ThaumielMapEditor.API.Serialization;
 using UnityEngine;
@@ -98,7 +99,7 @@ namespace ThaumielMapEditor.API.Binary
                 Bounds = lod.Bounds,
             };
 
-            foreach (PrimitiveType primitive in lod.Primitives)
+            foreach (PrimitiveToyType primitive in lod.Primitives)
                 packed.Primitives.Add((int)primitive);
 
             return packed;
@@ -209,7 +210,7 @@ namespace ThaumielMapEditor.API.Binary
             };
 
             foreach (int primitive in packed.Primitives)
-                lod.Primitives.Add((PrimitiveType)primitive);
+                lod.Primitives.Add((PrimitiveToyType)primitive);
 
             return lod;
         }

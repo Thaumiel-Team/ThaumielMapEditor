@@ -6,6 +6,7 @@
 // -----------------------------------------------------------------------
 
 using System.Collections.Generic;
+using AdminToys;
 using UnityEngine;
 
 namespace ThaumielMapEditor.API.Data
@@ -24,8 +25,8 @@ namespace ThaumielMapEditor.API.Data
         public Vector3 Bounds { get; internal set; }
 
         /// <summary>
-        /// Gets the list of <see cref="PrimitiveType"/>s that will be spawned and despawned as players enter and exit this zone.
+        /// Gets the list of <see cref="PrimitiveToyType"/>s that will be spawned and despawned as players enter and exit this zone.
         /// </summary>
-        public List<PrimitiveType> Primitives { get; internal set; } = [];
+        public List<PrimitiveToyType> Primitives { get; internal set; } = [];
     }
 }

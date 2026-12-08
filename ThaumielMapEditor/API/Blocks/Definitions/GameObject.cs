@@ -77,7 +77,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             public Client(ObjectBase data, GameObject definition) : base(data, definition)
             {
                 definition.Color = Color.white;
-                definition.PrimitiveType = PrimitiveType.Cube;
+                definition.PrimitiveType = PrimitiveToyType.Cube;
                 definition.PrimitiveFlags = PrimitiveFlags.None;
             }
 

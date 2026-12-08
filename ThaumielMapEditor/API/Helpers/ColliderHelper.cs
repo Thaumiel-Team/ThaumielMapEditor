@@ -15,6 +15,7 @@ using UnityEngine;
 using UnityGameObject = UnityEngine.GameObject;
 using ClutterDef = ThaumielMapEditor.API.Blocks.Definitions.Clutter;
 using ThaumielMapEditor.API.Blocks;
+using FastResources;
 
 namespace ThaumielMapEditor.API.Helpers
 {
@@ -482,7 +483,13 @@ namespace ThaumielMapEditor.API.Helpers
             collider.transform.localScale = new Vector3(Math.Abs(primitive.Scale.x), Math.Abs(primitive.Scale.y), Math.Abs(primitive.Scale.z));
 
             MeshCollider mesh = collider.AddComponent<MeshCollider>();
-            mesh.sharedMesh = PrimitiveObjectToy.PrimitiveTypeToMesh[primitive.PrimitiveType];
+            foreach (PrimitiveToyMeshPair pair in FastResourcesDatabase.GetAll<PrimitiveToyMeshPair>())
+            {
+                if (pair.Type != primitive.PrimitiveType)
+                    continue;
+
+                mesh.sharedMesh = pair.Mesh;
+            }
 
             if (mesh != null)
             {

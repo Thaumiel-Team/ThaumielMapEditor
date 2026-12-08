@@ -32,7 +32,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
         /// Gets or sets the primitive shape.
         /// </summary>
         [YamlMember(Alias = "PrimitiveType")]
-        public PrimitiveType PrimitiveType { get; set; } = PrimitiveType.Cube;
+        public PrimitiveToyType PrimitiveType { get; set; } = PrimitiveToyType.Cube;
 
         /// <summary>
         /// Gets or sets the primitive flags.
@@ -107,7 +107,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the primitive shape.
             /// </summary>
-            public PrimitiveType PrimitiveType
+            public PrimitiveToyType PrimitiveType
             {
                 get => definition.PrimitiveType;
                 set
@@ -220,7 +220,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the primitive shape.
             /// </summary>
-            public PrimitiveType PrimitiveType
+            public PrimitiveToyType PrimitiveType
             {
                 get => definition.PrimitiveType;
                 set

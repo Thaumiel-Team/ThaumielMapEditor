@@ -6,6 +6,7 @@
 // -----------------------------------------------------------------------
 
 using System.Collections.Generic;
+using AdminToys;
 using LabApi.Features.Wrappers;
 using ThaumielMapEditor.API.Blocks.Definitions;
 using ThaumielMapEditor.API.Data;
@@ -18,9 +19,9 @@ namespace ThaumielMapEditor.API.Components
     public class LODZone : TriggerHandler
     {
         /// <summary>
-        /// Gets the list of <see cref="PrimitiveType"/>s that should be spawned and despawned when a <see cref="Player"/> enters or exits this zone.
+        /// Gets the list of <see cref="PrimitiveToyType"/>s that should be spawned and despawned when a <see cref="Player"/> enters or exits this zone.
         /// </summary>
-        public List<PrimitiveType> PrimitivestoUnload { get; private set; } = [];
+        public List<PrimitiveToyType> PrimitivestoUnload { get; private set; } = [];
 
         /// <summary>
         /// Gets the <see cref="SchematicData"/> this zone belongs to.
@@ -38,9 +39,9 @@ namespace ThaumielMapEditor.API.Components
         /// Initializes this <see cref="LODZone"/> instance and subscribes to the trigger enter and exit events.
         /// </summary>
         /// <param name="schematic">The <see cref="SchematicData"/> this zone belongs to.</param>
-        /// <param name="unload">The list of <see cref="PrimitiveType"/>s to spawn and despawn as players enter and exit.</param>
+        /// <param name="unload">The list of <see cref="PrimitiveToyType"/>s to spawn and despawn as players enter and exit.</param>
         /// <param name="index">The index of this zone within the schematic.</param>
-        public void Init(SchematicData schematic, List<PrimitiveType> unload, uint index)
+        public void Init(SchematicData schematic, List<PrimitiveToyType> unload, uint index)
         {
             PrimitivestoUnload = unload;
             Schematic = schematic;

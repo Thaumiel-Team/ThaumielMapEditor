@@ -23,5 +23,6 @@ namespace ThaumielMapEditor.API.Enums
         Medkit = 5,
         Adrenaline = 6,
         ExperimentalWeapon = 7,
+        PersonnelLocker = 8,
     }
 }

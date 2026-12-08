@@ -22,6 +22,7 @@ using MEC;
 using GameLocker = MapGeneration.Distributors.Locker;
 using ConfigLockerChamber = ThaumielMapEditor.API.Blocks.Lockers.LockerChamber;
 using ThaumielMapEditor.API.Blocks.Lockers;
+using InventorySystem.Items;
 
 namespace ThaumielMapEditor.API.Blocks.Definitions
 {
@@ -158,13 +159,6 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 Object.transform.localScale = Scale;
                 lockerobj.gameObject.name += " [TME Locker]";
 
-                if (lockerobj.TryGetComponent<StructurePositionSync>(out var posSync))
-                {
-                    posSync.Network_position = Position;
-                    Base.transform.rotation = Quaternion.AngleAxis(Rotation.y, Vector3.up);
-                    posSync.Network_rotationY = (sbyte)Mathf.RoundToInt(Rotation.eulerAngles.y / 5.625f);
-                }
-
                 lockerobj.ParentRoom = RoomExtensions.GetClosestRoomToPosition(Position)?.Base ?? null;
                 ParseChambers();
                 NetworkServer.Spawn(lockerobj.gameObject);
@@ -200,13 +194,6 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 Object.transform.SetPositionAndRotation(Position, Rotation);
                 Object.transform.localScale = Scale;
                 lockerobj.gameObject.name += " [TME Locker]";
-
-                if (lockerobj.TryGetComponent<StructurePositionSync>(out var posSync))
-                {
-                    posSync.Network_position = Position;
-                    Base.transform.rotation = Quaternion.AngleAxis(Rotation.y, Vector3.up);
-                    posSync.Network_rotationY = (sbyte)Mathf.RoundToInt(Rotation.eulerAngles.y / 5.625f);
-                }
 
                 lockerobj.ParentRoom = RoomExtensions.GetClosestRoomToPosition(Position)?.Base ?? null;
                 ParseChambers();

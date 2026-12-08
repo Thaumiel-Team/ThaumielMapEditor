@@ -7,6 +7,7 @@
 
 using System.Collections.Generic;
 using System.Linq;
+using InventorySystem.Items;
 using LabApi.Features.Wrappers;
 using ThaumielMapEditor.API.Binary.Attributes;
 using ThaumielMapEditor.API.Data;
@@ -49,6 +50,12 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 Instances.Clear();
             }
 
+            /// <summary>
+            /// Whether the <paramref name="item"/> was spawned by a <see cref="Pickup"/> definition.
+            /// </summary>
+            /// <param name="item">The <see cref="Item"/> to check.</param>
+            /// <param name="inst">The <see cref="Pickup"/> instance that spawned this Item.</param>
+            /// <returns><see langword="true"/> if it was spawned by a <see cref="Pickup"/> definition.</returns>
             public static bool IsItem(Item item, out Server? inst)
             {
                 foreach (Server instance in Instances)
@@ -64,6 +71,12 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 return false;
             }
 
+            /// <summary>
+            /// Whether the <paramref name="pickup"/> was spawned by a <see cref="Pickup"/> definition.
+            /// </summary>
+            /// <param name="pickup">The <see cref="LabPickup"/> to check.</param>
+            /// <param name="inst">The <see cref="Pickup"/> instance that spawned this Pickup.</param>
+            /// <returns><see langword="true"/> if it was spawned by a <see cref="Pickup"/> definition.</returns>
             public static bool IsPickup(LabPickup pickup, out Server? inst)
             {
                 foreach (Server instance in Instances)

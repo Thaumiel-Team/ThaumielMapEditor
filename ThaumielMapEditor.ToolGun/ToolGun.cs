@@ -6,6 +6,7 @@
 // -----------------------------------------------------------------------
 
 using CustomItemsAPI.Items;
+using InventorySystem.Items;
 using InventorySystem.Items.Firearms.Attachments;
 using InventorySystem.Items.Firearms.Modules;
 using LabApi.Features.Wrappers;

@@ -6,6 +6,7 @@
 // -----------------------------------------------------------------------
 
 using System;
+using InventorySystem.Items;
 
 namespace ThaumielMapEditor.API.Components.Tools.Helpers
 {

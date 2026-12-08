@@ -12,6 +12,7 @@ using SecretLabNAudio.Core;
 using SecretLabNAudio.Core.Extensions;
 using System.Linq;
 using HarmonyLib;
+using InventorySystem.Items;
 
 namespace ThaumielMapEditor.API.Helpers.BlockParser
 {

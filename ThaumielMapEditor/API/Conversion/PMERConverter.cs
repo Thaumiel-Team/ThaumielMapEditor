@@ -27,6 +27,7 @@ using TmeDoorType = ThaumielMapEditor.API.Enums.DoorType;
 using TmeLockerType = ThaumielMapEditor.API.Enums.LockerType;
 using TmeTargetType = ThaumielMapEditor.API.Enums.TargetType;
 using ThaumielMapEditor.API.Blocks.Lockers;
+using InventorySystem.Items;
 
 namespace ThaumielMapEditor.API.Conversion
 {
@@ -393,14 +394,14 @@ namespace ThaumielMapEditor.API.Conversion
         {
             string text = raw ?? string.Empty;
             if (text.Length == 0 || text.Equals("Unknown", StringComparison.OrdinalIgnoreCase))
-                return RoomName.Outside;
+                return RoomName.SzExterior;
 
             string[] split = text.Split('_');
             if (split.Length == 3 && TryParseName(split[2], out RoomName room))
                 return room;
 
             state.WarnOnce("camera-room", $"Some room references in map '{state.MapName}' could not be parsed and fell back to Outside (e.g. '{raw}').");
-            return RoomName.Outside;
+            return RoomName.SzExterior;
         }
 
         private static Guid TeleportGuid(string mapName, string id)
@@ -412,10 +413,10 @@ namespace ThaumielMapEditor.API.Conversion
 
         private static SerializableObject ConvertMapPrimitive(MapConversionState state, string id, PMERMapPrimitive src)
         {
-            if (!TryParseNameOrInt(src.PrimitiveType, out PrimitiveType primitiveType))
+            if (!TryParseNameOrInt(src.PrimitiveType, out PrimitiveToyType primitiveType))
             {
                 state.WarnOnce("primitive-type", $"Unknown primitive type in map '{state.MapName}', falling back to Cube (e.g. '{id}': '{src.PrimitiveType}').");
-                primitiveType = PrimitiveType.Cube;
+                primitiveType = PrimitiveToyType.Cube;
             }
 
             if (!TryParseNameOrInt(src.PrimitiveFlags, out PrimitiveFlags flags))

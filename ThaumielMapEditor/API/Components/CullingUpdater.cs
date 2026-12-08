@@ -8,6 +8,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using AdminToys;
 using LabApi.Features.Wrappers;
 using ThaumielMapEditor.API.Blocks.Definitions;
 using ThaumielMapEditor.API.Data;
@@ -150,7 +151,7 @@ namespace ThaumielMapEditor.API.Components
             if (schematic == null || zone.PrimitivestoUnload.Count == 0)
                 return;
 
-            HashSet<PrimitiveType> unload = zone.PrimitivestoUnload.ToHashSet();
+            HashSet<PrimitiveToyType> unload = zone.PrimitivestoUnload.ToHashSet();
             foreach (Primitive.Client primitive in schematic.GetClientObject<Primitive.Client>())
             {
                 if (unload.Contains(primitive.PrimitiveType))

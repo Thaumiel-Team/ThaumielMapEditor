@@ -7,6 +7,7 @@
 
 using System.Collections.Generic;
 using Interactables.Interobjects.DoorUtils;
+using InventorySystem.Items;
 using ThaumielMapEditor.API.Binary.Attributes;
 using YamlDotNet.Serialization;
 

@@ -1153,7 +1153,7 @@ namespace ThaumielMapEditor.API.Helpers
                 Primitive = LabPrimitive.Create()
             };
 
-            schematic.Primitive.Type = PrimitiveType.Cube;
+            schematic.Primitive.Type = PrimitiveToyType.Cube;
             schematic.Primitive.Flags = PrimitiveFlags.None;
             schematic.Position = position;
             schematic.Rotation = rotation;
@@ -1289,7 +1289,7 @@ namespace ThaumielMapEditor.API.Helpers
             switch (type)
             {
                 case ObjectType.Primitive:
-                    EnsureValue(values, "PrimitiveType", PrimitiveType.Cube);
+                    EnsureValue(values, "PrimitiveType", PrimitiveToyType.Cube);
                     EnsureValue(values, "PrimitiveFlags", PrimitiveFlags.Visible | PrimitiveFlags.Collidable);
                     EnsureValue(values, "Color", Color.white);
                     break;
@@ -1437,7 +1437,7 @@ namespace ThaumielMapEditor.API.Helpers
             }
 
             schematicData.Primitive = LabPrimitive.Create();
-            schematicData.Primitive.Type = PrimitiveType.Cube;
+            schematicData.Primitive.Type = PrimitiveToyType.Cube;
             schematicData.Primitive.Flags = PrimitiveFlags.None;
             schematicData.Primitive.Position = position;
             schematicData.Room = Room.GetRoomAtPosition(schematicData.Position);

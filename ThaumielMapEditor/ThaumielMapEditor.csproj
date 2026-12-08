@@ -16,7 +16,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Northwood.LabAPI" Version="1.1.6.1" Publicize="true" />
     <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.*" />
     <PackageReference Include="MessagePack" Version="3.1.12" />
     <PackageReference Include="System.Text.Json" Version="10.0.1" />
@@ -29,6 +28,11 @@
     <Reference Include="LabApiExtensions" Publicize="true" HintPath="deps/LabApiExtensions.dll" />
 
     <!--SL References-->
+    <Reference Include="LabApi" Publicize="true" HintPath="$(SL_REFERENCES)/LabApi.dll" />
+    <Reference Include="DiscordGameSDK" Publicize="true" HintPath="$(SL_REFERENCES)/DiscordGameSDK.dll" />
+    <Reference Include="Northwood.SCPSL" Publicize="true" HintPath="$(SL_REFERENCES)/Northwood.SCPSL.dll" />
+    <Reference Include="Northwood.Versioning" Publicize="true" HintPath="$(SL_REFERENCES)/Northwood.Versioning.dll" />
+    <Reference Include="Northwood.UnityTools" Publicize="true" HintPath="$(SL_REFERENCES)/Northwood.UnityTools.dll" />
     <Reference Include="Assembly-CSharp" Publicize="true" HintPath="$(SL_REFERENCES)/Assembly-CSharp.dll" />
     <Reference Include="Assembly-CSharp-firstpass" Publicize="true" HintPath="$(SL_REFERENCES)/Assembly-CSharp-firstpass.dll" />
     <Reference Include="CommandSystem.Core" HintPath="$(SL_REFERENCES)/CommandSystem.Core.dll" />

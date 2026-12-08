@@ -113,7 +113,7 @@ namespace ThaumielMapEditor.ToolGun.Utilities.Settings.Objects
         }
     }
 
-    public class PrimitiveTypeSetting : EnumDropdownSetting<PrimitiveType>
+    public class PrimitiveTypeSetting : EnumDropdownSetting<PrimitiveToyType>
     {
         public static int SettingId => Main.Instance.Config.PrimitiveTypeSettingId;
 
@@ -135,7 +135,7 @@ namespace ThaumielMapEditor.ToolGun.Utilities.Settings.Objects
             if (!ToolGunMenu.TryGetPrimitive(KnownOwner, out var server, out var client))
                 return;
 
-            Base.DefaultOptionIndex = IndexOf(server != null ? server.PrimitiveType : client?.PrimitiveType ?? PrimitiveType.Cube);
+            Base.DefaultOptionIndex = IndexOf(server != null ? server.PrimitiveType : client?.PrimitiveType ?? PrimitiveToyType.Cube);
         }
 
         protected override void HandleSettingUpdate()
@@ -149,7 +149,7 @@ namespace ThaumielMapEditor.ToolGun.Utilities.Settings.Objects
             if (!ToolGunMenu.TryGetPrimitive(KnownOwner, out var server, out var client))
                 return;
 
-            PrimitiveType value = Values[ValidatedSelectedIndex];
+            PrimitiveToyType value = Values[ValidatedSelectedIndex];
             if (server != null)
             {
                 server.PrimitiveType = value;

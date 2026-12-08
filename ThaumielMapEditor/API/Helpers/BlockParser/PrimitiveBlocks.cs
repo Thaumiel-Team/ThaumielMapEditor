@@ -132,13 +132,13 @@ namespace ThaumielMapEditor.API.Helpers.BlockParser
             switch (SettingType)
             {
                 case "type":
-                    if (Enum.TryParse(StringValue, out PrimitiveType primitiveType))
+                    if (Enum.TryParse(StringValue, out PrimitiveToyType primitiveType))
                     {
                         client?.PrimitiveType = primitiveType;
                         server?.PrimitiveType = primitiveType;
                     }
                     else
-                        LogManager.Warn($"Failed to parse PrimitiveType from '{StringValue}'.");
+                        LogManager.Warn($"Failed to parse PrimitiveToyType from '{StringValue}'.");
 
                     break;
 

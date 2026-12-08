@@ -15,6 +15,7 @@ using TmeChamber = ThaumielMapEditor.API.Blocks.Lockers.LockerChamber;
 using ThaumielMapEditor.API.Enums;
 using static UserSettings.ServerSpecific.SSDropdownSetting;
 using ThaumielMapEditor.API.Blocks.Lockers;
+using InventorySystem.Items;
 
 namespace ThaumielMapEditor.ToolGun.Utilities.Settings.Objects
 {
@@ -294,7 +295,12 @@ namespace ThaumielMapEditor.ToolGun.Utilities.Settings.Objects
 
         private static ChamberData EnsureEntry(TmeChamber chamber)
         {
-            ChamberData created = new() { ItemType = Values[0], SpawnPercent = 100f, AmountToSpawn = 1 };
+            ChamberData created = new()
+            {
+                ItemType = Values[0],
+                SpawnPercent = 100f,
+                AmountToSpawn = 1
+            };
             chamber.Data.Add(created);
             return created;
         }

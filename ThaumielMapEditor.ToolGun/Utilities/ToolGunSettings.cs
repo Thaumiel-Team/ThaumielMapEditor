@@ -5,6 +5,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using InventorySystem.Items;
 using LabApi.Features.Wrappers;
 using System;
 using System.Collections.Generic;

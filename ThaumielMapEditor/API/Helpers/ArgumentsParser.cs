@@ -19,6 +19,7 @@ using ThaumielMapEditor.API.Enums;
 using ThaumielMapEditor.API.Extensions;
 using System.Linq;
 using Interactables.Interobjects.DoorUtils;
+using InventorySystem.Items;
 
 namespace ThaumielMapEditor.API.Helpers
 {

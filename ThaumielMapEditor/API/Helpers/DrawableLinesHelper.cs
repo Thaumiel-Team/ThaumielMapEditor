@@ -5,6 +5,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using AdminToys;
 using DrawableLine;
 using LabApi.Features.Wrappers;
 using MEC;
@@ -435,8 +436,8 @@ namespace ThaumielMapEditor.API.Helpers
             {
                 Primitive.Server prim => prim.PrimitiveType switch
                 {
-                    PrimitiveType.Sphere => ColliderType.Sphere,
-                    PrimitiveType.Capsule or PrimitiveType.Cylinder => ColliderType.Capsule,
+                    PrimitiveToyType.Sphere => ColliderType.Sphere,
+                    PrimitiveToyType.Capsule or PrimitiveToyType.Cylinder => ColliderType.Capsule,
                     _ => ColliderType.Box,
                 },
                 Interactable.Server inter => inter.Shape switch
@@ -610,11 +611,11 @@ namespace ThaumielMapEditor.API.Helpers
                     player.SendBoundsToPlayer(new Bounds(cullingPosition, ClampSize(culling.BoundsSize)), duration, color);
                     break;
 
-                case Primitive.Client prim when prim.PrimitiveType == PrimitiveType.Sphere && Mathf.Max(scale.x, Mathf.Max(scale.y, scale.z)) > 0f:
+                case Primitive.Client prim when prim.PrimitiveType == PrimitiveToyType.Sphere && Mathf.Max(scale.x, Mathf.Max(scale.y, scale.z)) > 0f:
                     player.SendSphereToPlayer(position, ClampRadius(Mathf.Max(scale.x, Mathf.Max(scale.y, scale.z)) * 0.5f), duration, color);
                     break;
 
-                case Primitive.Client prim when prim.PrimitiveType is PrimitiveType.Capsule or PrimitiveType.Cylinder:
+                case Primitive.Client prim when prim.PrimitiveType is PrimitiveToyType.Capsule or PrimitiveToyType.Cylinder:
                     DrawCapsuleApproximate(player, position, scale, duration, color);
                     break;
 

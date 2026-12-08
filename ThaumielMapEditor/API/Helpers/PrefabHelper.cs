@@ -52,6 +52,7 @@ namespace ThaumielMapEditor.API.Helpers
         public static Locker? LockerAdrenalineMedkit { get; private set; }
         public static Locker? LockerExperimentalWeapon { get; private set; }
         public static Locker? Pedestal { get; private set; }
+        public static Locker? PersonnelLocker { get; private set; }
         public static Scp079CameraToy? CameraLcz { get; private set; }
         public static Scp079CameraToy? CameraHcz { get; private set; }
         public static Scp079CameraToy? CameraSz { get; private set; }
@@ -250,6 +251,10 @@ namespace ThaumielMapEditor.API.Helpers
 
                         case "Experimental Weapon Locker":
                             LockerExperimentalWeapon = locker;
+                            continue;
+
+                        case "Personnel Locker":
+                            PersonnelLocker = locker;
                             continue;
                     }
                 }
