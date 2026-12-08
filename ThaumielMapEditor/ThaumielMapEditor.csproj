@@ -12,15 +12,15 @@
     <NoWarn>CS1591</NoWarn>
     <DebugType>embedded</DebugType>
     <SolutionDir Condition="'$(SolutionDir)' == '' or '$(SolutionDir)' == '*Undefined*'">$(MSBuildProjectDirectory)/../</SolutionDir>
+    <RepoRoot>$(MSBuildProjectDirectory)/../</RepoRoot>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Northwood.LabAPI" Version="1.1.6.1" Publicize="true" />
     <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.*" />
+    <PackageReference Include="MessagePack" Version="3.1.12" />
     <PackageReference Include="System.Text.Json" Version="10.0.1" />
     <PackageReference Include="Costura.Fody" Version="6.0.0" PrivateAssets="all" />
-    <PackageReference Include="NAudio" Version="2.2.1" />
-    <PackageReference Include="NAudio.Core" Version="2.2.1" />
     <PackageReference Include="SecretLabNAudio.Core" Version="2.1.0" />
     <PackageReference Include="Lib.Harmony" Version="2.4.2" />
   </ItemGroup>
@@ -59,13 +59,13 @@
 
   <Target Name="SyncVersion" BeforeTargets="BeforeBuild">
     <Message Text="Syncing version..." Importance="high" />
-    <Exec Command="python $(SolutionDir)syncversion.py" />
+    <Exec Command="python &quot;$(RepoRoot)syncversion.py&quot;" />
   </Target>
 
   <Target Name="EnsureCopyright" BeforeTargets="BeforeBuild">
     <Message Text="Running copyright script on $(ProjectDir)..." Importance="high" />
-    <Exec Condition="'$(OS)' == 'Windows_NT'" Command="python $(SolutionDir)addcopyright.py &quot;$(ProjectDir.TrimEnd('\\'))&quot;" />
-    <Exec Condition="'$(OS)' != 'Windows_NT'" Command="python $(SolutionDir)addcopyright.py &quot;$(ProjectDir)&quot;" />
+    <Exec Condition="'$(OS)' == 'Windows_NT'" Command="python &quot;$(RepoRoot)addcopyright.py&quot; &quot;$(ProjectDir.TrimEnd('\\'))&quot;" />
+    <Exec Condition="'$(OS)' != 'Windows_NT'" Command="python &quot;$(RepoRoot)addcopyright.py&quot; &quot;$(ProjectDir)&quot;" />
   </Target>
 
   <Target Name="PostBuildCopy" AfterTargets="Build">
@@ -75,7 +75,7 @@
 
   <Target Name="DocumentCommands" AfterTargets="PostBuildCopy">
     <Message Text="Parsing commands to markdown" Importance="high" />
-    <Exec Condition="'$(OS)' == 'Windows_NT'" Command="python $(SolutionDir)parsecommands.py --base-dir &quot;$(SolutionDir.TrimEnd('\\'))&quot;" />
-    <Exec Condition="'$(OS)' != 'Windows_NT'" Command="python $(SolutionDir)parsecommands.py --base-dir &quot;$(SolutionDir)&quot;" />
+    <Exec Condition="'$(OS)' == 'Windows_NT'" Command="python &quot;$(RepoRoot)parsecommands.py&quot; --base-dir &quot;$(SolutionDir.TrimEnd('\\'))&quot;" />
+    <Exec Condition="'$(OS)' != 'Windows_NT'" Command="python &quot;$(RepoRoot)parsecommands.py&quot; --base-dir &quot;$(SolutionDir)&quot;" />
   </Target>
 </Project>

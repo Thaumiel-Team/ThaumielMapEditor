@@ -48,10 +48,9 @@ namespace ThaumielMapEditor.API.Helpers.Networking
         }
 
         private const string PluginName = "ThaumielMapEditor.dll";
-        private const string DependenciesZipName = "Dependencies.zip";
+        private const string DependenciesZipName = "dependencies.zip";
         private const string ToolGunPluginName = "ThaumielMapEditor.ToolGun.dll";
         private const string ToolGunPluginDisplayName = "Thaumiel ToolGun";
-        private const string ToolGunDependenciesZipName = "Toolgun-Dependencies.zip";
         private const string UserAgent = "ThaumielMapEditor-Updater/2.0.0";
         private const string ReleasesApiUrl = "https://api.github.com/repos/Thaumiel-Team/ThaumielMapEditor/releases";
 
@@ -147,10 +146,7 @@ namespace ThaumielMapEditor.API.Helpers.Networking
                 yield return Timing.WaitUntilDone(DownloadAssetCoroutine(depsAsset, bytes => depsBytes = bytes));
 
                 if (depsBytes != null)
-                {
-                    string dependenciesPath = Path.Combine(PathManager.Dependencies.FullName, Server.Port.ToString());
-                    ExtractZip(depsBytes, dependenciesPath, DependenciesZipName);
-                }
+                    ExtractZip(depsBytes, PathManager.LabApi.FullName, DependenciesZipName);
             }
 
             if (!TryGetToolGun(out Plugin? toolGunPlugin))
@@ -193,20 +189,6 @@ namespace ThaumielMapEditor.API.Helpers.Networking
                     }
                 }
             }
-
-            GitHubAssetInfo? toolGunDepsAsset = latestRelease.Assets?.FirstOrDefault(a => a.Name.Equals(ToolGunDependenciesZipName, StringComparison.OrdinalIgnoreCase));
-            if (toolGunDepsAsset == null || string.IsNullOrEmpty(toolGunDepsAsset.BrowserDownloadUrl))
-            {
-                LogManager.Updater($"No {ToolGunDependenciesZipName} found in release, skipping ToolGun dependency update.");
-                yield break;
-            }
-
-            LogManager.Updater($"Downloading {ToolGunDependenciesZipName}...");
-            byte[]? toolGunDepsBytes = null;
-            yield return Timing.WaitUntilDone(DownloadAssetCoroutine(toolGunDepsAsset, bytes => toolGunDepsBytes = bytes));
-
-            if (toolGunDepsBytes != null)
-                ExtractZip(toolGunDepsBytes, PathManager.LabApi.FullName, ToolGunDependenciesZipName);
         }
 
         private static IEnumerator<float> DownloadAssetCoroutine(GitHubAssetInfo asset, Action<byte[]> onComplete)

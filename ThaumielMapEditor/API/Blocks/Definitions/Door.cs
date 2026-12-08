@@ -234,6 +234,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 Object = doorPrefab.gameObject;
                 Base = doorPrefab;
                 SetWorldTransform(schematic);
+                doorPrefab.transform.SetPositionAndRotation(Position, Rotation);
                 Base.transform.localScale = Scale;
                 ApplyProperties(doorPrefab);
                 NetworkServer.Spawn(Object);
@@ -262,6 +263,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 Object = doorPrefab.gameObject;
                 Base = doorPrefab;
                 SetWorldTransform(schematic);
+                doorPrefab.transform.SetPositionAndRotation(Position, Rotation);
                 Object.transform.localScale = Scale;
                 ApplyProperties(doorPrefab);
                 NetworkServer.Spawn(Object);
