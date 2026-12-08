@@ -369,7 +369,7 @@ namespace ThaumielMapEditor.API.Blocks
                 return true;
             }
 
-            return obj.PositionSync != null && (flags & ~SyncFlags.Position) == SyncFlags.None;
+            return (flags & ~SyncFlags.Position) == SyncFlags.None;
         }
 
         private static int CopySpawnedPlayers(ClientObject obj)

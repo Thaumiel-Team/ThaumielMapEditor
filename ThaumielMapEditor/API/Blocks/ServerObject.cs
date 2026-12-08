@@ -52,7 +52,6 @@ namespace ThaumielMapEditor.API.Blocks
         private GameObject? gameObject;
         private NetworkIdentity? networkIdentity;
         private AdminToyBase? toy;
-        private StructurePositionSync? positionSync;
         private bool componentsResolved;
 
         /// <summary>
@@ -69,7 +68,6 @@ namespace ThaumielMapEditor.API.Blocks
                 gameObject = value;
                 networkIdentity = null;
                 toy = null;
-                positionSync = null;
                 componentsResolved = false;
             }
         }
@@ -99,18 +97,6 @@ namespace ThaumielMapEditor.API.Blocks
         }
 
         /// <summary>
-        /// Gets the <see cref="StructurePositionSync"/> of <see cref="Object"/>.
-        /// </summary>
-        public StructurePositionSync? PositionSync
-        {
-            get
-            {
-                ResolveComponents();
-                return positionSync;
-            }
-        }
-
-        /// <summary>
         /// Gets a value indicating whether this object should be parented to the transform of the <see cref="SerializableObject.ParentId"/> after it has been spawned.
         /// </summary>
         public virtual bool ParentToSpawnTransform => false;
@@ -131,7 +117,6 @@ namespace ThaumielMapEditor.API.Blocks
             componentsResolved = true;
             gameObject.TryGetComponent(out networkIdentity);
             gameObject.TryGetComponent(out toy);
-            gameObject.TryGetComponent(out positionSync);
         }
 
         /// <summary>
@@ -149,7 +134,6 @@ namespace ThaumielMapEditor.API.Blocks
                 if (Object != null)
                 {
                     Object.transform.SetPositionAndRotation(value, Rotation);
-                    PositionSync?.Network_position = base.Position;
                     MarkSyncNeeded(SyncFlags.Position);
                 }
             }
@@ -190,7 +174,6 @@ namespace ThaumielMapEditor.API.Blocks
                 if (Object != null)
                 {
                     Object.transform.SetPositionAndRotation(Position, value);
-                    PositionSync?.Network_rotationY = (sbyte)Mathf.RoundToInt(base.Rotation.eulerAngles.y / 5.625f);
                     MarkSyncNeeded(SyncFlags.Rotation);
                 }
             }

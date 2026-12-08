@@ -82,13 +82,6 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 workstationPrefab.NetworkStatus = (byte)(AllowInteractions ? 0 : 4);
                 SetWorldTransform(schematic);
                 Object.transform.localScale = Scale;
-                
-                if (workstationPrefab.TryGetComponent(out StructurePositionSync structurePositionSync))
-                {
-                    structurePositionSync.Network_position = workstationPrefab.transform.position;
-                    Base.transform.rotation = Quaternion.AngleAxis(Rotation.y, Vector3.up);
-                    structurePositionSync.Network_rotationY = (sbyte)Mathf.RoundToInt(workstationPrefab.transform.rotation.eulerAngles.y / 5.625f);
-                }
 
                 NetworkServer.Spawn(workstationPrefab.gameObject);
                 NetId = Base.netId;

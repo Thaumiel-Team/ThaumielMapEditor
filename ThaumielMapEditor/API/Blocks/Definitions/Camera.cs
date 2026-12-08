@@ -103,13 +103,13 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
 
                     Base.NetworkRoom = value.Base;
                 }
-            } = Room.Get(RoomName.Outside).First();
+            } = Room.Get(RoomName.SzExterior).First();
 
             [YamlMember(Alias = "Room")]
             [BinaryProperty(Name = "Room")]
             public RoomName RoomName
             {
-                get => Room?.Name ?? RoomName.Outside;
+                get => Room?.Name ?? RoomName.SzExterior;
                 set => Room = Room.Get(value).First();
             }
 
