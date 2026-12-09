@@ -34,26 +34,26 @@ namespace ThaumielMapEditor.Events.EventArgs.Handlers
 
         public static event LabEventHandler<ObjectValueChangedEventArgs>? ObjectValueChanged;
 
-        internal static void OnClientObjectSpawning(SpawningClientObjectEventArgs ev) => ClientObjectSpawning.InvokeEvent(ev);
+        internal static void OnClientObjectSpawning(SpawningClientObjectEventArgs ev) => ClientObjectSpawning?.Invoke(ev);
 
-        internal static void OnClientObjectSpawned(SpawnedClientObjectEventArgs ev) => ClientObjectSpawned.InvokeEvent(ev);
+        internal static void OnClientObjectSpawned(SpawnedClientObjectEventArgs ev) => ClientObjectSpawned?.Invoke(ev);
 
-        internal static void OnClientObjectDestroyed(DestroyedClientObjectEventArgs ev) => ClientObjectDestroyed.InvokeEvent(ev);
+        internal static void OnClientObjectDestroyed(DestroyedClientObjectEventArgs ev) => ClientObjectDestroyed?.Invoke(ev);
 
-        internal static void OnClientObjectPositionUpdated(ClientObjectPositionUpdatedEventArgs ev) => ClientObjectPositionUpdated.InvokeEvent(ev);
+        internal static void OnClientObjectPositionUpdated(ClientObjectPositionUpdatedEventArgs ev) => ClientObjectPositionUpdated?.Invoke(ev);
 
-        internal static void OnClientObjectRotationUpdated(ClientObjectRotationUpdatedEventArgs ev) => ClientObjectRotationUpdated.InvokeEvent(ev);
+        internal static void OnClientObjectRotationUpdated(ClientObjectRotationUpdatedEventArgs ev) => ClientObjectRotationUpdated?.Invoke(ev);
 
-        internal static void OnClientObjectScaleUpdated(ClientObjectScaleUpdatedEventArgs ev) => ClientObjectScaleUpdated.InvokeEvent(ev);
+        internal static void OnClientObjectScaleUpdated(ClientObjectScaleUpdatedEventArgs ev) => ClientObjectScaleUpdated?.Invoke(ev);
 
-        internal static void OnServerObjectSpawning(SpawningServerObjectEventArgs ev) => ServerObjectSpawning.InvokeEvent(ev);
+        internal static void OnServerObjectSpawning(SpawningServerObjectEventArgs ev) => ServerObjectSpawning?.Invoke(ev);
 
-        internal static void OnServerObjectSpawned(SpawnedServerObjectEventArgs ev) => ServerObjectSpawned.InvokeEvent(ev);
+        internal static void OnServerObjectSpawned(SpawnedServerObjectEventArgs ev) => ServerObjectSpawned?.Invoke(ev);
 
-        internal static void OnServerObjectUpdated(ServerObjectUpdatedEventArgs ev) => ServerObjectUpdated.InvokeEvent(ev);
+        internal static void OnServerObjectUpdated(ServerObjectUpdatedEventArgs ev) => ServerObjectUpdated?.Invoke(ev);
 
-        internal static void OnServerObjectDestroyed(DestroyedServerObjectEventArgs ev) => ServerObjectDestroyed.InvokeEvent(ev);
+        internal static void OnServerObjectDestroyed(DestroyedServerObjectEventArgs ev) => ServerObjectDestroyed?.Invoke(ev);
 
-        internal static void OnObjectValueChanged(ObjectValueChangedEventArgs ev) => ObjectValueChanged.InvokeEvent(ev);
+        internal static void OnObjectValueChanged(ObjectValueChangedEventArgs ev) => ObjectValueChanged?.Invoke(ev);
     }
 }

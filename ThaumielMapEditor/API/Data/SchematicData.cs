@@ -790,7 +790,7 @@ namespace ThaumielMapEditor.API.Data
         /// <param name="fileName">The file name of the schematic.</param>
         /// <param name="position">The world position at which to place the schematic.</param>
         /// <returns>The created schematic.</returns>
-        public static SchematicData Create(string fileName, Vector3 position) =>
+        public static SchematicData? Create(string fileName, Vector3 position) =>
             Loader.CreateSchematic(fileName, position);
 
         /// <summary>
@@ -800,7 +800,7 @@ namespace ThaumielMapEditor.API.Data
         /// <param name="position">The world position at which to place the schematic.</param>
         /// <param name="rotation">The rotation to apply to the schematic.</param>
         /// <returns>The created schematic.</returns>
-        public static SchematicData Create(string fileName, Vector3 position, Quaternion rotation) =>
+        public static SchematicData? Create(string fileName, Vector3 position, Quaternion rotation) =>
             Loader.CreateSchematic(fileName, position, rotation);
 
         /// <summary>
@@ -811,7 +811,7 @@ namespace ThaumielMapEditor.API.Data
         /// <param name="rotation">The rotation to apply to the schematic.</param>
         /// <param name="scale">The scale to apply to the schematic.</param>
         /// <returns>The created schematic.</returns>
-        public static SchematicData Create(string fileName, Vector3 position, Quaternion rotation, Vector3 scale) =>
+        public static SchematicData? Create(string fileName, Vector3 position, Quaternion rotation, Vector3 scale) =>
             Loader.CreateSchematic(fileName, position, rotation, scale);
 
         /// <summary>

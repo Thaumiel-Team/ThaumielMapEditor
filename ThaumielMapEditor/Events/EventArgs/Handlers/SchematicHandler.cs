@@ -20,12 +20,12 @@ namespace ThaumielMapEditor.Events.EventArgs.Handlers
 
         public static event LabEventHandler<SchematicDestroyedEventArgs>? SchematicDestroyed;
 
-        internal static void OnSchematicSpawning(SchematicSpawningEventArgs ev) => SchematicSpawning.InvokeEvent(ev);
+        internal static void OnSchematicSpawning(SchematicSpawningEventArgs ev) => SchematicSpawning?.Invoke(ev);
 
-        internal static void OnSchematicSpawned(SchematicSpawnedEventArgs ev) => SchematicSpawned.InvokeEvent(ev);
+        internal static void OnSchematicSpawned(SchematicSpawnedEventArgs ev) => SchematicSpawned?.Invoke(ev);
 
-        internal static void OnSchematicDestroying(SchematicDestroyingEventArgs ev) => SchematicDestroying.InvokeEvent(ev);
+        internal static void OnSchematicDestroying(SchematicDestroyingEventArgs ev) => SchematicDestroying?.Invoke(ev);
 
-        internal static void OnSchematicDestroyed(SchematicDestroyedEventArgs ev) => SchematicDestroyed.InvokeEvent(ev);
+        internal static void OnSchematicDestroyed(SchematicDestroyedEventArgs ev) => SchematicDestroyed?.Invoke(ev);
     }
 }

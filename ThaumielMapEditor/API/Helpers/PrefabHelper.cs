@@ -75,6 +75,7 @@ namespace ThaumielMapEditor.API.Helpers
             foreach (GameObject prefab in NetworkClient.prefabs.Values)
             {
                 string prefabName = prefab.name;
+                LogManager.Info(prefabName);
                 PrefabColliders.Add(new PrefabCollidersData
                 {
                     Prefab = prefab,

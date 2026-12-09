@@ -12,8 +12,6 @@ using System.Linq;
 using System.Reflection;
 using CustomPlayerEffects;
 using LabApi.Features.Wrappers;
-using LabApiExtensions.Extensions;
-using LabApiExtensions.FakeExtension;
 using Mirror;
 using ThaumielMapEditor.API.Helpers;
 using ThaumielMapEditor.API.Struct;
@@ -81,6 +79,9 @@ namespace ThaumielMapEditor.API.Extensions
 
         private static readonly ConcurrentDictionary<(Type Type, string FunctionName), CachedRpc> RpcCache = new();
 
+        public static string GetLongFuncName(Type type, MethodInfo method) =>
+            method.ReturnType.FullName + " " + type.FullName + "::" + method.Name + "(" + string.Join(",", from x in method.GetParameters() select x.ParameterType.FullName) + ")";
+
         private static CachedRpc? GetCachedRpc(Type type, string functionName)
         {
             if (RpcCache.TryGetValue((type, functionName), out CachedRpc cached))
@@ -93,11 +94,30 @@ namespace ThaumielMapEditor.API.Extensions
                 return null;
             }
 
-            string longFuncName = FakeRpcExtension.GetLongFuncName(type, method);
+            string longFuncName = GetLongFuncName(type, method);
             ushort functionHash = (ushort)longFuncName.GetStableHashCode();
             cached = new CachedRpc(method, functionHash);
             RpcCache[(type, functionName)] = cached;
             return cached;
+        }
+
+        public static bool Write(Type type, object value, NetworkWriterPooled networkWriter)
+        {
+            FieldInfo field = typeof(Writer<>).MakeGenericType(type).GetField("write", BindingFlags.Static | BindingFlags.Public);
+            if (field == null)
+            {
+                Logger.Warn($"Tried to write type: '{type}' but has no NetworkWriter.");
+                return false;
+            }
+
+            if (field.GetValue(null) is not Delegate obj)
+            {
+                Logger.Warn($"Writer<{type}>.write is not a delegate.");
+                return false;
+            }
+
+            obj.DynamicInvoke(networkWriter, value);
+            return true;
         }
 
         /// <summary>
@@ -118,7 +138,7 @@ namespace ThaumielMapEditor.API.Extensions
             using NetworkWriterPooled networkWriterPooled = NetworkWriterPool.Get();
             foreach (object obj in objects)
             {
-                if (!MirrorWriterExtension.Write(obj.GetType(), obj, networkWriterPooled))
+                if (!Write(obj.GetType(), obj, networkWriterPooled))
                 {
                     LogManager.Error($"No NetworkWriter found for type {obj.GetType()}");
                     return;

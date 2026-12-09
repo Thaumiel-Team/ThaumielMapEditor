@@ -20,12 +20,12 @@ namespace ThaumielMapEditor.Events.EventArgs.Handlers
 
         public static event LabEventHandler<MapDestroyedEventArgs>? MapDestroyed;
 
-        internal static void OnMapSpawning(MapSpawningEventArgs ev) => MapSpawning.InvokeEvent(ev);
+        internal static void OnMapSpawning(MapSpawningEventArgs ev) => MapSpawning?.Invoke(ev);
 
-        internal static void OnMapSpawned(MapSpawnedEventArgs ev) => MapSpawned.InvokeEvent(ev);
+        internal static void OnMapSpawned(MapSpawnedEventArgs ev) => MapSpawned?.Invoke(ev);
 
-        internal static void OnMapDestroying(MapDestroyingEventArgs ev) => MapDestroying.InvokeEvent(ev);
+        internal static void OnMapDestroying(MapDestroyingEventArgs ev) => MapDestroying?.Invoke(ev);
 
-        internal static void OnMapDestroyed(MapDestroyedEventArgs ev) => MapDestroyed.InvokeEvent(ev);
+        internal static void OnMapDestroyed(MapDestroyedEventArgs ev) => MapDestroyed?.Invoke(ev);
     }
 }

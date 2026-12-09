@@ -6,7 +6,6 @@
 // -----------------------------------------------------------------------
 
 using LabApi.Features.Wrappers;
-using LabApiExtensions.Extensions;
 using System;
 using System.Collections.Generic;
 using TeleporterDef = ThaumielMapEditor.API.Blocks.Definitions.Teleporter;
@@ -344,7 +343,9 @@ namespace ThaumielMapEditor.API.Components
             if (Teleporter.Targets.Count == 0)
                 return null;
 
-            Guid targetId = Teleporter.Targets.GetRandom();
+            if (!Teleporter.Targets.TryGetRandomItem(out var targetId))
+                return null;
+                
             if (!TeleporterDef.Server.Teleporters.TryGetValue(targetId, out TeleporterDef.Server? target))
                 return null;
 

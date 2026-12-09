@@ -7,6 +7,7 @@
 
 using AdminToys;
 using HarmonyLib;
+using InventorySystem.Items;
 using LabApi.Features.Wrappers;
 using LabApi.Loader.Features.Yaml.CustomConverters;
 using MapGeneration;
@@ -1119,7 +1120,7 @@ namespace ThaumielMapEditor.API.Helpers
         /// <param name="fileName">The file name of the schematic.</param>
         /// <param name="position">The world position at which to place the schematic.</param>
         /// <returns>The created schematic.</returns>
-        public static SchematicData CreateSchematic(string fileName, Vector3 position) =>
+        public static SchematicData? CreateSchematic(string fileName, Vector3 position) =>
             CreateSchematic(fileName, position, Quaternion.identity, Vector3.one);
 
         /// <summary>
@@ -1129,7 +1130,7 @@ namespace ThaumielMapEditor.API.Helpers
         /// <param name="position">The world position at which to place the schematic.</param>
         /// <param name="rotation">The rotation to apply to the schematic.</param>
         /// <returns>The created schematic.</returns>
-        public static SchematicData CreateSchematic(string fileName, Vector3 position, Quaternion rotation) =>
+        public static SchematicData? CreateSchematic(string fileName, Vector3 position, Quaternion rotation) =>
             CreateSchematic(fileName, position, rotation, Vector3.one);
 
         /// <summary>
@@ -1140,7 +1141,7 @@ namespace ThaumielMapEditor.API.Helpers
         /// <param name="rotation">The rotation to apply to the schematic.</param>
         /// <param name="scale">The scale to apply to the schematic.</param>
         /// <returns>The created schematic.</returns>
-        public static SchematicData CreateSchematic(string fileName, Vector3 position, Quaternion rotation, Vector3 scale)
+        public static SchematicData? CreateSchematic(string fileName, Vector3 position, Quaternion rotation, Vector3 scale)
         {
             if (scale == default)
                 scale = Vector3.one;
@@ -1152,6 +1153,12 @@ namespace ThaumielMapEditor.API.Helpers
                 RootObjectId = -1,
                 Primitive = LabPrimitive.Create()
             };
+
+            if (schematic.Primitive == null)
+            {
+                LogManager.Error($"Failed to create base primitive for schematic '{fileName}'");
+                return null;
+            }
 
             schematic.Primitive.Type = PrimitiveToyType.Cube;
             schematic.Primitive.Flags = PrimitiveFlags.None;
@@ -1437,6 +1444,12 @@ namespace ThaumielMapEditor.API.Helpers
             }
 
             schematicData.Primitive = LabPrimitive.Create();
+            if (schematicData.Primitive == null)
+            {
+                LogManager.Error($"Failed to create base primitive for schematic '{schematic.FileName}'");
+                return;
+            }
+
             schematicData.Primitive.Type = PrimitiveToyType.Cube;
             schematicData.Primitive.Flags = PrimitiveFlags.None;
             schematicData.Primitive.Position = position;

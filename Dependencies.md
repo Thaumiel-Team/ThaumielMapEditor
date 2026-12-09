@@ -2,10 +2,6 @@
 - Repo: [Click here](https://github.com/pardeike/Harmony) - (https://github.com/pardeike/Harmony)
 - License: MIT
 
-## LabApiExtensions
-- Repo: [Click here](https://github.com/KadavasKing​dom/LabApiExtensions) - (https://github.com/KadavasKing​dom/LabApiExtensions)
-- License: MIT
-
 ## NAudio
 - Repo: [Click here](https://github.com/naudio/NAudio) - (https://github.com/naudio/NAudio)
 - License: MIT

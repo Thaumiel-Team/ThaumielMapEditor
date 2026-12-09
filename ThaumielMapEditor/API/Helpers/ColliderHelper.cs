@@ -27,6 +27,8 @@ namespace ThaumielMapEditor.API.Helpers
         /// </summary>
         public static Dictionary<SchematicData, HashSet<Collider>> SchematicColliders = [];
 
+        public static Dictionary<PrimitiveToyType, Mesh> ToyByMesh = [];
+
         /// <summary>
         /// Creates the colliders on the server for the client side objects.
         /// </summary>
@@ -483,16 +485,18 @@ namespace ThaumielMapEditor.API.Helpers
             collider.transform.localScale = new Vector3(Math.Abs(primitive.Scale.x), Math.Abs(primitive.Scale.y), Math.Abs(primitive.Scale.z));
 
             MeshCollider mesh = collider.AddComponent<MeshCollider>();
-            foreach (PrimitiveToyMeshPair pair in FastResourcesDatabase.GetAll<PrimitiveToyMeshPair>())
+            if (!ToyByMesh.TryGetValue(primitive.PrimitiveType, out Mesh? toyMesh))
             {
-                if (pair.Type != primitive.PrimitiveType)
-                    continue;
-
-                mesh.sharedMesh = pair.Mesh;
+                PrimitiveToyMeshPair? pair = FastResourcesDatabase.GetFirst<PrimitiveToyMeshPair>(p => p.Type == primitive.PrimitiveType);
+                
+                toyMesh = pair?.Mesh;
+                if (toyMesh != null)
+                    ToyByMesh[primitive.PrimitiveType] = toyMesh;
             }
 
-            if (mesh != null)
+            if (toyMesh != null)
             {
+                mesh.sharedMesh = toyMesh;
                 primitive.ServerCollider = mesh;
                 if (!SchematicColliders.TryGetValue(primitive.Schematic, out var value))
                 {

@@ -6,6 +6,7 @@
 // -----------------------------------------------------------------------
 
 using Interactables.Interobjects.DoorUtils;
+using LabApi.Events.Arguments.PlayerEvents;
 using LabApi.Events.Arguments.ServerEvents;
 using LabApi.Events.Handlers;
 using ThaumielMapEditor.API.Components.Tools;
@@ -17,19 +18,19 @@ namespace ThaumielMapEditor.Events
     {
         public static void Register()
         {
-            ServerEvents.DoorDamaged += OnDoorDamaged;
+            PlayerEvents.DoorDamaged += OnDoorDamaged;
             ServerEvents.DoorLockChanged += OnDoorLockChanged;
             DoorEvents.OnDoorAction += OnDoorAction;
         }
 
         public static void Unregister()
         {
-            ServerEvents.DoorDamaged -= OnDoorDamaged;
+            PlayerEvents.DoorDamaged -= OnDoorDamaged;  
             ServerEvents.DoorLockChanged -= OnDoorLockChanged;
             DoorEvents.OnDoorAction -= OnDoorAction;
         }
 
-        private static void OnDoorDamaged(DoorDamagedEventArgs ev)
+        private static void OnDoorDamaged(PlayerDoorDamagedEventArgs ev)
         {
             Dispatch(ev.Door?.Base, EventType.OnDoorDamaged);
         }

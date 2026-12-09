@@ -98,18 +98,41 @@ namespace ThaumielMapEditor.API.Data
                     continue;
                 }
 
+                Vector3 size;
+                switch (collider)
+                {
+                    case BoxCollider box:
+                        size = box.size;
+                        break;
+
+                    case SphereCollider sphere:
+                        size = Vector3.one * sphere.radius * 2f;
+                        break;
+
+                    case CapsuleCollider capsule:
+                        size = new Vector3(capsule.radius * 2f, capsule.height, capsule.radius * 2f);
+                        break;
+
+                    case MeshCollider mesh:
+                        if (mesh.sharedMesh == null)
+                        {
+                            LogManager.Warn($"Skipping mesh collider with no shared mesh on '{mesh.gameObject.name}'.");
+                            continue;
+                        }
+
+                        size = mesh.sharedMesh.bounds.size;
+                        break;
+                        
+                    default:
+                        LogManager.Warn($"Skipping unsupported collider type '{collider.GetType().Name}' on '{collider.gameObject.name}'.");
+                        continue;
+                }
+
                 ColliderData data = new()
                 {
                     Type = type,
                     LocalPosition = collider.transform.localPosition,
-                    Size = collider switch
-                    {
-                        BoxCollider box => box.size,
-                        SphereCollider sphere => Vector3.one * sphere.radius * 2f,
-                        CapsuleCollider capsule => new Vector3(capsule.radius * 2f, capsule.height, capsule.radius * 2f),
-                        MeshCollider mesh => mesh.sharedMesh.bounds.size,
-                        _ => throw new NotSupportedException()
-                    },
+                    Size = size,
                     Rotation = collider.transform.localRotation
                 };
 

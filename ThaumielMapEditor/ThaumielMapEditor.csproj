@@ -19,14 +19,11 @@
     <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.*" />
     <PackageReference Include="MessagePack" Version="3.1.12" />
     <PackageReference Include="System.Text.Json" Version="10.0.1" />
+    <PackageReference Include="System.Collections.Immutable" Version="10.0.0" />
     <PackageReference Include="Costura.Fody" Version="6.0.0" PrivateAssets="all" />
-    <PackageReference Include="SecretLabNAudio.Core" Version="2.1.0" />
     <PackageReference Include="Lib.Harmony" Version="2.4.2" />
   </ItemGroup>
   <ItemGroup>
-    <!--Dependencies-->
-    <Reference Include="LabApiExtensions" Publicize="true" HintPath="deps/LabApiExtensions.dll" />
-
     <!--SL References-->
     <Reference Include="LabApi" Publicize="true" HintPath="$(SL_REFERENCES)/LabApi.dll" />
     <Reference Include="DigitalDust" Publicize="true" HintPath="$(SL_REFERENCES)/DigitalDust.dll" />

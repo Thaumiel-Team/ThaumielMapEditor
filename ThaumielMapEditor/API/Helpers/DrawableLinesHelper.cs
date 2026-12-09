@@ -506,6 +506,7 @@ namespace ThaumielMapEditor.API.Helpers
                 case Waypoint.Server:
                     break;
 
+/*
                 case Speaker.Server speak when speak.MaxDistance > 0f || speak.MinDistance > 0f:
                     bool drew = false;
 
@@ -525,6 +526,7 @@ namespace ThaumielMapEditor.API.Helpers
                         return;
 
                     break;
+*/
             }
 
             Vector3 scale = obj.Scale;
