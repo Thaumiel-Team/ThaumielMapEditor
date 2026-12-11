@@ -31,7 +31,6 @@ namespace ThaumielMapEditor.API.Helpers.BlockParser
 
         public override void Execute(object obj)
         {
-/*
             if (obj is not Speaker.Server server)
             {
                 LogManager.Warn("obj is not a Speaker.Server.");
@@ -39,7 +38,6 @@ namespace ThaumielMapEditor.API.Helpers.BlockParser
             }
 
             server.Volume = Volume;
-*/
         }
     }
 
@@ -49,7 +47,6 @@ namespace ThaumielMapEditor.API.Helpers.BlockParser
 
         public override void Execute(object obj)
         {
-/*
             if (obj is not Speaker.Server server)
             {
                 LogManager.Warn("obj is not a Speaker.Server.");
@@ -57,7 +54,6 @@ namespace ThaumielMapEditor.API.Helpers.BlockParser
             }
 
             server.IsSpatial = IsSpatial;
-*/
         }
     }
 
@@ -67,7 +63,6 @@ namespace ThaumielMapEditor.API.Helpers.BlockParser
 
         public override void Execute(object obj)
         {
-/*
             if (obj is not Speaker.Server server)
             {
                 LogManager.Warn("obj is not a Speaker.Server.");
@@ -75,7 +70,6 @@ namespace ThaumielMapEditor.API.Helpers.BlockParser
             }
 
             server.MinDistance = MinDistance;
-*/
         }
     }
 
@@ -85,7 +79,6 @@ namespace ThaumielMapEditor.API.Helpers.BlockParser
 
         public override void Execute(object obj)
         {
-/*
             if (obj is not Speaker.Server server)
             {
                 LogManager.Warn("obj is not a Speaker.Server.");
@@ -93,7 +86,6 @@ namespace ThaumielMapEditor.API.Helpers.BlockParser
             }
 
             server.MaxDistance = MaxDistance;
-*/
         }
     }
 
@@ -103,7 +95,6 @@ namespace ThaumielMapEditor.API.Helpers.BlockParser
 
         public override void Execute(object obj)
         {
-/*
             if (obj is not Speaker.Server server)
             {
                 LogManager.Warn("obj is not a Speaker.Server.");
@@ -111,7 +102,6 @@ namespace ThaumielMapEditor.API.Helpers.BlockParser
             }
 
             server.Loop = Loop;
-*/
         }
     }
 
@@ -121,7 +111,6 @@ namespace ThaumielMapEditor.API.Helpers.BlockParser
 
         public override void Execute(object obj)
         {
-/*
             if (obj is not Speaker.Server server)
             {
                 LogManager.Warn("obj is not a Speaker.Server.");
@@ -129,7 +118,6 @@ namespace ThaumielMapEditor.API.Helpers.BlockParser
             }
 
             server.Path = Path;
-*/
         }
     }
 
@@ -139,7 +127,6 @@ namespace ThaumielMapEditor.API.Helpers.BlockParser
 
         public override void Execute(object obj)
         {
-/*
             if (obj is not Speaker.Server server)
             {
                 LogManager.Warn("obj is not a Speaker.Server.");
@@ -149,7 +136,6 @@ namespace ThaumielMapEditor.API.Helpers.BlockParser
             string path = string.IsNullOrEmpty(FilePath) ? server.Path : FilePath;
             LogManager.Debug($"Playing audio on speaker. Path='{path}'.");
             server.Play(path);
-*/
         }
     }
 
@@ -157,7 +143,6 @@ namespace ThaumielMapEditor.API.Helpers.BlockParser
     {
         public override void Execute(object obj)
         {
-/*
             if (obj is not Speaker.Server server)
             {
                 LogManager.Warn("obj is not a Speaker.Server.");
@@ -166,7 +151,6 @@ namespace ThaumielMapEditor.API.Helpers.BlockParser
 
             LogManager.Debug("Pausing speaker.");
             server.Pause();
-*/
         }
     }
 
@@ -174,7 +158,6 @@ namespace ThaumielMapEditor.API.Helpers.BlockParser
     {
         public override void Execute(object obj)
         {
-/*
             if (obj is not Speaker.Server server)
             {
                 LogManager.Warn("obj is not a Speaker.Server.");
@@ -183,7 +166,6 @@ namespace ThaumielMapEditor.API.Helpers.BlockParser
 
             LogManager.Debug("Unpausing speaker.");
             server.Unpause();
-*/
         }
     }
 
@@ -214,15 +196,15 @@ namespace ThaumielMapEditor.API.Helpers.BlockParser
                 "Position" => server.Position,
                 "Rotation" => server.Rotation,
                 "Scale" => server.Scale,
-                // "Player" => server.Player,
-                // "Volume" => server.Volume,
-                // "IsSpatial" => server.IsSpatial,
-                // "MinDistance" => server.MinDistance,
-                // "MaxDistance" => server.MaxDistance,
-                // "Loop" => server.Loop,
-                // "Id" => server.Id,
-                // "Path" => server.Path,
-                // "IsPlaying" => server.Player != null && server.Player.Speaker.IsPlaying,
+                "Player" => server.Player,
+                "Volume" => server.Volume,
+                "IsSpatial" => server.IsSpatial,
+                "MinDistance" => server.MinDistance,
+                "MaxDistance" => server.MaxDistance,
+                "Loop" => server.Loop,
+                "Id" => server.Id,
+                "Path" => server.Path,
+                "IsPlaying" => server.Player != null && server.Player.Speaker.IsPlaying,
                 _ => LogUnknownProperty(Property)
             };
         }

@@ -24,5 +24,6 @@ namespace ThaumielMapEditor.API.Enums
         Adrenaline = 6,
         ExperimentalWeapon = 7,
         PersonnelLocker = 8,
+        PedestalRounded = 9,
     }
 }

@@ -141,6 +141,11 @@ namespace ThaumielMapEditor.API.Data
         public List<LODData> LODZones { get; internal set; } = [];
 
         /// <summary>
+        /// Gets or sets other information for this schematic. 
+        /// </summary>
+        public Dictionary<string, string> Info { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>
         /// A list of all spawned <see cref="ClientObject"/> instances.
         /// </summary>
         public List<ClientObject> SpawnedClientObjects = [];
@@ -1222,6 +1227,8 @@ namespace ThaumielMapEditor.API.Data
 
         internal void DestroyInternal()
         {
+            TriangleLod.Destroy(this);
+
             foreach (KeyValuePair<LODZone, SchematicData> kvp in Loader.SchematicLODZones.Where(s => s.Value == this).ToArray())
             {
                 if (kvp.Key == null)

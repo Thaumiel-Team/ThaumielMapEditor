@@ -5,6 +5,8 @@
       MessagePack.Annotations
       Microsoft.NET.StringTools
       System.Threading.Tasks.Extensions
+      LabApiExtensions
+      SecretLabNAudio.Core
     </IncludeAssemblies>
   </Costura>
 </Weavers>

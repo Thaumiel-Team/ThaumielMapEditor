@@ -37,6 +37,11 @@ namespace ThaumielMapEditor.API.Blocks
             [ObjectType.Speaker] = static () => new Speaker(),
             [ObjectType.PlayerSpawnPoint] = static () => new PlayerSpawnPoint(),
             [ObjectType.RagdollSpawner] = static () => new RagdollSpawner(),
+            [ObjectType.Tesla] = static () => new Tesla(),
+            [ObjectType.BarbedWire] = static () => new BarbedWire(),
+            [ObjectType.Phone] = static () => new Phone(),
+            [ObjectType.Generator] = static () => new Generator(),
+            [ObjectType.MetalDetector] = static () => new MetalDetector()
         };
 
         private static readonly Dictionary<Type, ObjectType> RuntimeTypes = BuildRuntimeTypes();

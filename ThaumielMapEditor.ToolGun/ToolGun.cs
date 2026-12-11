@@ -25,7 +25,7 @@ namespace ThaumielMapEditor.ToolGun
 {
     public class ToolGun : CustomFirearmBase
     {
-        public override string DisplayName { get; set; } = "TME ToolGun";
+        public required override string DisplayName { get; set; } = "TME ToolGun";
         public override string CustomItemName { get; set; } = "tmetoolgun";
         public override string Description { get; set; } = "The ToolGun for TME.";
         public override ItemType Type { get; } = ItemType.GunCOM18;

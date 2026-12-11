@@ -24,6 +24,7 @@ namespace ThaumielMapEditor.API.Binary
                 FileName = schematic.FileName ?? string.Empty,
                 Rotation = schematic.Rotation,
                 Scale = schematic.Scale,
+                Info = schematic.Info
             };
 
             foreach (SerializableObject obj in schematic.Objects)
@@ -138,6 +139,7 @@ namespace ThaumielMapEditor.API.Binary
                 FileName = packed.FileName ?? string.Empty,
                 Rotation = packed.Rotation,
                 Scale = packed.Scale,
+                Info = packed.Info
             };
 
             foreach (PackedObject obj in packed.Objects)

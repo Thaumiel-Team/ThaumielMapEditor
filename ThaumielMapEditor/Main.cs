@@ -33,7 +33,7 @@ namespace ThaumielMapEditor
         public override string Name => "Thaumiel Map Editor";
         public override string Description => ":3";
         public override string Author => "Mr. Baguetter";
-        public override Version Version { get; } = new(0, 12, 0);
+        public override Version Version { get; } = new(1, 0, 0);
         public override Version RequiredApiVersion { get; } = LabApiProperties.CurrentVersion;
         public override LoadPriority Priority { get; } = LoadPriority.Medium;
         public string HarmonyId { get; private set; } = string.Empty;

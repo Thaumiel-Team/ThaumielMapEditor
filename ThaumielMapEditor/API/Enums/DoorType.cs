@@ -38,6 +38,36 @@ namespace ThaumielMapEditor.API.Enums
         /// <summary>
         /// The containment bulkheads in heavy containment zone
         /// </summary>
-        BulkHead = 5
+        BulkHead = 5,
+
+        /// <summary>
+        /// The double doors at the surface entrance
+        /// </summary>
+        SurfaceExteriorDoor = 6,
+
+        /// <summary>
+        /// The single doors inside the surface zone
+        /// </summary>
+        SurfaceInteriorDoor = 7,
+
+        /// <summary>
+        /// The double doors inside the surface zone
+        /// </summary>
+        SurfaceDoubleDoor = 8,
+
+        /// <summary>
+        /// The white garage door
+        /// </summary>
+        GarageDoorWhite = 9,
+
+        /// <summary>
+        /// The tall white garage door
+        /// </summary>
+        GarageDoorWhiteTall = 10,
+
+        /// <summary>
+        /// The yellow garage door
+        /// </summary>
+        GarageDoorYellow = 11
     }
 }

@@ -52,6 +52,11 @@ namespace ThaumielMapEditor.API.Serialization
         public List<SerializableLOD> LOD { get; set; } = [];
 
         /// <summary>
+        /// Gets or sets other information for this schematic. 
+        /// </summary>
+        public Dictionary<string, string> Info { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>
         /// Gets the number of serialized objects in this schematic.
         /// </summary>
         public int ObjectCount => Objects.Count + ServerSideObjects.Count;

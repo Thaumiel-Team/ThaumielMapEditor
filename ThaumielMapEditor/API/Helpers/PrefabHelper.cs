@@ -5,14 +5,20 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using AdminToys;
+using Hazards;
 using Interactables.Interobjects.DoorUtils;
 using InventorySystem.Items.Firearms.Attachments;
 using MapGeneration.Distributors;
 using MapGeneration.RoomConnectors;
 using Mirror;
+using PlayerRoles.Voice.LandlinePhones;
 using ThaumielMapEditor.API.Data;
+using ThaumielMapEditor.API.Enums;
+using ThaumielMapEditor.API.Extensions;
 using UnityEngine;
 
 namespace ThaumielMapEditor.API.Helpers
@@ -31,17 +37,15 @@ namespace ThaumielMapEditor.API.Helpers
 
         public static PrimitiveObjectToy? PrimitiveObject { get; private set; }
         public static LightSourceToy? LightSource { get; private set; }
-        public static DoorVariant? DoorLcz { get; private set; }
-        public static DoorVariant? DoorHcz { get; private set; }
-        public static DoorVariant? DoorEz { get; private set; }
-        public static DoorVariant? DoorHeavyBulk { get; private set; }
-        public static DoorVariant? DoorGate { get; private set; }
         public static WorkstationController? Workstation { get; private set; }
         public static InvisibleInteractableToy? Interactable { get; private set; }
         public static CapybaraToy? Capybara { get; private set; }
         public static SpawnableCullingParent? CullingParent { get; private set; }
         public static TextToy? TextToy { get; private set; }
         public static WaypointToy? WaypointToy { get; private set; }
+        public static BarbedWireHazard? BarbedWire { get; private set; }
+        public static TeslaGate? Tesla { get; private set; }
+        public static LandlinePhone? Phone { get; private set; }
         public static ShootingTarget? ShootingTargetSport { get; private set; }
         public static ShootingTarget? ShootingTargetDBoy { get; private set; }
         public static ShootingTarget? ShootingTargetBinary { get; private set; }
@@ -52,7 +56,10 @@ namespace ThaumielMapEditor.API.Helpers
         public static Locker? LockerAdrenalineMedkit { get; private set; }
         public static Locker? LockerExperimentalWeapon { get; private set; }
         public static Locker? Pedestal { get; private set; }
-        public static Locker? PersonnelLocker { get; private set; }
+        public static Locker? PedestalRounded { get; private set; }
+        public static Dictionary<PersonnelLockerType, Locker> PersonnelLocker { get; private set; } = [];
+        public static Dictionary<DoorType, DoorVariant> Doors { get; private set; } = [];
+        public static Dictionary<GeneratorType, GeneratorBase> Generators { get; private set; } = [];
         public static Scp079CameraToy? CameraLcz { get; private set; }
         public static Scp079CameraToy? CameraHcz { get; private set; }
         public static Scp079CameraToy? CameraSz { get; private set; }
@@ -66,6 +73,7 @@ namespace ThaumielMapEditor.API.Helpers
         public static GameObject? HugeOrangePipes { get; private set; }
         public static GameObject? PipesLong { get; private set; }
         public static GameObject? BrokenElectricalBox { get; private set; }
+        public static MetalGateHazard? MetalDetector { get; private set; }
 
         public static void RegisterPrefabs()
         {
@@ -99,23 +107,47 @@ namespace ThaumielMapEditor.API.Helpers
                     switch (prefabName)
                     {
                         case "LCZ BreakableDoor":
-                            DoorLcz = doorVariant;
+                            Doors[DoorType.Lcz] = doorVariant;
                             continue;
                             
                         case "HCZ BreakableDoor":
-                            DoorHcz = doorVariant;
+                            Doors[DoorType.Hcz] = doorVariant;
                             continue;
 
                         case "EZ BreakableDoor":
-                            DoorEz = doorVariant;
+                            Doors[DoorType.Ez] = doorVariant;
                             continue;
 
                         case "HCZ BulkDoor":
-                            DoorHeavyBulk = doorVariant;
+                            Doors[DoorType.BulkHead] = doorVariant;
                             continue;
 
                         case "Spawnable Unsecured Pryable GateDoor":
-                            DoorGate = doorVariant;
+                            Doors[DoorType.Gate] = doorVariant;
+                            continue;
+
+                        case "SZ Exterior Double Door":
+                            Doors[DoorType.SurfaceDoubleDoor] = doorVariant;
+                            continue;
+
+                        case "SZ Exterior Single door":
+                            Doors[DoorType.SurfaceExteriorDoor] = doorVariant;
+                            continue;
+
+                        case "SZ Interior Single door":
+                            Doors[DoorType.SurfaceInteriorDoor] = doorVariant;
+                            continue;
+
+                        case "GarageDoor_White Variant":
+                            Doors[DoorType.GarageDoorWhite] = doorVariant;
+                            continue;
+
+                        case "GarageDoor_White_Tall":
+                            Doors[DoorType.GarageDoorWhiteTall] = doorVariant;
+                            continue;
+
+                        case "GarageDoor_Yellow":
+                            Doors[DoorType.GarageDoorYellow] = doorVariant;
                             continue;
                     }
                 }
@@ -246,17 +278,33 @@ namespace ThaumielMapEditor.API.Helpers
                             LockerAdrenalineMedkit = locker;
                             continue;
 
-                        case "Scp500PedestalStructure Variant":
+                        case "PedestalStructure":
                             Pedestal = locker;
+                            continue;
+
+                        case "PedestalStructureRounded Variant":
+                            PedestalRounded = locker;
                             continue;
 
                         case "Experimental Weapon Locker":
                             LockerExperimentalWeapon = locker;
                             continue;
+                    }
 
-                        case "Personnel Locker":
-                            PersonnelLocker = locker;
+                    if (prefabName.Contains("PersonnelLocker"))
+                    {
+                        prefabName = prefabName.Replace("PersonnelLocker", "");
+                        if (!Enum.TryParse(prefabName, true, out PersonnelLockerType type))
+                        {
+                            LogManager.Warn($"Failed to parse '{prefabName}' to PersonnelLockerType");
                             continue;
+                        }
+                        
+                        if (PersonnelLocker.ContainsKey(type))
+                            continue;
+
+                        PersonnelLocker.Add(type, locker);
+                        continue;
                     }
                 }
 
@@ -276,6 +324,48 @@ namespace ThaumielMapEditor.API.Helpers
                             ShootingTargetBinary = shootingTarget;
                             continue;
                     }
+                }
+
+                if (prefab.TryGetComponent(out TeslaGate tesla))
+                {
+                    if (!prefabName.Contains("Rework"))
+                        continue;
+
+                    Tesla = tesla;
+                    continue;
+                }
+
+                if (prefab.TryGetComponent(out BarbedWireHazard barbed))
+                {
+                    BarbedWire = barbed;
+                    continue;
+                }
+
+                if (prefab.TryGetComponent(out LandlinePhone phone))
+                {
+                    Phone = phone;
+                    continue;
+                }
+
+                if (prefab.TryGetComponent(out GeneratorBase gen))
+                {
+                    switch (prefabName)
+                    {
+                        case "EmergencySurfaceGeneratorStructure":
+                            Generators[GeneratorType.Surface] = gen;
+                            continue;
+                        
+                        case "Scp079GeneratorStructure":
+                            Generators[GeneratorType.Normal] = gen;
+                            continue;
+                    }
+                }
+
+                if (prefab.TryGetComponent(out MetalGateHazard metal))
+                {
+                    MetalDetector = metal;
+                    LogManager.Info($"{prefabName} components: {prefab.PrintComponentTree()}");
+                    continue;
                 }
             }
 

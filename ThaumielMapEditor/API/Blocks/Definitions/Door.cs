@@ -10,7 +10,6 @@ using Interactables.Interobjects.DoorUtils;
 using MapGeneration.RoomConnectors;
 using MEC;
 using Mirror;
-using System;
 using ThaumielMapEditor.API.Binary.Attributes;
 using ThaumielMapEditor.API.Data;
 using ThaumielMapEditor.API.Enums;
@@ -34,25 +33,12 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
         public sealed class Server : ServerObject
         {
             /// <summary>
-            /// Returns the <see cref="DoorVariant"/> prefab that corresponds to the given <see cref="DoorType"/>.
+            /// Returns the <see cref="DoorVariant"/> prefab that matches the given <see cref="DoorType"/>.
             /// </summary>
             /// <param name="type">The door type to look up.</param>
-            /// <returns>The matching <see cref="DoorVariant"/> prefab, or <c>null</c> if not found.</returns>
-            /// <exception cref="ArgumentOutOfRangeException">
-            /// Thrown when <paramref name="type"/> does not match any known door type.
-            /// </exception>
-            public DoorVariant? GetDoorFromType(DoorType type)
-            {
-                return type switch
-                {
-                    DoorType.Lcz => PrefabHelper.DoorLcz,
-                    DoorType.Hcz => PrefabHelper.DoorHcz,
-                    DoorType.Ez => PrefabHelper.DoorEz,
-                    DoorType.Gate => PrefabHelper.DoorGate,
-                    DoorType.BulkHead => PrefabHelper.DoorHeavyBulk,
-                    _ => throw new ArgumentOutOfRangeException(nameof(type), $"Unknown door type: {type}")
-                };
-            }
+            /// <returns>The matching prefab or <see langword="null"/> when it is not registered.</returns>
+            public DoorVariant? GetDoorFromType(DoorType type) =>
+                PrefabHelper.Doors.TryGetValue(type, out DoorVariant door) ? door : null;
 
             /// <summary>
             /// Reference to the underlying game <see cref="DoorVariant"/> object.
@@ -215,8 +201,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <inheritdoc/>
             public override void SpawnObject(SchematicData schematic, SerializableObject serializable)
             {
-                DoorVariant? door = GetDoorFromType(DoorType);
-                if (door == null)
+                if (!PrefabHelper.Doors.TryGetValue(DoorType, out var door))
                 {
                     LogManager.Warn($"Failed to get DoorVariant from {schematic.FileName}, DoorType: {DoorType}");
                     return;
@@ -244,8 +229,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
 
             public void SpawnObject(SchematicData schematic)
             {
-                DoorVariant? door = GetDoorFromType(DoorType);
-                if (door == null)
+                if (!PrefabHelper.Doors.TryGetValue(DoorType, out var door))
                 {
                     LogManager.Warn($"Failed to get DoorVariant from {schematic.FileName}, DoorType: {DoorType}");
                     return;
@@ -275,8 +259,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
 
             private void SpawnObject()
             {
-                DoorVariant? door = GetDoorFromType(DoorType);
-                if (door == null)
+                if (!PrefabHelper.Doors.TryGetValue(DoorType, out var door))
                 {
                     LogManager.Warn($"Failed to get DoorVariant, DoorType: {DoorType}");
                     return;

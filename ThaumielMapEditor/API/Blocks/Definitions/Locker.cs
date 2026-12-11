@@ -82,6 +82,55 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 }
             }
 
+
+            /// <summary>
+            /// The <see cref="PersonnelLockerType"/> variant for this locker.
+            /// Setting this on a spawned locker respawns it in place with the new prefab
+            /// </summary>
+            [YamlMember(Alias = "PersonnelType")]
+            [BinaryProperty(Name = "PersonnelType")]
+            public PersonnelLockerType PersonnelType
+            {
+                get;
+                set
+                {
+                    if (field == value)
+                        return;
+
+                    if (value == PersonnelLockerType.None)
+                        return;
+
+                    field = value;
+                    if (Base == null || Object == null)
+                        return;
+
+                    if (Type != LockerType.PersonnelLocker)
+                        return;
+
+                    NetworkServer.Destroy(Object);
+                    Respawn();
+                }
+            }
+
+            /// <summary>
+            /// Gets the <see cref="GameLocker"/> prefab for the <paramref name="type"/>.
+            /// </summary>
+            /// <param name="type">The <see cref="PersonnelLockerType"/> prefab to get.</param>
+            /// <returns>A PersonnelLocker as a <see cref="GameLocker"/> if it was registered in <see cref="PrefabHelper.PersonnelLocker"/>.</returns>
+            public static GameLocker? GetPersonnelLockerType(PersonnelLockerType type)
+            {
+                if (!PrefabHelper.PersonnelLocker.TryGetValue(type, out var locker))
+                    return null;
+
+                return locker;
+            }
+
+            /// <summary>
+            /// Gets the <see cref="GameLocker"/> prefab for the <see cref="PersonnelType"/>.
+            /// </summary>
+            /// <returns>The personnel locker prefab or <see langword="null"/> when it is not registered.</returns>
+            public GameLocker? GetPersonnelLockerType() => GetPersonnelLockerType(PersonnelType);
+
             /// <summary>
             /// Maps a <see cref="LockerType"/> value to the corresponding locker prefab from <see cref="PrefabHelper"/>.
             /// </summary>
@@ -99,7 +148,9 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                     LockerType.Medkit => PrefabHelper.LockerRegularMedkit,
                     LockerType.Misc => PrefabHelper.LockerMisc,
                     LockerType.Pedestal => PrefabHelper.Pedestal,
+                    LockerType.PedestalRounded => PrefabHelper.PedestalRounded,
                     LockerType.RifleRack => PrefabHelper.LockerRifleRack,
+                    LockerType.PersonnelLocker => GetPersonnelLockerType(),
                     _ => throw new ArgumentOutOfRangeException(nameof(type), $"Unknown LockerType: {type}")
                 };
             }

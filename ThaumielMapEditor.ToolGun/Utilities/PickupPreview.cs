@@ -69,7 +69,7 @@ namespace ThaumielMapEditor.ToolGun.Utilities
                 Previews.Remove(pickup);
             }
 
-            Pickup? preview = Pickup.Create(pickup.ItemToSpawn, pickup.Position, pickup.Rotation);
+            Pickup? preview = pickup.CreatePickup();
             if (preview == null)
                 return;
 
@@ -107,7 +107,7 @@ namespace ThaumielMapEditor.ToolGun.Utilities
             if (pickup.Object != null || !Owners.Values.Any(o => ReferenceEquals(o, pickup)))
                 return;
 
-            Pickup? preview = Pickup.Create(pickup.ItemToSpawn, pickup.Position, pickup.Rotation);
+            Pickup? preview = pickup.CreatePickup();
             if (preview == null)
                 return;
 

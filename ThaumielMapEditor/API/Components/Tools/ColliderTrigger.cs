@@ -10,8 +10,8 @@ using System.Collections.Generic;
 using System.IO;
 using LabApi.Features.Wrappers;
 using Mirror;
-// using SecretLabNAudio.Core;
-// using SecretLabNAudio.Core.Extensions;
+using SecretLabNAudio.Core;
+using SecretLabNAudio.Core.Extensions;
 using ThaumielMapEditor.API.Binary.Attributes;
 using ThaumielMapEditor.API.Blocks;
 using ThaumielMapEditor.API.Components.Tools.Helpers;
@@ -322,7 +322,6 @@ namespace ThaumielMapEditor.API.Components.Tools
 
         private void HandleAudio(Classes classes, Player player)
         {
-/*
             string? audioPath = Main.Instance?.Config?.AudioPath;
             foreach (PlayAudio play in classes.PlayAudio)
             {
@@ -357,7 +356,6 @@ namespace ThaumielMapEditor.API.Components.Tools
                     LogManager.Error($"Failed to play audio '{play.Path}': {ex.Message}");
                 }
             }
-*/
         }
 
         public void DrawLines()

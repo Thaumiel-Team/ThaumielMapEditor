@@ -156,6 +156,7 @@ namespace ThaumielMapEditor.API.Helpers
             ServerObject.SpawnedObjects.Clear();
             ColliderHelper.SchematicColliders.Clear();
             LODHelper.PlayersInLODZones.Clear();
+            TriangleLod.Clear();
         }
 
         /// <summary>
@@ -671,6 +672,8 @@ namespace ThaumielMapEditor.API.Helpers
                                     
                                     schematicData.SyncWithPlayer(player);
                                 }
+
+                                TriangleLod.LoadSchematic(schematicData);
 
                                 if (Main.Instance.Config.SchematicAnimationPlayOnLoad.TryGetValue(schematicData.FileName, out var animationname))
                                 {
@@ -1454,6 +1457,7 @@ namespace ThaumielMapEditor.API.Helpers
             schematicData.Primitive.Flags = PrimitiveFlags.None;
             schematicData.Primitive.Position = position;
             schematicData.Room = Room.GetRoomAtPosition(schematicData.Position);
+            schematicData.Info = schematic.Info;
             if (rotation != default)
             {
                 schematicData.Primitive.Rotation = rotation;

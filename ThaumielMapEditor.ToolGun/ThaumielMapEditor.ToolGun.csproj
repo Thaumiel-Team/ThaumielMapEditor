@@ -17,7 +17,7 @@
   <ItemGroup>
     <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.*" />
     <PackageReference Include="Lib.Harmony" Version="2.4.2" />
-    <PackageReference Include="SecretAPI" Version="3.4.0" />
+    <PackageReference Include="SecretAPI" Version="4.0.0-beta.1" />
   </ItemGroup>
   <ItemGroup>
     <!--Dependencies-->
@@ -43,6 +43,7 @@
     <Reference Include="UnityEngine" HintPath="$(SL_REFERENCES)/UnityEngine.dll" />
     <Reference Include="UnityEngine.CoreModule" HintPath="$(SL_REFERENCES)/UnityEngine.CoreModule.dll" />
     <Reference Include="UnityEngine.PhysicsModule" HintPath="$(SL_REFERENCES)/UnityEngine.PhysicsModule.dll" />
+    <Reference Include="UnityEngine.UIElementsModule" HintPath="$(SL_REFERENCES)/UnityEngine.UIElementsModule.dll" />
     <Reference Include="Unity.TextMeshPro" HintPath="$(SL_REFERENCES)/Unity.TextMeshPro.dll" />
   </ItemGroup>
 

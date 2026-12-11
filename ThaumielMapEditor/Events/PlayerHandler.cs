@@ -78,6 +78,7 @@ namespace ThaumielMapEditor.Events
 
             PlayerExtensions.EffectCache.Remove(player);
             LODHelper.PlayersInLODZones.Remove(player);
+            TriangleLod.RemovePlayer(player);
             Grab.ReleasePlayer(player);
             DrawableLinesHelper.StopDrawsForPlayer(player);
         }
@@ -125,6 +126,7 @@ namespace ThaumielMapEditor.Events
                 data.SyncWithPlayer(player);
             }
 
+            TriangleLod.Refresh(player);
             CreditHelper.SetTag(player);
         }
     }

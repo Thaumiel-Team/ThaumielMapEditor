@@ -5,6 +5,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
 using System.Collections.Generic;
 using MessagePack;
 
@@ -33,5 +34,8 @@ namespace ThaumielMapEditor.API.Binary
 
         [Key(6)]
         public List<PackedLod> Lod { get; set; } = [];
+
+        [Key(7)]
+        public Dictionary<string, string> Info { get; set; } = new(StringComparer.OrdinalIgnoreCase);
     }
 }

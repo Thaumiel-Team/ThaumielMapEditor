@@ -522,7 +522,9 @@ namespace ThaumielMapEditor.API.Conversion
             foreach (string role in src.Roles)
             {
                 if (TryParseNameOrInt(role, out RoleTypeId roleType))
+                {
                     roles.Add(roleType);
+                }
                 else
                     state.WarnOnce("player-role", $"Unknown player role in map '{state.MapName}', skipping it (e.g. '{id}': '{role}').");
             }

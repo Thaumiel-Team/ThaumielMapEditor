@@ -22,8 +22,12 @@
     <PackageReference Include="System.Collections.Immutable" Version="10.0.0" />
     <PackageReference Include="Costura.Fody" Version="6.0.0" PrivateAssets="all" />
     <PackageReference Include="Lib.Harmony" Version="2.4.2" />
+    <PackageReference Include="SecretLabNAudio.Core" Version="2.2.0-beta.1" />
   </ItemGroup>
   <ItemGroup>
+    <!--Dependencies-->
+    <Reference Include="LabApiExtensions" Publicize="true" HintPath="deps/LabApiExtensions.dll" />
+
     <!--SL References-->
     <Reference Include="LabApi" Publicize="true" HintPath="$(SL_REFERENCES)/LabApi.dll" />
     <Reference Include="DigitalDust" Publicize="true" HintPath="$(SL_REFERENCES)/DigitalDust.dll" />

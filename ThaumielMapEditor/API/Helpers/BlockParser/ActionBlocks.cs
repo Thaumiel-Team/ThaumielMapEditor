@@ -8,8 +8,8 @@
 using System.Reflection;
 using LabApi.Features.Wrappers;
 using ThaumielMapEditor.API.Enums;
-// using SecretLabNAudio.Core;
-// using SecretLabNAudio.Core.Extensions;
+using SecretLabNAudio.Core;
+using SecretLabNAudio.Core.Extensions;
 using System.Linq;
 using HarmonyLib;
 using InventorySystem.Items;
@@ -84,7 +84,6 @@ namespace ThaumielMapEditor.API.Helpers.BlockParser
         public override void Execute()
         {
             LogManager.Debug($"Playing audio '{Path}' vol={Volume} spatial={IsSpatial} min={MinDistance} max={MaxDistance}.");
-/*
             AudioPlayer audioPlayer = AudioPlayer.CreateDefault();
             audioPlayer.WithMinDistance(MinDistance);
             audioPlayer.WithMaxDistance(MaxDistance);
@@ -95,7 +94,6 @@ namespace ThaumielMapEditor.API.Helpers.BlockParser
             }
             else
                 audioPlayer.UseFile(Path, volume: Volume);
-*/
         }
 
         internal bool IsLocalFile(string path = null!)

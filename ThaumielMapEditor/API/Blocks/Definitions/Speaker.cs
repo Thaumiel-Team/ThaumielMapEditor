@@ -7,8 +7,9 @@
 
 using System.IO;
 using LabApi.Features.Wrappers;
-// using SecretLabNAudio.Core;
-// using SecretLabNAudio.Core.Extensions;
+using LabApiExtensions.FakeExtension;
+using SecretLabNAudio.Core;
+using SecretLabNAudio.Core.Extensions;
 using ThaumielMapEditor.API.Binary.Attributes;
 using ThaumielMapEditor.API.Data;
 using ThaumielMapEditor.API.Enums;
@@ -30,7 +31,6 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
         [GitBookPage("Blocks/Definitions/Speaker/Server")]
         public sealed class Server : ServerObject
         {
-/*
             /// <summary>
             /// Gets the <see cref="AudioPlayer"/> instance associated with this speaker.
             /// </summary>
@@ -233,10 +233,8 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 SelectionProxyHelper.DestroyProxy(this);
                 base.DestroyObject(schematic);
             }
-*/
             public void SpawnObject(SchematicData schematic)
             {
-/*
                 SpeakerSettings settings = new()
                 {
                     IsSpatial = IsSpatial,
@@ -265,7 +263,6 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 Player.Speaker.Rotation = Rotation;
                 Player.Speaker.Scale = Scale;
                 NetId = Player.Speaker.Base.netId;
-*/
             }
         }
     }

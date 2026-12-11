@@ -6,7 +6,6 @@
 // -----------------------------------------------------------------------
 
 using InventorySystem.Items.Firearms.Attachments;
-using MapGeneration.Distributors;
 using Mirror;
 using PlayerRoles;
 using System.Collections.Generic;
@@ -15,7 +14,6 @@ using ThaumielMapEditor.API.Data;
 using ThaumielMapEditor.API.Enums;
 using ThaumielMapEditor.API.Helpers;
 using ThaumielMapEditor.API.Serialization;
-using UnityEngine;
 using YamlDotNet.Serialization;
 
 namespace ThaumielMapEditor.API.Blocks.Definitions
