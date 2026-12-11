@@ -45,6 +45,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the camera prefab type.
             /// </summary>
+            [ToolGunSetting("Camera Type")]
             [YamlMember(Alias = "CameraType")]
             [BinaryProperty(Name = "CameraType")]
             public CameraType Type
@@ -67,6 +68,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the display label for the camera.
             /// </summary>
+            [ToolGunSetting("Label")]
             [YamlMember(Alias = "Label")]
             [BinaryProperty(Name = "Label")]
             public string Label
@@ -105,6 +107,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 }
             } = Room.Get(RoomName.SzExterior).First();
 
+            [ToolGunSetting("Room", Key = "Room")]
             [YamlMember(Alias = "Room")]
             [BinaryProperty(Name = "Room")]
             public RoomName RoomName
@@ -116,6 +119,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Vertical rotation constraint applied to the camera.
             /// </summary>
+            [ToolGunSetting("Vertical", Key = "Vertical", Min = -180f, Max = 180f)]
             [YamlMember(Alias = "VerticalConstraint")]
             [BinaryProperty(Name = "VerticalConstraint")]
             public Vector2 VerticalConstraint
@@ -137,6 +141,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Horizontal rotation constraint applied to the camera.
             /// </summary>
+            [ToolGunSetting("Horizontal", Key = "Horizontal", Min = -180f, Max = 180f)]
             [YamlMember(Alias = "HorizontalConstraint")]
             [BinaryProperty(Name = "HorizontalConstraint")]
             public Vector2 HorizontalConstraint
@@ -158,6 +163,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Zoom constraint for the camera (min/max).
             /// </summary>
+            [ToolGunSetting("Zoom", Key = "Zoom", Min = 1f, Max = 120f)]
             [YamlMember(Alias = "ZoomConstraint")]
             [BinaryProperty(Name = "ZoomConstraint")]
             public Vector2 ZoomConstraint

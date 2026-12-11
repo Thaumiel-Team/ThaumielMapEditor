@@ -7,6 +7,7 @@
 
 using AdminToys;
 using Mirror;
+using ThaumielMapEditor.API.Attributes;
 using ThaumielMapEditor.API.Binary.Attributes;
 using ThaumielMapEditor.API.Data;
 using ThaumielMapEditor.API.Enums;
@@ -44,6 +45,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// </summary>
             [YamlMember(Alias = "VisualizeBounds")]
             [BinaryProperty(Name = "VisualizeBounds")]
+            [ToolGunSetting("Visualize Bounds", Key = "Visualize")]
             public bool VisualizeBounds
             {
                 get;
@@ -62,6 +64,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// </summary>
             [YamlMember(Alias = "Priority")]
             [BinaryProperty(Name = "Priority")]
+            [ToolGunSetting("Priority", Min = 0f, Max = 100f)]
             public float Priority
             {
                 get;
@@ -81,6 +84,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// </summary>
             [YamlMember(Alias = "BoundsSize")]
             [BinaryProperty(Name = "BoundsSize")]
+            [ToolGunSetting("Bounds", Key = "Bounds", Min = 0.1f, Max = 50f)]
             public Vector3 BoundsSize
             {
                 get;

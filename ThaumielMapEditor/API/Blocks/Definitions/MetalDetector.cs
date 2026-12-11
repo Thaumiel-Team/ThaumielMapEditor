@@ -12,6 +12,7 @@ using Hazards;
 using InventorySystem.Items;
 using Mirror;
 using PlayerRoles;
+using ThaumielMapEditor.API.Attributes;
 using ThaumielMapEditor.API.Data;
 using ThaumielMapEditor.API.Enums;
 using ThaumielMapEditor.API.Helpers;
@@ -54,6 +55,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the <see cref="ItemFlags"/> that will trigger the alarm.
             /// </summary>
+            [ToolGunSetting("Item Triggers")]
             public ItemFlags ItemTriggers { get; set; } = ItemFlags.Metal;
 
             /// <summary>
@@ -91,6 +93,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets whether roles like <see cref="RoleTypeId.Scp3114"/> or <see cref="RoleTypeId.Scp953"/> will trigger the alarm if their disguised role is in <see cref="TriggerTeams"/> or <see cref="TriggerRoles"/>.
             /// </summary>
+            [ToolGunSetting("Trigger On Disguised Roles", Key = "TriggerOnDisguised")]
             public bool TriggerOnDisguisedRoles
             {
                 get;
@@ -107,6 +110,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets whether ammo will trigger the alarm. 
             /// </summary>
+            [ToolGunSetting("Trigger On Ammo")]
             public bool TriggerOnAmmo { get; set; } = true;
 
             /// <summary>

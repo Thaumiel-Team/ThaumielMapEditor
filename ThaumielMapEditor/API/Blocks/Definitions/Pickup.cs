@@ -13,6 +13,7 @@ using InventorySystem;
 using InventorySystem.Items;
 using InventorySystem.Items.Keycards;
 using LabApi.Features.Wrappers;
+using ThaumielMapEditor.API.Attributes;
 using ThaumielMapEditor.API.Binary.Attributes;
 using ThaumielMapEditor.API.Data;
 using ThaumielMapEditor.API.Enums;
@@ -102,6 +103,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
 
             [YamlMember(Alias = "ItemToSpawn")]
             [BinaryProperty(Name = "ItemToSpawn")]
+            [ToolGunSetting("Item", AfterUpdate = "PickupPreview.Refresh(target);")]
             public ItemType ItemToSpawn
             {
                 get;
@@ -120,14 +122,17 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
 
             [YamlMember(Alias = "SpawnPercentage")]
             [BinaryProperty(Name = "SpawnPercentage")]
+            [ToolGunSetting("Spawn Chance", Min = 0f, Max = 100f)]
             public float SpawnPercentage { get; set; }
 
             [YamlMember(Alias = "MaxAmount")]
             [BinaryProperty(Name = "MaxAmount")]
+            [ToolGunSetting("Max Amount", Min = 0f, Max = 99f)]
             public uint MaxAmount { get; set; }
 
             [YamlMember(Alias = "IsInfinite")]
             [BinaryProperty(Name = "IsInfinite")]
+            [ToolGunSetting("Infinite")]
             public bool IsInfinite { get; set; }
 
             /// <summary>

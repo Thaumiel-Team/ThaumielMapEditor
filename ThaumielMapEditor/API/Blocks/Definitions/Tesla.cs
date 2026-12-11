@@ -6,6 +6,7 @@
 // -----------------------------------------------------------------------
 
 using Mirror;
+using ThaumielMapEditor.API.Attributes;
 using ThaumielMapEditor.API.Binary.Attributes;
 using ThaumielMapEditor.API.Data;
 using ThaumielMapEditor.API.Enums;
@@ -38,6 +39,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// </summary>
             [YamlMember(Alias = "TriggerRange")]
             [BinaryProperty(Name = "TriggerRange")]
+            [ToolGunSetting("Trigger Range", Min = 0f, Max = 30f)]
             public float? TriggerRange
             {
                 get;
@@ -59,6 +61,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// </summary>
             [YamlMember(Alias = "IdleRange")]
             [BinaryProperty(Name = "IdleRange")]
+            [ToolGunSetting("Idle Range", Min = 0f, Max = 30f)]
             public float? IdleRange
             {
                 get;
@@ -80,6 +83,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// </summary>
             [YamlMember(Alias = "WindupTime")]
             [BinaryProperty(Name = "WindupTime")]
+            [ToolGunSetting("Windup Time", Min = 0f, Max = 10f)]
             public float? WindupTime
             {
                 get;
@@ -101,6 +105,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// </summary>
             [YamlMember(Alias = "CooldownTime")]
             [BinaryProperty(Name = "CooldownTime")]
+            [ToolGunSetting("Cooldown Time", Min = 0f, Max = 30f)]
             public float? CooldownTime
             {
                 get;

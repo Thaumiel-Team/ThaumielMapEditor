@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using DrawableLine;
 using PlayerRoles;
+using ThaumielMapEditor.API.Attributes;
 using ThaumielMapEditor.API.Binary.Attributes;
 using ThaumielMapEditor.API.Components;
 using ThaumielMapEditor.API.Data;
@@ -57,6 +58,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// </summary>
             [YamlMember(Alias = "CoolDown")]
             [BinaryProperty(Name = "CoolDown")]
+            [ToolGunSetting("Cooldown", Key = "Cooldown", Min = 0f, Max = 120f)]
             public float CoolDown { get; set; }
 
             /// <summary>
@@ -71,6 +73,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// </summary>
             [YamlMember(Alias = "PerPlayerCooldown")]
             [BinaryProperty(Name = "PerPlayerCooldown")]
+            [ToolGunSetting("Per Player Cooldown", Key = "PerPlayer")]
             public bool PerPlayerCooldown { get; set; }
 
             /// <summary>
@@ -78,6 +81,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// </summary>
             [YamlMember(Alias = "Flags")]
             [BinaryProperty(Name = "Flags")]
+            [ToolGunSetting("Flags")]
             public TeleporterFlags Flags { get; set; }
 
             /// <inheritdoc/>

@@ -8,6 +8,7 @@
 using LabApi.Features.Wrappers;
 using PlayerRoles;
 using PlayerStatsSystem;
+using ThaumielMapEditor.API.Attributes;
 using ThaumielMapEditor.API.Binary.Attributes;
 using ThaumielMapEditor.API.Data;
 using ThaumielMapEditor.API.Enums;
@@ -35,18 +36,22 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
 
             [YamlMember(Alias = "RoleType")]
             [BinaryProperty(Name = "RoleType")]
+            [ToolGunSetting("Role Type", Key = "Role", Group = "Ragdoll", Header = "Ragdoll")]
             public RoleTypeId RoleType { get; set; }
 
             [YamlMember(Alias = "Chance")]
             [BinaryProperty(Name = "Chance")]
+            [ToolGunSetting("Spawn Chance", Key = "Chance", Group = "Ragdoll", Header = "Ragdoll", Min = 0f, Max = 100f)]
             public float SpawnChance { get; set; }
 
             [YamlMember(Alias = "DeathReason")]
             [BinaryProperty(Name = "DeathReason")]
+            [ToolGunSetting("Death Reason", Group = "Ragdoll", Header = "Ragdoll", MaxLength = 128)]
             public string DeathReason { get; set; } = string.Empty;
 
             [YamlMember(Alias = "DollName")]
             [BinaryProperty(Name = "DollName")]
+            [ToolGunSetting("Doll Name", Key = "Name", Group = "Ragdoll", Header = "Ragdoll", MaxLength = 64)]
             public string DollName { get; set; } = string.Empty;
 
             public override ObjectType ObjectType => ObjectType.RagdollSpawner;

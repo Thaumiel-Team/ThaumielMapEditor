@@ -6,6 +6,7 @@
 // -----------------------------------------------------------------------
 
 using Mirror;
+using ThaumielMapEditor.API.Attributes;
 using ThaumielMapEditor.API.Data;
 using ThaumielMapEditor.API.Enums;
 using ThaumielMapEditor.API.Helpers;
@@ -80,6 +81,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the text format string.
             /// </summary>
+            [ToolGunSetting("Text", Key = "Content", Group = "Text", MaxLength = 512)]
             public string Text
             {
                 get => definition.Text;
@@ -87,6 +89,38 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 {
                     definition.Text = value;
                     Base?.TextFormat = value;
+                }
+            }
+
+            /// <summary>
+            /// Gets or sets the display width.
+            /// </summary>
+            [YamlIgnore]
+            [ToolGunSetting("Width", Group = "Text", Min = 0.1f, Max = 50f)]
+            public float Width
+            {
+                get => DisplaySize.x;
+                set
+                {
+                    Vector2 size = DisplaySize;
+                    size.x = value;
+                    DisplaySize = size;
+                }
+            }
+
+            /// <summary>
+            /// Gets or sets the display height.
+            /// </summary>
+            [YamlIgnore]
+            [ToolGunSetting("Height", Group = "Text", Min = 0.1f, Max = 50f)]
+            public float Height
+            {
+                get => DisplaySize.y;
+                set
+                {
+                    Vector2 size = DisplaySize;
+                    size.y = value;
+                    DisplaySize = size;
                 }
             }
 

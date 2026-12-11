@@ -8,6 +8,7 @@
 using System;
 using AdminToys;
 using Mirror;
+using ThaumielMapEditor.API.Attributes;
 using ThaumielMapEditor.API.Binary.Attributes;
 using ThaumielMapEditor.API.Data;
 using ThaumielMapEditor.API.Enums;
@@ -43,6 +44,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// </summary>
             [YamlMember(Alias = "TargetType")]
             [BinaryProperty(Name = "TargetType")]
+            [ToolGunSetting("Target Type")]
             public TargetType Type
             {
                 get;

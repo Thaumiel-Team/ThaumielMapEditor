@@ -127,7 +127,27 @@ namespace ThaumielMapEditor.ToolGun
             LockerChamberChanceSettingId = id++;
             LockerChamberAmountSettingId = id++;
             LockerChamberApplySettingId = id++;
-            LockerChamberClearSettingId = id;
+            LockerChamberClearSettingId = id++;
+            CullingParentBoundsXSettingId = id++;
+            CullingParentBoundsYSettingId = id++;
+            CullingParentBoundsZSettingId = id++;
+            GeneratorLockedSettingId = id++;
+            GeneratorFlagsSettingId = id++;
+            GeneratorRequiredPermissionsSettingId = id++;
+            TeslaTriggerRangeSettingId = id++;
+            TeslaIdleRangeSettingId = id++;
+            TeslaWindupTimeSettingId = id++;
+            TeslaCooldownTimeSettingId = id++;
+            PhoneStateSettingId = id++;
+            PhoneNameSettingId = id++;
+            MetalDetectorItemTriggersSettingId = id++;
+            MetalDetectorTriggerOnDisguisedSettingId = id++;
+            MetalDetectorTriggerOnAmmoSettingId = id++;
+            BarbedWireAllowJailbirdPassSettingId = id++;
+            BarbedWireAllow096ChargePassSettingId = id++;
+            BarbedWireEffectDurationSettingId = id++;
+            BarbedWireEffectIntensitySettingId = id++;
+            BarbedWireAddEffectDurationSettingId = id;
         }
 
         [Description("Server Specific Setting (SSS) IDs used by the ToolGun. Change these if they conflict with another plugin's SSS IDs.")]
@@ -250,5 +270,25 @@ namespace ThaumielMapEditor.ToolGun
         public int LockerChamberAmountSettingId { get; set; }
         public int LockerChamberApplySettingId { get; set; }
         public int LockerChamberClearSettingId { get; set; }
+        public int CullingParentBoundsXSettingId { get; set; }
+        public int CullingParentBoundsYSettingId { get; set; }
+        public int CullingParentBoundsZSettingId { get; set; }
+        public int GeneratorLockedSettingId { get; set; }
+        public int GeneratorFlagsSettingId { get; set; }
+        public int GeneratorRequiredPermissionsSettingId { get; set; }
+        public int TeslaTriggerRangeSettingId { get; set; }
+        public int TeslaIdleRangeSettingId { get; set; }
+        public int TeslaWindupTimeSettingId { get; set; }
+        public int TeslaCooldownTimeSettingId { get; set; }
+        public int PhoneStateSettingId { get; set; }
+        public int PhoneNameSettingId { get; set; }
+        public int MetalDetectorItemTriggersSettingId { get; set; }
+        public int MetalDetectorTriggerOnDisguisedSettingId { get; set; }
+        public int MetalDetectorTriggerOnAmmoSettingId { get; set; }
+        public int BarbedWireAllowJailbirdPassSettingId { get; set; }
+        public int BarbedWireAllow096ChargePassSettingId { get; set; }
+        public int BarbedWireEffectDurationSettingId { get; set; }
+        public int BarbedWireEffectIntensitySettingId { get; set; }
+        public int BarbedWireAddEffectDurationSettingId { get; set; }
     }
 }

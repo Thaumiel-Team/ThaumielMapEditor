@@ -10,6 +10,7 @@ using System.Linq;
 using LabApi.Features.Wrappers;
 using MapGeneration.RoomConnectors;
 using Mirror;
+using ThaumielMapEditor.API.Attributes;
 using ThaumielMapEditor.API.Data;
 using ThaumielMapEditor.API.Enums;
 using ThaumielMapEditor.API.Helpers;
@@ -116,6 +117,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the clutter type.
             /// </summary>
+            [ToolGunSetting("Clutter Type", Key = "Type")]
             public ClutterType Type
             {
                 get => definition.Type;

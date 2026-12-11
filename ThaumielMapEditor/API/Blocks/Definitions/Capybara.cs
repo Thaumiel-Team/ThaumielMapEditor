@@ -7,6 +7,7 @@
 
 using AdminToys;
 using Mirror;
+using ThaumielMapEditor.API.Attributes;
 using ThaumielMapEditor.API.Data;
 using ThaumielMapEditor.API.Enums;
 using ThaumielMapEditor.API.Helpers;
@@ -73,6 +74,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets whether collisions are enabled.
             /// </summary>
+            [ToolGunSetting("Collisions", Key = "Collisions", Group = "Capy", Header = "Capybara")]
             public bool CollisionsEnabled
             {
                 get => definition.CollisionsEnabled;

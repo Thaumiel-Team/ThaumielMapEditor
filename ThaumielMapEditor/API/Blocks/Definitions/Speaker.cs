@@ -10,6 +10,7 @@ using LabApi.Features.Wrappers;
 using LabApiExtensions.FakeExtension;
 using SecretLabNAudio.Core;
 using SecretLabNAudio.Core.Extensions;
+using ThaumielMapEditor.API.Attributes;
 using ThaumielMapEditor.API.Binary.Attributes;
 using ThaumielMapEditor.API.Data;
 using ThaumielMapEditor.API.Enums;
@@ -45,6 +46,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <value>A <see cref="float"/> representing the volume percentage.</value>
             [YamlMember(Alias = "Volume")]
             [BinaryProperty(Name = "Volume")]
+            [ToolGunSetting("Volume", Min = 0f, Max = 100f)]
             public float Volume
             {
                 get;
@@ -62,6 +64,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <value><see langword="true"/> if spatial audio is enabled; otherwise, <see langword="false"/>.</value>
             [YamlMember(Alias = "IsSpatial")]
             [BinaryProperty(Name = "IsSpatial")]
+            [ToolGunSetting("Spatial", Key = "Spatial")]
             public bool IsSpatial
             {
                 get;
@@ -82,6 +85,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// </remarks>
             [YamlMember(Alias = "MinDistance")]
             [BinaryProperty(Name = "MinDistance")]
+            [ToolGunSetting("Min Distance", Min = 0f, Max = 100f)]
             public float MinDistance
             {
                 get;
@@ -99,6 +103,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <value>A <see cref="float"/> representing the maximum distance in world units.</value>
             [YamlMember(Alias = "MaxDistance")]
             [BinaryProperty(Name = "MaxDistance")]
+            [ToolGunSetting("Max Distance", Min = 0f, Max = 100f)]
             public float MaxDistance
             {
                 get;
@@ -115,6 +120,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <value><see langword="true"/> if the audio should loop; otherwise, <see langword="false"/>.</value>
             [YamlMember(Alias = "Loop")]
             [BinaryProperty(Name = "Loop")]
+            [ToolGunSetting("Loop")]
             public bool Loop { get; set; }
 
             /// <summary>
@@ -135,6 +141,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <value>A <see cref="string"/> containing the absolute path to the audio file.</value>
             [YamlMember(Alias = "Path")]
             [BinaryProperty(Name = "Path")]
+            [ToolGunSetting("Path", MaxLength = 256)]
             public string Path { get; set; } = string.Empty;
 
             /// <summary>

@@ -8,6 +8,7 @@
 using System.Collections.Generic;
 using Mirror;
 using PlayerRoles.Voice.LandlinePhones;
+using ThaumielMapEditor.API.Attributes;
 using ThaumielMapEditor.API.Data;
 using ThaumielMapEditor.API.Enums;
 using ThaumielMapEditor.API.Helpers;
@@ -42,6 +43,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// Gets or sets the current phone state.
             /// </summary>
             [YamlIgnore]
+            [ToolGunSetting("State")]
             public PhoneState State
             {
                 get => Base?.CurState ?? PhoneState.Idle;
@@ -52,6 +54,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// Gets or sets the name shown for this phone.
             /// </summary>
             [YamlIgnore]
+            [ToolGunSetting("Phone Name", Key = "Name", MaxLength = 64)]
             public string PhoneName
             {
                 get => Base?.PhoneName ?? string.Empty;

@@ -9,6 +9,7 @@ using InventorySystem.Items.Firearms.Attachments;
 using Mirror;
 using PlayerRoles;
 using System.Collections.Generic;
+using ThaumielMapEditor.API.Attributes;
 using ThaumielMapEditor.API.Binary.Attributes;
 using ThaumielMapEditor.API.Data;
 using ThaumielMapEditor.API.Enums;
@@ -51,6 +52,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// </summary>
             [YamlMember(Alias = "AllowInteractions")]
             [BinaryProperty(Name = "AllowInteractions")]
+            [ToolGunSetting("Allow Interactions")]
             public bool AllowInteractions
             {
                 get;

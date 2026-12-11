@@ -33,5 +33,11 @@ namespace ThaumielMapEditor.ToolGun.Utilities.Settings
         public static readonly CustomHeader Capybara = new("Capybara Settings");
         public static readonly CustomHeader Ragdoll = new("Ragdoll Spawner");
         public static readonly CustomHeader Spawn = new("Spawn Settings");
+        public static readonly CustomHeader CullingParent = new("Culling Parent Settings");
+        public static readonly CustomHeader Generator = new("Generator Settings");
+        public static readonly CustomHeader Tesla = new("Tesla Settings");
+        public static readonly CustomHeader Phone = new("Phone Settings");
+        public static readonly CustomHeader MetalDetector = new("Metal Detector Settings");
+        public static readonly CustomHeader BarbedWire = new("Barbed Wire Settings");
     }
 }

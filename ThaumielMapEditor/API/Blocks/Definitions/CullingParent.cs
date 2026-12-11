@@ -9,6 +9,7 @@ using System;
 using System.Linq;
 using LabApi.Features.Wrappers;
 using Mirror;
+using ThaumielMapEditor.API.Attributes;
 using ThaumielMapEditor.API.Data;
 using ThaumielMapEditor.API.Enums;
 using ThaumielMapEditor.API.Helpers;
@@ -99,6 +100,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the world space bounds size.
             /// </summary>
+            [ToolGunSetting("Bounds", Key = "Bounds", Min = 0.1f, Max = 100f)]
             public Vector3 BoundsSize
             {
                 get => Base != null ? Base.BoundsSize : definition.BoundsSize;

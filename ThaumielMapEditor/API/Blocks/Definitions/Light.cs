@@ -7,6 +7,7 @@
 
 using AdminToys;
 using Mirror;
+using ThaumielMapEditor.API.Attributes;
 using ThaumielMapEditor.API.Data;
 using ThaumielMapEditor.API.Enums;
 using ThaumielMapEditor.API.Helpers;
@@ -124,6 +125,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the intensity of the light.
             /// </summary>
+            [ToolGunSetting("Intensity", Min = 0f, Max = 8f)]
             public float Intensity
             {
                 get => definition.Intensity;
@@ -137,6 +139,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the range of the light.
             /// </summary>
+            [ToolGunSetting("Range", Min = 0f, Max = 60f)]
             public float Range
             {
                 get => definition.Range;
@@ -150,6 +153,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the color of the light.
             /// </summary>
+            [ToolGunSetting("Color")]
             public Color Color
             {
                 get => definition.Color;
@@ -163,6 +167,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the shadow type used by the light.
             /// </summary>
+            [ToolGunSetting("Shadows")]
             public LightShadows Shadows
             {
                 get => definition.Shadows;
@@ -176,6 +181,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the strength of the shadows cast by the light.
             /// </summary>
+            [ToolGunSetting("Shadow Strength", Min = 0f, Max = 1f)]
             public float ShadowStrength
             {
                 get => definition.ShadowStrength;
@@ -189,6 +195,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the type of the light.
             /// </summary>
+            [ToolGunSetting("Light Type")]
             public LightType Type
             {
                 get => definition.Type;
@@ -202,6 +209,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the outer spot angle of the light.
             /// </summary>
+            [ToolGunSetting("Spot Angle", Min = 1f, Max = 179f)]
             public float SpotAngle
             {
                 get => definition.SpotAngle;

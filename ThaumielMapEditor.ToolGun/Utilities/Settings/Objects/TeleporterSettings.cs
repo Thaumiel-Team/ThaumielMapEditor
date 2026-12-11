@@ -12,7 +12,6 @@ using LabApi.Features.Wrappers;
 using SecretAPI.Features.UserSettings;
 using ThaumielMapEditor.API.Blocks.Definitions;
 using ThaumielMapEditor.API.Data;
-using ThaumielMapEditor.API.Enums;
 using ThaumielMapEditor.API.Helpers;
 using static UserSettings.ServerSpecific.SSDropdownSetting;
 
@@ -40,96 +39,6 @@ namespace ThaumielMapEditor.ToolGun.Utilities.Settings.Objects
 
         protected override void HandleSettingUpdate()
         {
-        }
-    }
-
-    public class TeleporterCooldownSetting : CustomSliderSetting
-    {
-        public static int SettingId => Main.Instance.Config.TeleporterCooldownSettingId;
-
-        public TeleporterCooldownSetting() : base(SettingId, "Cooldown", 0f, 120f)
-        {
-        }
-
-        public override CustomHeader Header => ToolGunHeaders.Teleporter;
-
-        protected override bool CanView(Player player) => ObjectSettingsHelper.CanViewServer<Teleporter.Server>(player);
-
-        protected override CustomSetting CreateDuplicate() => new TeleporterCooldownSetting();
-
-        protected override void PersonalizeSetting()
-        {
-            if (KnownOwner != null && ObjectSettingsHelper.TryGetServer(KnownOwner, out Teleporter.Server? teleporter) && teleporter != null)
-                DefaultValue = ToolGunMenu.Clamp(teleporter.CoolDown, 0f, 120f);
-        }
-
-        protected override void HandleSettingUpdate()
-        {
-            if (LastUpdateType == SettingResponseType.Initial)
-                return;
-
-            if (KnownOwner != null && ObjectSettingsHelper.TryGetServer(KnownOwner, out Teleporter.Server? teleporter) && teleporter != null)
-                teleporter.CoolDown = SelectedValueFloat;
-        }
-    }
-
-    public class TeleporterPerPlayerSetting : CustomTwoButtonSetting
-    {
-        public static int SettingId => Main.Instance.Config.TeleporterPerPlayerSettingId;
-
-        public TeleporterPerPlayerSetting() : base(SettingId, "Per Player Cooldown", "Off", "On")
-        {
-        }
-
-        public override CustomHeader Header => ToolGunHeaders.Teleporter;
-
-        protected override bool CanView(Player player) => ObjectSettingsHelper.CanViewServer<Teleporter.Server>(player);
-
-        protected override CustomSetting CreateDuplicate() => new TeleporterPerPlayerSetting();
-
-        protected override void PersonalizeSetting()
-        {
-            if (KnownOwner != null && ObjectSettingsHelper.TryGetServer(KnownOwner, out Teleporter.Server? teleporter) && teleporter != null)
-                Base.DefaultIsB = teleporter.PerPlayerCooldown;
-        }
-
-        protected override void HandleSettingUpdate()
-        {
-            if (LastUpdateType == SettingResponseType.Initial)
-                return;
-
-            if (KnownOwner != null && ObjectSettingsHelper.TryGetServer(KnownOwner, out Teleporter.Server? teleporter) && teleporter != null)
-                teleporter.PerPlayerCooldown = IsOptionB;
-        }
-    }
-
-    public class TeleporterFlagsSetting : EnumDropdownSetting<TeleporterFlags>
-    {
-        public static int SettingId => Main.Instance.Config.TeleporterFlagsSettingId;
-
-        public TeleporterFlagsSetting() : base(SettingId, "Flags")
-        {
-        }
-
-        public override CustomHeader Header => ToolGunHeaders.Teleporter;
-
-        protected override bool CanView(Player player) => ObjectSettingsHelper.CanViewServer<Teleporter.Server>(player);
-
-        protected override CustomSetting CreateDuplicate() => new TeleporterFlagsSetting();
-
-        protected override void PersonalizeSetting()
-        {
-            if (KnownOwner != null && ObjectSettingsHelper.TryGetServer(KnownOwner, out Teleporter.Server? teleporter) && teleporter != null)
-                Base.DefaultOptionIndex = IndexOf(teleporter.Flags);
-        }
-
-        protected override void HandleSettingUpdate()
-        {
-            if (LastUpdateType == SettingResponseType.Initial)
-                return;
-
-            if (KnownOwner != null && ObjectSettingsHelper.TryGetServer(KnownOwner, out Teleporter.Server? teleporter) && teleporter != null)
-                teleporter.Flags = Values[ValidatedSelectedIndex];
         }
     }
 

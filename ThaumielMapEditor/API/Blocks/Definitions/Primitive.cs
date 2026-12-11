@@ -8,6 +8,7 @@
 using AdminToys;
 using LabApi.Features.Wrappers;
 using Mirror;
+using ThaumielMapEditor.API.Attributes;
 using ThaumielMapEditor.API.Components;
 using ThaumielMapEditor.API.Data;
 using ThaumielMapEditor.API.Enums;
@@ -94,6 +95,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the material color.
             /// </summary>
+            [ToolGunSetting("Color")]
             public Color Color
             {
                 get => definition.Color;
@@ -107,6 +109,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the primitive shape.
             /// </summary>
+            [ToolGunSetting("Primitive Type", Key = "Type")]
             public PrimitiveToyType PrimitiveType
             {
                 get => definition.PrimitiveType;
@@ -120,6 +123,8 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the primitive flags.
             /// </summary>
+            [ToolGunSetting("Visible", Key = "Visible", Flag = "Visible")]
+            [ToolGunSetting("Collidable", Key = "Collidable", Flag = "Collidable")]
             public PrimitiveFlags PrimitiveFlags
             {
                 get => definition.PrimitiveFlags;

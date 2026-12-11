@@ -1,0 +1,23 @@
+
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+	  <LangVersion>14</LangVersion>
+    <OutputType>Library</OutputType>
+    <RootNamespace>Generators</RootNamespace>
+    <AssemblyName>Generators</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+	  <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+    <NoWarn>RS2008</NoWarn>
+    <Deterministic>true</Deterministic>
+    <IsRoslynComponent>true</IsRoslynComponent>
+    <Nullable>enable</Nullable>
+    <FileAlignment>512</FileAlignment>
+    <DebugType>full</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.9.2" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>

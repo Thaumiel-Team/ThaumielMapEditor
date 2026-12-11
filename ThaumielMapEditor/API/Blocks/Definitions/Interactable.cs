@@ -7,6 +7,7 @@
 
 using AdminToys;
 using Mirror;
+using ThaumielMapEditor.API.Attributes;
 using ThaumielMapEditor.API.Binary.Attributes;
 using ThaumielMapEditor.API.Data;
 using ThaumielMapEditor.API.Enums;
@@ -74,6 +75,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
 
             [YamlMember(Alias = "Shape")]
             [BinaryProperty(Name = "Shape")]
+            [ToolGunSetting("Shape", Group = "Interact", Header = "Interactable")]
             public ColliderShape Shape
             {
                 get;
@@ -89,6 +91,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
 
             [YamlMember(Alias = "Duration")]
             [BinaryProperty(Name = "Duration")]
+            [ToolGunSetting("Duration", Key = "Duration", Group = "Interact", Header = "Interactable", Min = 0f, Max = 30f)]
             public float InteractionDuration
             {
                 get;
@@ -104,6 +107,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
 
             [YamlMember(Alias = "Locked")]
             [BinaryProperty(Name = "Locked")]
+            [ToolGunSetting("Locked", Key = "Locked", Group = "Interact", Header = "Interactable")]
             public bool IsLocked
             {
                 get;
@@ -119,6 +123,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
 
             [YamlMember(Alias = "Permissions")]
             [BinaryProperty(Name = "Permissions")]
+            [ToolGunSetting("Permissions", Group = "Interact", Header = "Interactable")]
             public DoorPermissionFlags Permissions { get; set; }
 
             public override Vector3 Scale

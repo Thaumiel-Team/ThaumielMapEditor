@@ -10,6 +10,7 @@ using Interactables.Interobjects.DoorUtils;
 using MapGeneration.RoomConnectors;
 using MEC;
 using Mirror;
+using ThaumielMapEditor.API.Attributes;
 using ThaumielMapEditor.API.Binary.Attributes;
 using ThaumielMapEditor.API.Data;
 using ThaumielMapEditor.API.Enums;
@@ -51,6 +52,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// </summary>
             [YamlMember(Alias = "DoorType")]
             [BinaryProperty(Name = "DoorType")]
+            [ToolGunSetting("Door Type", Key = "Type")]
             public DoorType DoorType
             {
                 get;
@@ -73,6 +75,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// </summary>
             [YamlMember(Alias = "Permissions")]
             [BinaryProperty(Name = "Permissions")]
+            [ToolGunSetting("Permissions")]
             public DoorPermissionFlags Permissions
             {
                 get;
@@ -91,6 +94,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// </summary>
             [YamlMember(Alias = "RequireAllPermissions")]
             [BinaryProperty(Name = "RequireAllPermissions")]
+            [ToolGunSetting("Require All Perms", Key = "RequireAllPerms")]
             public bool RequireAllPermissions
             {
                 get;
@@ -109,6 +113,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// </summary>
             [YamlMember(Alias = "Bypass2176")]
             [BinaryProperty(Name = "Bypass2176")]
+            [ToolGunSetting("Bypass 2176", Key = "Bypass2176")]
             public bool Bypass2176
             {
                 get;
@@ -128,6 +133,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// </summary>
             [YamlMember(Alias = "MaxHealth")]
             [BinaryProperty(Name = "MaxHealth")]
+            [ToolGunSetting("Max Health", Min = 0f, Max = 10000f)]
             public float MaxHealth
             {
                 get;
@@ -147,6 +153,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// </summary>
             [YamlMember(Alias = "Health")]
             [BinaryProperty(Name = "Health")]
+            [ToolGunSetting("Health", Min = 0f, Max = 10000f)]
             public float Health
             {
                 get;
@@ -165,6 +172,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// </summary>
             [YamlMember(Alias = "IsOpen")]
             [BinaryProperty(Name = "IsOpen")]
+            [ToolGunSetting("Open", Key = "Open")]
             public bool IsOpen
             {
                 get;
@@ -183,6 +191,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// </summary>
             [YamlMember(Alias = "IsLocked")]
             [BinaryProperty(Name = "IsLocked")]
+            [ToolGunSetting("Locked", Key = "Locked")]
             public bool IsLocked
             {
                 get;

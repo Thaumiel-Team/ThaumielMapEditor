@@ -9,6 +9,7 @@ using Interactables.Interobjects.DoorUtils;
 using LabApi.Features.Wrappers;
 using MapGeneration.Distributors;
 using Mirror;
+using ThaumielMapEditor.API.Attributes;
 using ThaumielMapEditor.API.Data;
 using ThaumielMapEditor.API.Enums;
 using ThaumielMapEditor.API.Helpers;
@@ -42,6 +43,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Whether or not this generator is locked.
             /// </summary>
+            [ToolGunSetting("Locked")]
             public bool Locked
             {
                 get;
@@ -58,6 +60,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 }
             }
 
+            [ToolGunSetting("Flags")]
             public GeneratorFlags Flags
             {
                 get;
@@ -178,6 +181,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 }
             }
 
+            [ToolGunSetting("Required Permissions", Key = "RequiredPermissions")]
             public DoorPermissionFlags RequiredPermissions
             {
                 get;

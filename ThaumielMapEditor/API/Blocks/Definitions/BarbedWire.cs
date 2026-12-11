@@ -10,6 +10,7 @@ using Hazards;
 using LabApi.Features.Wrappers;
 using Mirror;
 using PlayerRoles;
+using ThaumielMapEditor.API.Attributes;
 using ThaumielMapEditor.API.Data;
 using ThaumielMapEditor.API.Enums;
 using ThaumielMapEditor.API.Helpers;
@@ -66,26 +67,31 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets whether a <see cref="JailbirdItem"/> can charge through the barbed wire instance.
             /// </summary>
+            [ToolGunSetting("Allow Jailbird Pass", Key = "AllowJailbirdPass")]
             public bool AllowJailbirdPassThrough { get; set; } = true;
 
             /// <summary>
             /// Gets or sets whether a SCP-096 can charge through the barbed wire instance.
             /// </summary>
+            [ToolGunSetting("Allow 096 Charge Pass", Key = "Allow096ChargePass")]
             public bool Allow096ChargePassThrough { get; set; } = true;
 
             /// <summary>
             /// Gets or sets the duration of the <see cref="BarbedWireEffect"/> that will be applied to a <see cref="Player"/>  when they enter.
             /// </summary>
+            [ToolGunSetting("Effect Duration", Min = 0f, Max = 5f)]
             public float EffectDuration { get; set; } = 0.05f;
 
             /// <summary>
             /// Gets or sets the intensity of the <see cref="BarbedWireEffect"/> that will be applied to a <see cref="Player"/> when they enter.
             /// </summary>
+            [ToolGunSetting("Effect Intensity", Min = 0f, Max = 255f)]
             public byte EffectIntensity { get; set; } = 1;
             
             /// <summary>
             /// Gets or sets whether the <see cref="EffectDuration"/> will be added to a <see cref="Player"/>'s preexisting <see cref="BarbedWireEffect"/> if they have it.
             /// </summary>
+            [ToolGunSetting("Add Effect Duration")]
             public bool AddEffectDuration { get; set; }
 
             /// <inheritdoc/>

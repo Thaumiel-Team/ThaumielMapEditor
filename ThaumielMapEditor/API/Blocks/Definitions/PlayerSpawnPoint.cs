@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using LabApi.Events.Arguments.PlayerEvents;
 using MEC;
 using PlayerRoles;
+using ThaumielMapEditor.API.Attributes;
 using ThaumielMapEditor.API.Data;
 using ThaumielMapEditor.API.Enums;
 using ThaumielMapEditor.API.Helpers;
@@ -39,13 +40,16 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// The percent chance of spawning here. (0 - 100)
             /// </summary>
+            [ToolGunSetting("Chance", Group = "Spawn", Header = "SpawnPoint", Min = 0f, Max = 100f)]
             public float Chance { get; set; }
 
             /// <summary>
             /// The flags that specify if this will be disabled.
             /// </summary>
+            [ToolGunSetting("Disable", Group = "Spawn", Header = "SpawnPoint")]
             public DisableFlags Disable { get; set; }
 
+            [ToolGunSetting("Disabled", Group = "Spawn", Header = "SpawnPoint")]
             public bool Disabled { get; set; }
 
             /// <inheritdoc/>
