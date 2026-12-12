@@ -135,6 +135,45 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             [ToolGunSetting("Infinite")]
             public bool IsInfinite { get; set; }
 
+            [YamlMember(Alias = "Gravity")]
+            [BinaryProperty(Name = "Gravity")]
+            [ToolGunSetting("Gravity")]
+            public bool Gravity
+            {
+                get;
+                set
+                {
+                    if (field == value)
+                        return;
+
+                    field = value;
+                    if (Object == null)
+                        return;
+
+                    ApplyGravityToSpawnedPickups();
+                }
+            }
+
+            private void ApplyGravityToSpawnedPickups()
+            {
+                foreach (LabPickup pickup in LabPickup.List.ToArray())
+                {
+                    if (pickup == null || pickup.IsDestroyed)
+                        continue;
+
+                    if (!SpawnedSerials.Contains(pickup.Serial))
+                        continue;
+
+                    if (Gravity)
+                    {
+                        pickup.TryUnfreeze();
+                        return;
+                    }
+
+                    pickup.TryFreeze();
+                }
+            }
+
             /// <summary>
             /// Custom keycard values used by the custom keycard item types. Supported keys are ItemName, HolderName, Label, Permissions, BodyColor, PermissionsColor, LabelColor, Serial, Rank and Wear.
             /// </summary>
@@ -191,6 +230,9 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 }
 
                 pickup.Spawn();
+                if (!Gravity)
+                    pickup.TryFreeze();
+
                 SpawnedSerials.Add(pickup.Serial);
                 SpawnAmount++;
                 NetId = pickup.Base.netId;
