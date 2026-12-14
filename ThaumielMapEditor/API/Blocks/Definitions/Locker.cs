@@ -17,12 +17,12 @@ using ThaumielMapEditor.API.Helpers;
 using ThaumielMapEditor.API.Serialization;
 using UnityEngine;
 using YamlDotNet.Serialization;
-using LabLocker = LabApi.Features.Wrappers.Locker;
 using MEC;
-using GameLocker = MapGeneration.Distributors.Locker;
+using GameLocker = MapGeneration.Distributors.BaseLocker;
 using ConfigLockerChamber = ThaumielMapEditor.API.Blocks.Lockers.LockerChamber;
 using ThaumielMapEditor.API.Blocks.Lockers;
 using InventorySystem.Items;
+using InventorySystem.Items.Pickups;
 
 namespace ThaumielMapEditor.API.Blocks.Definitions
 {
@@ -215,9 +215,10 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 NetworkServer.Spawn(lockerobj.gameObject);
                 Timing.CallDelayed(Timing.WaitForOneFrame, () =>
                 {
-                    LabLocker labLocker = LabLocker.Get(lockerobj);
-                    labLocker.ClearAllChambers();
-                    labLocker.ClearLockerLoot();
+                    if (lockerobj == null)
+                        return;
+
+                    ClearChambers();
                     lockerobj._serverChambersFilled = true;
                     PopulateChambers();
                 });
@@ -255,9 +256,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                     if (Base == null)
                         return;
                     
-                    LabLocker labLocker = LabLocker.Get(Base);
-                    labLocker.ClearAllChambers();
-                    labLocker.ClearLockerLoot();
+                    ClearChambers();
                     Base._serverChambersFilled = true;
                     PopulateChambers();
                 });
@@ -301,9 +300,23 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 if (Base == null)
                     return;
                     
-                LabLocker labLocker = LabLocker.Get(Base);
-                labLocker.ClearAllChambers();
-                labLocker.ClearLockerLoot();
+                // no LabAPI wrapper
+                foreach (MapGeneration.Distributors.LockerChamber chamber in Base.Chambers)
+                {
+                    foreach (ItemPickupBase item in chamber.Content)
+                    {
+                        if (item != null)
+                            item.DestroySelf();
+                    }
+
+                    chamber.Content.Clear();
+                    chamber.ToBeSpawned.Clear();
+                }
+
+                if (Base is MapGeneration.Distributors.Locker locker)
+                    locker.Loot = [];
+                else if (Base is PersonnelLocker personnelLocker)
+                    personnelLocker.Loots = [];
             }
 
             /// <summary>

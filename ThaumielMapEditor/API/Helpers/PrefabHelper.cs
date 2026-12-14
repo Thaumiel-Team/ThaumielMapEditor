@@ -57,7 +57,7 @@ namespace ThaumielMapEditor.API.Helpers
         public static Locker? LockerExperimentalWeapon { get; private set; }
         public static Locker? Pedestal { get; private set; }
         public static Locker? PedestalRounded { get; private set; }
-        public static Dictionary<PersonnelLockerType, Locker> PersonnelLocker { get; private set; } = [];
+        public static Dictionary<PersonnelLockerType, BaseLocker> PersonnelLocker { get; private set; } = [];
         public static Dictionary<DoorType, DoorVariant> Doors { get; private set; } = [];
         public static Dictionary<GeneratorType, GeneratorBase> Generators { get; private set; } = [];
         public static Scp079CameraToy? CameraLcz { get; private set; }
@@ -290,7 +290,11 @@ namespace ThaumielMapEditor.API.Helpers
                             LockerExperimentalWeapon = locker;
                             continue;
                     }
+                }
 
+                // not a Locker
+                if (prefab.TryGetComponent(out BaseLocker personnelLocker))
+                {
                     if (prefabName.Contains("PersonnelLocker"))
                     {
                         prefabName = prefabName.Replace("PersonnelLocker", "");
@@ -303,7 +307,7 @@ namespace ThaumielMapEditor.API.Helpers
                         if (PersonnelLocker.ContainsKey(type))
                             continue;
 
-                        PersonnelLocker.Add(type, locker);
+                        PersonnelLocker.Add(type, personnelLocker);
                         continue;
                     }
                 }
