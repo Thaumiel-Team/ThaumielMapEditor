@@ -8,7 +8,7 @@
     <AssemblyName>Generators</AssemblyName>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
 	  <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
-    <NoWarn>RS2008</NoWarn>
+    <NoWarn>RS2008;RS1035</NoWarn>
     <Deterministic>true</Deterministic>
     <IsRoslynComponent>true</IsRoslynComponent>
     <Nullable>enable</Nullable>
@@ -18,6 +18,10 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.9.2" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="AnalyzerReleases.Unshipped.md" />
   </ItemGroup>
 
 </Project>

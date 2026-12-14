@@ -100,6 +100,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the world space bounds size.
             /// </summary>
+            [BlockyBlock(
+                "culling_parent_bounds",
+                UnityTooltip = "The world space bounds used to cull objects.",
+                UnityExplanation = "Objects outside these bounds are hidden from players.")
+            ]
             [ToolGunSetting("Bounds", Key = "Bounds", Min = 0.1f, Max = 100f)]
             public Vector3 BoundsSize
             {

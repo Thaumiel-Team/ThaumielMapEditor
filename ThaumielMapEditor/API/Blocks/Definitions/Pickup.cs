@@ -43,6 +43,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             [YamlIgnore]
             public static List<Server> Instances = [];
         
+            [BlockyBlock(
+                "pickup_spawn_amount",
+                GenerateSet = false,
+                UnityTooltip = "The number of items this pickup has spawned.")
+            ]
             [YamlIgnore]
             public uint SpawnAmount { get; set; }
 
@@ -101,6 +106,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 return false;
             }
 
+            [BlockyBlock(
+                "pickup_item",
+                UnityTooltip = "The item spawned by this pickup.",
+                UnityExplanation = "Changing the item respawns the pickup.")
+            ]
             [YamlMember(Alias = "ItemToSpawn")]
             [BinaryProperty(Name = "ItemToSpawn")]
             [ToolGunSetting("Item", AfterUpdate = "PickupPreview.Refresh(target);")]
@@ -120,21 +130,41 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 }
             }
 
+            [BlockyBlock(
+                "pickup_spawn_percentage",
+                UnityTooltip = "The chance that this pickup spawns.",
+                UnityExplanation = "A value from zero to one hundred. One hundred always spawns.")
+            ]
             [YamlMember(Alias = "SpawnPercentage")]
             [BinaryProperty(Name = "SpawnPercentage")]
             [ToolGunSetting("Spawn Chance", Min = 0f, Max = 100f)]
             public float SpawnPercentage { get; set; }
 
+            [BlockyBlock(
+                "pickup_max_amount",
+                UnityTooltip = "The maximum number of items this pickup can spawn.",
+                UnityExplanation = "Zero means unlimited.")
+            ]
             [YamlMember(Alias = "MaxAmount")]
             [BinaryProperty(Name = "MaxAmount")]
             [ToolGunSetting("Max Amount", Min = 0f, Max = 99f)]
             public uint MaxAmount { get; set; }
 
+            [BlockyBlock(
+                "pickup_infinite",
+                UnityTooltip = "Whether this pickup spawns without a limit.",
+                UnityExplanation = "Infinite pickups ignore the maximum amount.")
+            ]
             [YamlMember(Alias = "IsInfinite")]
             [BinaryProperty(Name = "IsInfinite")]
             [ToolGunSetting("Infinite")]
             public bool IsInfinite { get; set; }
 
+            [BlockyBlock(
+                "pickup_gravity",
+                UnityTooltip = "Whether spawned items are affected by gravity.",
+                UnityExplanation = "When disabled the items stay frozen in place.")
+            ]
             [YamlMember(Alias = "Gravity")]
             [BinaryProperty(Name = "Gravity")]
             [ToolGunSetting("Gravity")]
@@ -210,6 +240,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Respawns this pickup in place with the current <see cref="ItemToSpawn"/>.
             /// </summary>
+            [BlockyBlock(
+                "pickup_respawn",
+                UnityTooltip = "Respawns this pickup with its current item.",
+                UnityExplanation = "Destroys the live pickups and spawns new ones.")
+            ]
             public void Respawn()
             {
                 DestroyLivePickups();
@@ -217,6 +252,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 SpawnPickup();
             }
 
+            [BlockyBlock(
+                "pickup_spawn",
+                UnityTooltip = "Spawns one pickup item.",
+                UnityExplanation = "Creates the configured item at the pickup position.")
+            ]
             public void SpawnPickup()
             {
                 if (MaxAmount > 0 && SpawnAmount >= MaxAmount)

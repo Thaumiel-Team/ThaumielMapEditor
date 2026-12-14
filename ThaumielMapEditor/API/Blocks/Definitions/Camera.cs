@@ -45,6 +45,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the camera prefab type.
             /// </summary>
+            [BlockyBlock(
+                "camera_type",
+                UnityTooltip = "The camera prefab type.",
+                UnityExplanation = "Changing the type respawns the camera with the new prefab.")
+            ]
             [ToolGunSetting("Camera Type")]
             [YamlMember(Alias = "CameraType")]
             [BinaryProperty(Name = "CameraType")]
@@ -71,6 +76,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             [ToolGunSetting("Label")]
             [YamlMember(Alias = "Label")]
             [BinaryProperty(Name = "Label")]
+            [BlockyBlock(
+                "camera_label",
+                UnityTooltip = "The label that is shown for this camera.",
+                UnityExplanation = "The label that 079 will see when viewing this camera.")
+            ]
             public string Label
             {
                 get;
@@ -110,6 +120,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             [ToolGunSetting("Room", Key = "Room")]
             [YamlMember(Alias = "Room")]
             [BinaryProperty(Name = "Room")]
+            [BlockyBlock(
+                "camera_room",
+                UnityTooltip = "The room that will be used for this camera.",
+                UnityExplanation = "The room that will allow 079 to switch to this camera.")
+            ]
             public RoomName RoomName
             {
                 get => Room?.Name ?? RoomName.SzExterior;
@@ -122,6 +137,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             [ToolGunSetting("Vertical", Key = "Vertical", Min = -180f, Max = 180f)]
             [YamlMember(Alias = "VerticalConstraint")]
             [BinaryProperty(Name = "VerticalConstraint")]
+            [BlockyBlock(
+                "camera_vertical_constraint",
+                UnityTooltip = "The max vertical rotation allowed for this camera.",
+                UnityExplanation = "The max vertical rotation allowed.")
+            ]
             public Vector2 VerticalConstraint
             {
                 get;
@@ -144,6 +164,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             [ToolGunSetting("Horizontal", Key = "Horizontal", Min = -180f, Max = 180f)]
             [YamlMember(Alias = "HorizontalConstraint")]
             [BinaryProperty(Name = "HorizontalConstraint")]
+            [BlockyBlock(
+                "camera_horizontal_constraint",
+                UnityTooltip = "The max horizontal rotation allowed for this camera.",
+                UnityExplanation = "The max horizontal rotation allowed.")
+            ]
             public Vector2 HorizontalConstraint
             {
                 get;
@@ -166,6 +191,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             [ToolGunSetting("Zoom", Key = "Zoom", Min = 1f, Max = 120f)]
             [YamlMember(Alias = "ZoomConstraint")]
             [BinaryProperty(Name = "ZoomConstraint")]
+            [BlockyBlock(
+                "camera_zoom_constraint",
+                UnityTooltip = "The max amount of zoom for this camera.",
+                UnityExplanation = "The max amount of zoom.")
+            ]
             public Vector2 ZoomConstraint
             {
                 get;
@@ -224,6 +254,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Respawns this camera in place with the current <see cref="Type"/> prefab,
             /// </summary>
+            [BlockyBlock(
+                "camera_respawn",
+                UnityTooltip = "Respawns this camera with its current prefab.",
+                UnityExplanation = "Recreates the camera in place.")
+            ]
             public void Respawn()
             {
                 Scp079CameraToy camera = UnityEngine.Object.Instantiate(GetCameraPrefab(Type));

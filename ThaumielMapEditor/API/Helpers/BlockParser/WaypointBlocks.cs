@@ -25,56 +25,6 @@ namespace ThaumielMapEditor.API.Helpers.BlockParser
         }
     }
 
-    public class WaypointSetVisualizeBoundsBlock : BlockBase
-    {
-        public bool VisualizeBounds { get; set; }
-
-        public override void Execute(object obj)
-        {
-            if (obj is not Waypoint.Server server)
-            {
-                LogManager.Warn("obj is not a Waypoint.Server.");
-                return;
-            }
-
-            server.VisualizeBounds = VisualizeBounds;
-        }
-    }
-
-    public class WaypointSetPriorityBlock : BlockBase
-    {
-        public float Priority { get; set; }
-
-        public override void Execute(object obj)
-        {
-            if (obj is not Waypoint.Server server)
-            {
-                LogManager.Warn("obj is not a Waypoint.Server.");
-                return;
-            }
-
-            server.Priority = Priority;
-        }
-    }
-
-    public class WaypointSetBoundsSizeBlock : BlockBase
-    {
-        public float X { get; set; } = 1f;
-        public float Y { get; set; } = 1f;
-        public float Z { get; set; } = 1f;
-
-        public override void Execute(object obj)
-        {
-            if (obj is not Waypoint.Server server)
-            {
-                LogManager.Warn("obj is not a Waypoint.Server.");
-                return;
-            }
-
-            server.BoundsSize = new Vector3(X, Y, Z);
-        }
-    }
-
     public class WaypointGetPropertyBlock : BlockBase
     {
         public string Property { get; set; } = string.Empty;

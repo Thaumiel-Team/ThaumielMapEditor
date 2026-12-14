@@ -56,6 +56,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the cooldown time for this <see cref="Server"/> instance
             /// </summary>
+            [BlockyBlock(
+                "teleporter_cooldown",
+                UnityTooltip = "The cooldown between teleports.",
+                UnityExplanation = "The number of seconds a player must wait before teleporting again.")
+            ]
             [YamlMember(Alias = "CoolDown")]
             [BinaryProperty(Name = "CoolDown")]
             [ToolGunSetting("Cooldown", Key = "Cooldown", Min = 0f, Max = 120f)]
@@ -71,6 +76,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets whether this <see cref="Server"/> instance uses perplayer cooldowns or global cooldowns.
             /// </summary>
+            [BlockyBlock(
+                "teleporter_per_player_cooldown",
+                UnityTooltip = "Whether the cooldown is tracked per player.",
+                UnityExplanation = "When disabled the cooldown is shared by every player.")
+            ]
             [YamlMember(Alias = "PerPlayerCooldown")]
             [BinaryProperty(Name = "PerPlayerCooldown")]
             [ToolGunSetting("Per Player Cooldown", Key = "PerPlayer")]
@@ -79,6 +89,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets the <see cref="TeleporterFlags"/> of this <see cref="Server"/> instance
             /// </summary>
+            [BlockyBlock(
+                "teleporter_flags",
+                UnityTooltip = "The behaviour flags for this teleporter.",
+                UnityExplanation = "Controls how the teleporter selects its destination.")
+            ]
             [YamlMember(Alias = "Flags")]
             [BinaryProperty(Name = "Flags")]
             [ToolGunSetting("Flags")]

@@ -106,7 +106,7 @@ namespace ThaumielMapEditor.API.Helpers.BlockParser
             return Loader.SpawnSchematic(schematic, position);
         }
 
-        private static Vector3 ResolveVector3(object? value, Vector3 fallback)
+        private new static Vector3 ResolveVector3(object? value, Vector3 fallback)
         {
             if (value == null)
                 return fallback;

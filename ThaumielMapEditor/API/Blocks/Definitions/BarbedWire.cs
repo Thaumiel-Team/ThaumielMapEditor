@@ -67,30 +67,55 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets whether a <see cref="JailbirdItem"/> can charge through the barbed wire instance.
             /// </summary>
+            [BlockyBlock(
+                "barbed_wire_jailbird_pass",
+                UnityTooltip = "Whether a Jailbird can charge through this barbed wire.",
+                UnityExplanation = "When enabled a Jailbird charge passes without triggering the barbed wire.")
+            ]
             [ToolGunSetting("Allow Jailbird Pass", Key = "AllowJailbirdPass")]
             public bool AllowJailbirdPassThrough { get; set; } = true;
 
             /// <summary>
             /// Gets or sets whether a SCP-096 can charge through the barbed wire instance.
             /// </summary>
+            [BlockyBlock(
+                "barbed_wire_096_pass",
+                UnityTooltip = "Whether SCP-096 can charge through this barbed wire.",
+                UnityExplanation = "When enabled an SCP-096 charge passes without triggering the barbed wire.")
+            ]
             [ToolGunSetting("Allow 096 Charge Pass", Key = "Allow096ChargePass")]
             public bool Allow096ChargePassThrough { get; set; } = true;
 
             /// <summary>
             /// Gets or sets the duration of the <see cref="BarbedWireEffect"/> that will be applied to a <see cref="Player"/>  when they enter.
             /// </summary>
+            [BlockyBlock(
+                "barbed_wire_effect_duration",
+                UnityTooltip = "The duration of the barbed wire effect applied to players.",
+                UnityExplanation = "How long the barbed wire effect lasts after a player touches the hazard.")
+            ]
             [ToolGunSetting("Effect Duration", Min = 0f, Max = 5f)]
             public float EffectDuration { get; set; } = 0.05f;
 
             /// <summary>
             /// Gets or sets the intensity of the <see cref="BarbedWireEffect"/> that will be applied to a <see cref="Player"/> when they enter.
             /// </summary>
+            [BlockyBlock(
+                "barbed_wire_effect_intensity",
+                UnityTooltip = "The intensity of the barbed wire effect applied to players.",
+                UnityExplanation = "Higher values make the barbed wire effect stronger.")
+            ]
             [ToolGunSetting("Effect Intensity", Min = 0f, Max = 255f)]
             public byte EffectIntensity { get; set; } = 1;
             
             /// <summary>
             /// Gets or sets whether the <see cref="EffectDuration"/> will be added to a <see cref="Player"/>'s preexisting <see cref="BarbedWireEffect"/> if they have it.
             /// </summary>
+            [BlockyBlock(
+                "barbed_wire_add_effect_duration",
+                UnityTooltip = "Whether the effect duration is added to an existing effect.",
+                UnityExplanation = "When enabled the duration is added instead of replacing the current effect.")
+            ]
             [ToolGunSetting("Add Effect Duration")]
             public bool AddEffectDuration { get; set; }
 

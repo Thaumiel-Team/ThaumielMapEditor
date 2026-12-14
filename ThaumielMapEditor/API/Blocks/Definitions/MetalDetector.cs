@@ -56,6 +56,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// Gets or sets the <see cref="ItemFlags"/> that will trigger the alarm.
             /// </summary>
             [ToolGunSetting("Item Triggers")]
+            [BlockyBlock(
+                "metal_detector_item_triggers",
+                UnityTooltip = "The specified item flags that will trigger this metal detector.",
+                UnityExplanation = "The specified item flags that will trigger this metal detector.")
+            ]
             public ItemFlags ItemTriggers { get; set; } = ItemFlags.Metal;
 
             /// <summary>
@@ -116,8 +121,12 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Plays the alarm for this instance. 
             /// </summary>
+            [BlockyBlock(
+                "metal_detector_play_alarm",
+                UnityTooltip = "Plays the alarm for this metal detector.",
+                UnityExplanation = "Plays the alarm for this metal detector.")
+            ]
             public void PlayAlarm() => Base?.RpcTriggerAlarm();
-
 
             /// <summary>
             /// Plays the alarm for this instance.

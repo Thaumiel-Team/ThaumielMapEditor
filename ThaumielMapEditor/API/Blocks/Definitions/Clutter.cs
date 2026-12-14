@@ -117,6 +117,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the clutter type.
             /// </summary>
+            [BlockyBlock(
+                "clutter_type",
+                UnityTooltip = "The clutter prefab used by this clutter object.",
+                UnityExplanation = "Changing the type respawns the clutter with the new prefab.")
+            ]
             [ToolGunSetting("Clutter Type", Key = "Type")]
             public ClutterType Type
             {
@@ -168,6 +173,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Respawns this clutter in place with the current <see cref="Type"/> prefab.
             /// </summary>
+            [BlockyBlock(
+                "clutter_respawn",
+                UnityTooltip = "Respawns this clutter with its current prefab.",
+                UnityExplanation = "Recreates the clutter object in place.")
+            ]
             public void Respawn()
             {
                 UnityGameObject clutterPrefab = UnityEngine.Object.Instantiate(GetClutterPrefab(Type));

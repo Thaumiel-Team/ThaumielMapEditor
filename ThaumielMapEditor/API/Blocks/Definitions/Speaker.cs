@@ -47,6 +47,15 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             [YamlMember(Alias = "Volume")]
             [BinaryProperty(Name = "Volume")]
             [ToolGunSetting("Volume", Min = 0f, Max = 100f)]
+            [BlockyBlock(
+                "speaker_volume",
+                GenerateGet = false,
+                SetName = "speaker_set_volume",
+                UnityTooltip = "Set the volume of the speaker as a percentage from 0 to 100.",
+                UnityExplanation = "0 is silent, 100 is full. Values outside the range are clamped by the game.",
+                UnityMessage = "Set Volume of Speaker: %1 → %2",
+                UnityArgs = "volume=Number:100:0:100")
+            ]
             public float Volume
             {
                 get;
@@ -65,6 +74,15 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             [YamlMember(Alias = "IsSpatial")]
             [BinaryProperty(Name = "IsSpatial")]
             [ToolGunSetting("Spatial", Key = "Spatial")]
+            [BlockyBlock(
+                "speaker_is_spatial",
+                GenerateGet = false,
+                SetName = "speaker_set_is_spatial",
+                UnityTooltip = "Toggle whether the speaker uses spatial audio. When enabled, volume and panning are affected by the listener's position.",
+                UnityExplanation = "Spatial sound fades with distance and pans by direction.\nDisable for global music and announcements.",
+                UnityMessage = "Set Spatial of Speaker: %1 → %2",
+                UnityArgs = "isSpatial=Checkbox:false")
+            ]
             public bool IsSpatial
             {
                 get;
@@ -86,6 +104,15 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             [YamlMember(Alias = "MinDistance")]
             [BinaryProperty(Name = "MinDistance")]
             [ToolGunSetting("Min Distance", Min = 0f, Max = 100f)]
+            [BlockyBlock(
+                "speaker_min_distance",
+                GenerateGet = false,
+                SetName = "speaker_set_min_distance",
+                UnityTooltip = "Set the minimum distance at which spatial audio begins to attenuate. Within this range audio plays at full volume.",
+                UnityExplanation = "Inside this radius there is no falloff.\nRaise it for large rooms so nearby audio stays loud.",
+                UnityMessage = "Set Min Distance of Speaker: %1 → %2",
+                UnityArgs = "minDistance=Number:1")
+            ]
             public float MinDistance
             {
                 get;
@@ -104,6 +131,15 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             [YamlMember(Alias = "MaxDistance")]
             [BinaryProperty(Name = "MaxDistance")]
             [ToolGunSetting("Max Distance", Min = 0f, Max = 100f)]
+            [BlockyBlock(
+                "speaker_max_distance",
+                GenerateGet = false,
+                SetName = "speaker_set_max_distance",
+                UnityTooltip = "Set the maximum distance at which the speaker can be heard. Beyond this range audio is inaudible.",
+                UnityExplanation = "Sound fades between min and max distance, then cuts out.\nLower it to contain audio to one area.",
+                UnityMessage = "Set Max Distance of Speaker: %1 → %2",
+                UnityArgs = "maxDistance=Number:10")
+            ]
             public float MaxDistance
             {
                 get;
@@ -121,6 +157,15 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             [YamlMember(Alias = "Loop")]
             [BinaryProperty(Name = "Loop")]
             [ToolGunSetting("Loop")]
+            [BlockyBlock(
+                "speaker_loop",
+                GenerateGet = false,
+                SetName = "speaker_set_loop",
+                UnityTooltip = "Toggle whether the speaker loops its audio playback.",
+                UnityExplanation = "Looping restarts the clip automatically for ambience and alarms.",
+                UnityMessage = "Set Loop of Speaker: %1 → %2",
+                UnityArgs = "loop=Checkbox:false")
+            ]
             public bool Loop { get; set; }
 
             /// <summary>
@@ -142,6 +187,15 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             [YamlMember(Alias = "Path")]
             [BinaryProperty(Name = "Path")]
             [ToolGunSetting("Path", MaxLength = 256)]
+            [BlockyBlock(
+                "speaker_path",
+                GenerateGet = false,
+                SetName = "speaker_set_path",
+                UnityTooltip = "Set the file path of the audio file this speaker will play. Used as the default path when Play is called with no argument.",
+                UnityExplanation = "The default clip for this speaker. Play with an empty file uses this path.",
+                UnityMessage = "Set Path of Speaker: %1 → %2",
+                UnityArgs = "path=Text:")
+            ]
             public string Path { get; set; } = string.Empty;
 
             /// <summary>
@@ -151,7 +205,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <param name="player">The <see cref="Player"/> to set the volume for.</param>
             /// <param name="volume">The volume as a percentage (0 - 100) to send to the player.</param>
             public void SetPlayerVolume(Player player, float volume)
-                => player.SendFakeSyncVar<float>(Player.Speaker.Base, 128ul, volume / 100);
+                => player.SendFakeSyncVar(Player.Speaker.Base, 128ul, volume / 100);
 
             /// <summary>
             /// Begins audio playback on this speaker. If no <paramref name="filepath"/> is provided,
@@ -159,6 +213,13 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// to an existing file.
             /// </summary>
             /// <param name="filepath">The absolute path to the audio file to play. If <see langword="null"/> or empty, falls back to <see cref="Path"/>.</param>
+            [BlockyBlock(
+                "speaker_play",
+                UnityTooltip = "Begin audio playback. If a filepath is provided it overrides the speaker's default Path.",
+                UnityExplanation = "Starts the clip, optionally swapping to filepath first.\nCall Pause to halt without resetting.",
+                UnityMessage = "Play Speaker: %1  File: %2",
+                UnityArgs = "filepath=Text:")
+            ]
             public void Play(string filepath = null!)
             {
                 if (string.IsNullOrEmpty(filepath))
@@ -174,12 +235,24 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Pauses audio playback on this speaker.
             /// </summary>
+            [BlockyBlock(
+                "speaker_pause",
+                UnityTooltip = "Pause audio playback on this speaker.",
+                UnityExplanation = "Freezes the clip in place. Resume continues from the same spot.",
+                UnityMessage = "Pause Speaker: %1")
+            ]
             public void Pause()
                 => Player.IsPaused = true;
 
             /// <summary>
             /// Resumes audio playback on this speaker if it was previously paused.
             /// </summary>
+            [BlockyBlock(
+                "speaker_unpause",
+                UnityTooltip = "Resume audio playback on this speaker if it was previously paused.",
+                UnityExplanation = "Continues a paused clip. Does nothing when already playing.",
+                UnityMessage = "Resume Speaker: %1")
+            ]
             public void Unpause()
                 => Player.IsPaused = false;
 

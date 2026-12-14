@@ -75,6 +75,10 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// Gets or sets whether collisions are enabled.
             /// </summary>
             [ToolGunSetting("Collisions", Key = "Collisions", Group = "Capy", Header = "Capybara")]
+            [BlockyBlock(
+                "capybara_collisions",
+                UnityTooltip = "Whether collisions are enabled on this capybara.")
+            ]
             public bool CollisionsEnabled
             {
                 get => definition.CollisionsEnabled;

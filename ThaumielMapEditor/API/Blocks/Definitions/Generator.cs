@@ -43,6 +43,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Whether or not this generator is locked.
             /// </summary>
+            [BlockyBlock(
+                "generator_locked",
+                UnityTooltip = "Whether this generator is locked.",
+                UnityExplanation = "Changing the locked state respawns the generator with the matching prefab.")
+            ]
             [ToolGunSetting("Locked")]
             public bool Locked
             {
@@ -60,6 +65,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 }
             }
 
+            [BlockyBlock(
+                "generator_flags",
+                UnityTooltip = "The generator behaviour flags.",
+                UnityExplanation = "Controls generator behaviour such as activation and engagement.")
+            ]
             [ToolGunSetting("Flags")]
             public GeneratorFlags Flags
             {
@@ -77,6 +87,10 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 }
             }
 
+            [BlockyBlock(
+                "generator_activation_ready",
+                UnityTooltip = "Whether this generator is ready to activate.")
+            ]
             public bool ActivationReady
             {
                 get
@@ -88,6 +102,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 }
             }
 
+            [BlockyBlock(
+                "generator_is_open",
+                UnityTooltip = "Whether this generator is open.",
+                UnityExplanation = "An open generator can be interacted with.")
+            ]
             public bool IsOpen
             {
                 get;
@@ -104,6 +123,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 }
             }
 
+            [BlockyBlock(
+                "generator_is_unlocked",
+                UnityTooltip = "Whether this generator is unlocked.",
+                UnityExplanation = "An unlocked generator does not require permissions to use.")
+            ]
             public bool IsUnlocked
             {
                 get;
@@ -120,8 +144,16 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 }
             }
 
+            [BlockyBlock(
+                "generator_is_locked",
+                UnityTooltip = "Whether this generator is locked.")
+            ]
             public bool IsLocked => !IsUnlocked;
 
+            [BlockyBlock(
+                "generator_time_left",
+                UnityTooltip = "The time left before this generator finishes.")
+            ]
             public float TimeLeft
             {
                 get
@@ -133,6 +165,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 }
             }
 
+            [BlockyBlock(
+                "generator_engaged",
+                UnityTooltip = "Whether this generator is engaged.",
+                UnityExplanation = "An engaged generator is currently being activated.")
+            ]
             public bool Engaged
             {
                 get;
@@ -149,6 +186,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 }
             }
 
+            [BlockyBlock(
+                "generator_activating",
+                UnityTooltip = "Whether this generator is activating.",
+                UnityExplanation = "An activating generator is running its activation sequence.")
+            ]
             public bool Activating
             {
                 get;
@@ -165,6 +207,10 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 }
             }
 
+            [BlockyBlock(
+                "generator_remaining_time",
+                UnityTooltip = "The remaining activation time for this generator.")
+            ]
             public short RemainingTime
             {
                 get;
@@ -181,6 +227,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 }
             }
 
+            [BlockyBlock(
+                "generator_required_permissions",
+                UnityTooltip = "The permissions required to use this generator.",
+                UnityExplanation = "Players need these permissions to interact with the generator.")
+            ]
             [ToolGunSetting("Required Permissions", Key = "RequiredPermissions")]
             public DoorPermissionFlags RequiredPermissions
             {
@@ -241,6 +292,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 base.SpawnObject(schematic, serializable);
             }
 
+            [BlockyBlock(
+                "generator_respawn",
+                UnityTooltip = "Respawns this generator in place.",
+                UnityExplanation = "Recreates the generator with its current settings.")
+            ]
             public void Respawn()
             {
                 GeneratorBase? prefab = GetGenerator();

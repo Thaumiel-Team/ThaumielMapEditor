@@ -41,15 +41,33 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// The percent chance of spawning here. (0 - 100)
             /// </summary>
             [ToolGunSetting("Chance", Group = "Spawn", Header = "SpawnPoint", Min = 0f, Max = 100f)]
+            [BlockyBlock(
+                "spawn_point_pause",
+                UnityTooltip = "The chance for a player to spawn at this point.",
+                UnityExplanation = "The chance for a player to spawn here",
+                UnityMessage = "Chance: %1")
+            ]
             public float Chance { get; set; }
 
             /// <summary>
             /// The flags that specify if this will be disabled.
             /// </summary>
             [ToolGunSetting("Disable", Group = "Spawn", Header = "SpawnPoint")]
+            [BlockyBlock(
+                "spawn_point_disable",
+                UnityTooltip = "When this point can be disabled.",
+                UnityExplanation = "Disables the point when this action occurs.",
+                UnityMessage = "Disable: %1")
+            ]
             public DisableFlags Disable { get; set; }
 
             [ToolGunSetting("Disabled", Group = "Spawn", Header = "SpawnPoint")]
+            [BlockyBlock(
+                "spawn_point_Disabled",
+                UnityTooltip = "Whether this point is disabled.",
+                UnityExplanation = "Whether this point is disabled.",
+                UnityMessage = "Disabled: %1")
+            ]
             public bool Disabled { get; set; }
 
             /// <inheritdoc/>

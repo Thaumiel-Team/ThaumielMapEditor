@@ -5,6 +5,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
 using AdminToys;
 using LabApi.Features.Wrappers;
 using Mirror;
@@ -13,6 +14,7 @@ using ThaumielMapEditor.API.Components;
 using ThaumielMapEditor.API.Data;
 using ThaumielMapEditor.API.Enums;
 using ThaumielMapEditor.API.Helpers;
+using ThaumielMapEditor.API.Interfaces;
 using ThaumielMapEditor.API.Serialization;
 using UnityEngine;
 using YamlDotNet.Serialization;
@@ -72,7 +74,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
         }
 
         [GitBookPage("Blocks/Definitions/Primitive/Server")]
-        public class Server : ServerObject
+        public class Server : ServerObject, IBlockTarget
         {
             private readonly Primitive definition;
 
@@ -136,6 +138,46 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             }
 
             /// <inheritdoc/>
+            public void SetPosition(float x, float y, float z) => Position = new Vector3(x, y, z);
+
+            /// <inheritdoc/>
+            public void SetRotation(float x, float y, float z) => Rotation = Quaternion.Euler(new Vector3(x, y, z));
+
+            /// <inheritdoc/>
+            public void SetScale(float x, float y, float z) => Scale = new Vector3(x, y, z);
+
+            /// <inheritdoc/>
+            public void SetColor(float r, float g, float b, float a) => Color = new Color(r, g, b, a);
+
+            /// <inheritdoc/>
+            public void SetPrimitiveType(string primitiveType)
+            {
+                if (Enum.TryParse(primitiveType, out PrimitiveToyType value))
+                {
+                    PrimitiveType = value;
+                }
+                else
+                    LogManager.Warn($"Failed to parse PrimitiveToyType from '{primitiveType}'.");
+            }
+
+            /// <inheritdoc/>
+            public void SetPrimitiveFlags(string primitiveFlags)
+            {
+                if (Enum.TryParse(primitiveFlags, out PrimitiveFlags flags))
+                {
+                    PrimitiveFlags = flags;
+                }
+                else
+                    LogManager.Warn($"Failed to parse PrimitiveFlags from '{primitiveFlags}'.");
+            }
+
+            /// <inheritdoc/>
+            public void SetStatic(bool isStatic) => IsStatic = isStatic;
+
+            /// <inheritdoc/>
+            public void SetMovementSmoothing(byte movementSmoothing) => MovementSmoothing = movementSmoothing;
+
+            /// <inheritdoc/>
             public override bool ParentToSpawnTransform => true;
 
             /// <inheritdoc/>
@@ -186,7 +228,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
         }
 
         [GitBookPage("Blocks/Definitions/Primitive/Client")]
-        public class Client : ClientObject
+        public class Client : ClientObject, IBlockTarget
         {
             private readonly Primitive definition;
 
@@ -253,6 +295,46 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                     MarkSyncNeeded(SyncFlags.PrimitiveFlags);
                 }
             }
+
+            /// <inheritdoc/>
+            public void SetPosition(float x, float y, float z) => Position = new Vector3(x, y, z);
+
+            /// <inheritdoc/>
+            public void SetRotation(float x, float y, float z) => Rotation = Quaternion.Euler(new Vector3(x, y, z));
+
+            /// <inheritdoc/>
+            public void SetScale(float x, float y, float z) => Scale = new Vector3(x, y, z);
+
+            /// <inheritdoc/>
+            public void SetColor(float r, float g, float b, float a) => Color = new Color(r, g, b, a);
+
+            /// <inheritdoc/>
+            public void SetPrimitiveType(string primitiveType)
+            {
+                if (Enum.TryParse(primitiveType, out PrimitiveToyType value))
+                {
+                    PrimitiveType = value;
+                }
+                else
+                    LogManager.Warn($"Failed to parse PrimitiveToyType from '{primitiveType}'.");
+            }
+
+            /// <inheritdoc/>
+            public void SetPrimitiveFlags(string primitiveFlags)
+            {
+                if (Enum.TryParse(primitiveFlags, out PrimitiveFlags flags))
+                {
+                    PrimitiveFlags = flags;
+                }
+                else
+                    LogManager.Warn($"Failed to parse PrimitiveFlags from '{primitiveFlags}'.");
+            }
+
+            /// <inheritdoc/>
+            public void SetStatic(bool isStatic) => IsStatic = isStatic;
+
+            /// <inheritdoc/>
+            public void SetMovementSmoothing(byte movementSmoothing) => MovementSmoothing = movementSmoothing;
 
             /// <inheritdoc/>
             public override ObjectType ObjectType => ObjectType.Primitive;

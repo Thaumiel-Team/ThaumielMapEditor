@@ -173,6 +173,14 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             [YamlMember(Alias = "IsOpen")]
             [BinaryProperty(Name = "IsOpen")]
             [ToolGunSetting("Open", Key = "Open")]
+            [BlockyBlock(
+                "door_is_open",
+                GetName = "door_is_open",
+                GenerateSet = false,
+                UnityTooltip = "Returns true if the door is currently open.",
+                UnityExplanation = "Checks the live state. Use it to avoid re-opening an open door.",
+                UnityMessage = "Is Door Open: %1")
+            ]
             public bool IsOpen
             {
                 get;
@@ -204,6 +212,85 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                     field = value;
                 }
             }
+
+            /// <summary>
+            /// Opens the door.
+            /// </summary>
+            [BlockyBlock(
+                "door_open",
+                UnityTooltip = "Opens this door.",
+                UnityExplanation = "Starts the opening animation and lets players pass.\nDoes nothing when the door is locked.",
+                UnityMessage = "Open Door: %1")
+            ]
+            public void Open() => IsOpen = true;
+
+            /// <summary>
+            /// Closes the door.
+            /// </summary>
+            [BlockyBlock(
+                "door_close",
+                UnityTooltip = "Closes this door.",
+                UnityExplanation = "Starts the closing animation and blocks passage again.",
+                UnityMessage = "Close Door: %1")
+            ]
+            public void Close() => IsOpen = false;
+
+            /// <summary>
+            /// Locks the door.
+            /// </summary>
+            [BlockyBlock(
+                "door_lock",
+                UnityTooltip = "Locks this door, preventing it from being opened.",
+                UnityExplanation = "Open attempts fail until Unlock runs.\nPlayers already inside are unaffected.",
+                UnityMessage = "Lock Door: %1")
+            ]
+            public void Lock() => IsLocked = true;
+
+            /// <summary>
+            /// Unlocks the door.
+            /// </summary>
+            [BlockyBlock(
+                "door_unlock",
+                UnityTooltip = "Unlocks this door, allowing it to be opened.",
+                UnityExplanation = "Removes the lock so the door can be opened again.",
+                UnityMessage = "Unlock Door: %1")
+            ]
+            public void Unlock() => IsLocked = false;
+
+            /// <summary>
+            /// Sets the keycard permission flags.
+            /// </summary>
+            /// <param name="perms">The permission flags to apply.</param>
+            [BlockyBlock(
+                "door_set_permissions",
+                UnityTooltip = "Set the keycard permission flags required to interact with this door.",
+                UnityExplanation = "Replaces the door access list with perms. Combine flag blocks to require several keycards.",
+                UnityMessage = "Set Permissions of Door: %1 → %2",
+                UnityArgs = "perms=Dropdown:Assets.Scripts.Enums.DoorPermissionFlags")
+            ]
+            public void SetPermissions(DoorPermissionFlags perms) => Permissions = perms;
+
+            /// <summary>
+            /// Gets whether the door is currently closed.
+            /// </summary>
+            [BlockyBlock(
+                "door_is_closed",
+                UnityTooltip = "Returns true if the door is currently closed (not open).",
+                UnityExplanation = "True whenever the door is not open.\nPair with Is Opening to detect the moving state.",
+                UnityMessage = "Is Door Closed: %1")
+            ]
+            public bool IsClosed() => !IsOpen;
+
+            /// <summary>
+            /// Gets whether the door is currently moving.
+            /// </summary>
+            [BlockyBlock(
+                "door_is_opening",
+                UnityTooltip = "Returns true while the door is animating between open and closed (opening or closing).",
+                UnityExplanation = "True during the whole animation in either direction.\nUse it to wait until movement finishes.",
+                UnityMessage = "Is Door Opening: %1")
+            ]
+            public bool IsOpening() => Base != null && Base.GetExactState() is > 0f and < 1f;
 
             public override ObjectType ObjectType { get; set; } = ObjectType.Door;
 

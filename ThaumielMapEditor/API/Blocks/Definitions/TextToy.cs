@@ -82,6 +82,15 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// Gets or sets the text format string.
             /// </summary>
             [ToolGunSetting("Text", Key = "Content", Group = "Text", MaxLength = 512)]
+            [BlockyBlock(
+                "texttoy_text",
+                GenerateGet = false,
+                SetName = "texttoy_set_text",
+                UnityTooltip = "Set the text format string displayed by the TextToy.",
+                UnityExplanation = "Replaces the displayed message. Combine with string Format for live values.",
+                UnityMessage = "Set Text of TextToy: %1 → %2",
+                UnityArgs = "text=Text:Hello World")
+            ]
             public string Text
             {
                 get => definition.Text;
@@ -136,6 +145,21 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                     Base?.DisplaySize = value;
                 }
             }
+
+            /// <summary>
+            /// Sets the display size from width and height.
+            /// </summary>
+            /// <param name="width">The display width.</param>
+            /// <param name="height">The display height.</param>
+            [BlockyBlock(
+                "texttoy_set_display_size",
+                ParameterAliases = "width=x,height=y",
+                UnityTooltip = "Set the display size (width and height) of the TextToy.",
+                UnityExplanation = "Scales the text panel. Bigger values stay readable from far away.",
+                UnityMessage = "Set Display Size of TextToy: %1 →  w: %2  h: %3",
+                UnityArgs = "width=Number:1,height=Number:1")
+            ]
+            public void SetDisplaySize(float width = 1f, float height = 1f) => DisplaySize = new Vector2(width, height);
 
             /// <inheritdoc/>
             public override void SpawnObject(SchematicData schematic, SerializableObject serializable)

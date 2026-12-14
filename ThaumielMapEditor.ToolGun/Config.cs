@@ -95,6 +95,7 @@ namespace ThaumielMapEditor.ToolGun
             PickupSpawnPercentageSettingId = id++;
             PickupMaxAmountSettingId = id++;
             PickupIsInfiniteSettingId = id++;
+            PickupGravitySettingId = id++;
             CapyCollisionsSettingId = id++;
             RagdollInfoId = id++;
             RagdollRoleSettingId = id++;
@@ -237,6 +238,8 @@ namespace ThaumielMapEditor.ToolGun
         public int PickupSpawnPercentageSettingId { get; set; }
         public int PickupMaxAmountSettingId { get; set; }
         public int PickupIsInfiniteSettingId { get; set; }
+
+        public int PickupGravitySettingId { get; set; }
         public int CapyCollisionsSettingId { get; set; }
         public int RagdollInfoId { get; set; }
         public int RagdollRoleSettingId { get; set; }

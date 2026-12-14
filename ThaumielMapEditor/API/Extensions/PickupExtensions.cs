@@ -1,4 +1,11 @@
-﻿using InventorySystem.Items.Pickups;
+// -----------------------------------------------------------------------
+// <copyright file="PickupExtensions.cs" company="Thaumiel Team">
+// Copyright (c) Thaumiel Team. All rights reserved.
+// Licensed under the GNU Lesser General Public License v3.0 (LGPL-3.0).
+// </copyright>
+// -----------------------------------------------------------------------
+
+using InventorySystem.Items.Pickups;
 using LabApi.Features.Wrappers;
 using ThaumielMapEditor.API.Helpers;
 using UnityEngine;

@@ -292,7 +292,6 @@ namespace ThaumielMapEditor.API.Helpers
                     }
                 }
 
-                // not a Locker
                 if (prefab.TryGetComponent(out BaseLocker personnelLocker))
                 {
                     if (prefabName.Contains("PersonnelLocker"))

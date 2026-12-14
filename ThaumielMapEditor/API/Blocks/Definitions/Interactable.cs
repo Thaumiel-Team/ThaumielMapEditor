@@ -73,6 +73,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
 
             public override ObjectType ObjectType { get; set; } = ObjectType.Interactable;
 
+            [BlockyBlock(
+                "interactable_shape",
+                UnityTooltip = "The collider shape used by this interactable.",
+                UnityExplanation = "Controls the shape of the invisible interaction area.")
+            ]
             [YamlMember(Alias = "Shape")]
             [BinaryProperty(Name = "Shape")]
             [ToolGunSetting("Shape", Group = "Interact", Header = "Interactable")]
@@ -89,6 +94,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 }
             }
 
+            [BlockyBlock(
+                "interactable_duration",
+                UnityTooltip = "How long a player must interact with this interactable.",
+                UnityExplanation = "A duration of zero triggers interaction instantly.")
+            ]
             [YamlMember(Alias = "Duration")]
             [BinaryProperty(Name = "Duration")]
             [ToolGunSetting("Duration", Key = "Duration", Group = "Interact", Header = "Interactable", Min = 0f, Max = 30f)]
@@ -105,6 +115,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 }
             }
 
+            [BlockyBlock(
+                "interactable_locked",
+                UnityTooltip = "Whether this interactable is locked.",
+                UnityExplanation = "A locked interactable cannot be used without the required permissions.")
+            ]
             [YamlMember(Alias = "Locked")]
             [BinaryProperty(Name = "Locked")]
             [ToolGunSetting("Locked", Key = "Locked", Group = "Interact", Header = "Interactable")]
@@ -121,11 +136,20 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 }
             }
 
+            [BlockyBlock(
+                "interactable_permissions",
+                UnityTooltip = "The permissions required to use this interactable.",
+                UnityExplanation = "Players need these permissions when the interactable is locked.")
+            ]
             [YamlMember(Alias = "Permissions")]
             [BinaryProperty(Name = "Permissions")]
             [ToolGunSetting("Permissions", Group = "Interact", Header = "Interactable")]
             public DoorPermissionFlags Permissions { get; set; }
 
+            [BlockyBlock(
+                "interactable_scale",
+                UnityTooltip = "The scale of the interactable.",
+                UnityExplanation = "Resizes the invisible interaction area.")]
             public override Vector3 Scale
             {
                 get;
@@ -137,6 +161,10 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             }
 
             [YamlIgnore]
+            [BlockyBlock(
+                "interactable_can_search",
+                UnityTooltip = "Whether players can search this interactable.")
+            ]
             public bool CanSearch => Base?.CanSearch ?? false;
 
             [YamlMember(Alias = "AllowedRoles")]

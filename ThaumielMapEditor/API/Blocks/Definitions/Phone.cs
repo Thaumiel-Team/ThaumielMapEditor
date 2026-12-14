@@ -44,6 +44,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// </summary>
             [YamlIgnore]
             [ToolGunSetting("State")]
+            [BlockyBlock(
+                "phone_state",
+                UnityTooltip = "The current phone state.",
+                UnityExplanation = "The current phone state.")
+            ]
             public PhoneState State
             {
                 get => Base?.CurState ?? PhoneState.Idle;
@@ -64,6 +69,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Disconnects the phone from the current call.
             /// </summary>
+            [BlockyBlock(
+                "phone_disconnect",
+                UnityTooltip = "Disconnects this phone from the current call.",
+                UnityExplanation = "Disconnects this phone from the current call.")
+            ]
             public void Disconnect()
             {
                 State = PhoneState.Disconnected;
@@ -73,6 +83,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Connects the phone to the current call.
             /// </summary>
+            [BlockyBlock(
+                "phone_connect",
+                UnityTooltip = "Connects this phone to the current call.",
+                UnityExplanation = "Connects this phone to the current call.")
+            ]
             public void Connect()
             {
                 State = PhoneState.InCall;
@@ -134,6 +149,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Dials every phone.
             /// </summary>
+            [BlockyBlock(
+                "phone_dialevery",
+                UnityTooltip = "Dials every phone.",
+                UnityExplanation = "Dials every phone.")
+            ]
             public void DialAllPhones()
             {
                 State = PhoneState.DialingOut;

@@ -9,7 +9,6 @@ using ThaumielMapEditor.API.Blocks;
 using ThaumielMapEditor.API.Blocks.Definitions;
 using ThaumielMapEditor.API.Data;
 using ThaumielMapEditor.API.Enums;
-using UnityEngine;
 
 namespace ThaumielMapEditor.API.Helpers.BlockParser
 {
@@ -25,39 +24,6 @@ namespace ThaumielMapEditor.API.Helpers.BlockParser
             server.SpawnObject(schematic);
             LogManager.Debug($"Created TextToy '{Name}'.");
             return server;
-        }
-    }
-
-    public class TextToySetTextBlock : BlockBase
-    {
-        public string Text { get; set; } = string.Empty;
-
-        public override void Execute(object obj)
-        {
-            if (obj is not TextToy.Server server)
-            {
-                LogManager.Warn("obj is not a TextToy.Server.");
-                return;
-            }
-
-            server.Text = Text;
-        }
-    }
-
-    public class TextToySetDisplaySizeBlock : BlockBase
-    {
-        public float X { get; set; } = 1f;
-        public float Y { get; set; } = 1f;
-
-        public override void Execute(object obj)
-        {
-            if (obj is not TextToy.Server server)
-            {
-                LogManager.Warn("obj is not a TextToy.Server.");
-                return;
-            }
-
-            server.DisplaySize = new Vector2(X, Y);
         }
     }
 

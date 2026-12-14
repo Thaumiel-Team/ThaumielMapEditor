@@ -46,6 +46,15 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             [YamlMember(Alias = "VisualizeBounds")]
             [BinaryProperty(Name = "VisualizeBounds")]
             [ToolGunSetting("Visualize Bounds", Key = "Visualize")]
+            [BlockyBlock(
+                "waypoint_visualize_bounds",
+                GenerateGet = false,
+                SetName = "waypoint_set_visualize_bounds",
+                UnityTooltip = "Toggle whether the waypoint's bounds are visualized in the editor or at runtime.",
+                UnityExplanation = "Shows the bounds box for debugging layouts.\nTurn off for the final version to hide helpers.",
+                UnityMessage = "Set Visualize Bounds of Waypoint: %1 → %2",
+                UnityArgs = "visualizeBounds=Checkbox:false")
+            ]
             public bool VisualizeBounds
             {
                 get;
@@ -65,6 +74,15 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             [YamlMember(Alias = "Priority")]
             [BinaryProperty(Name = "Priority")]
             [ToolGunSetting("Priority", Min = 0f, Max = 100f)]
+            [BlockyBlock(
+                "waypoint_priority",
+                GenerateGet = false,
+                SetName = "waypoint_set_priority",
+                UnityTooltip = "Set the priority value of the waypoint. Higher values influence ordering or selection logic.",
+                UnityExplanation = "Higher numbers win when systems pick between waypoints.",
+                UnityMessage = "Set Priority of Waypoint: %1 → %2",
+                UnityArgs = "priority=Number:0")
+            ]
             public float Priority
             {
                 get;
@@ -97,6 +115,21 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                     Base?.BoundsSize = value;
                 }
             }
+
+            /// <summary>
+            /// Sets the bounds size from raw dimensions.
+            /// </summary>
+            /// <param name="x">The x size.</param>
+            /// <param name="y">The y size.</param>
+            /// <param name="z">The z size.</param>
+            [BlockyBlock(
+                "waypoint_set_bounds_size",
+                UnityTooltip = "Set the size of the waypoint bounds.",
+                UnityExplanation = "Resizes the trigger box with x, y, z extents.",
+                UnityMessage = "Set Bounds Size of Waypoint: %1 →  x: %2  y: %3  z: %4",
+                UnityArgs = "x=Number:1,y=Number:1,z=Number:1")
+            ]
+            public void SetBoundsSize(float x = 1f, float y = 1f, float z = 1f) => BoundsSize = new Vector3(x, y, z);
 
             /// <summary>
             /// Identifier assigned to this waypoint instance.

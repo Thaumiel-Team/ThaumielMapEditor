@@ -5,9 +5,11 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
 using System.Globalization;
 using LabApi.Features.Wrappers;
 using ThaumielMapEditor.API.Data;
+using UnityEngine;
 
 namespace ThaumielMapEditor.API.Helpers.BlockParser
 {
@@ -111,6 +113,77 @@ namespace ThaumielMapEditor.API.Helpers.BlockParser
                 return parsed;
 
             return defaultVal;
+        }
+
+        protected internal static double ResolveDouble(object? value, double defaultVal = 0d)
+        {
+            if (value is BlockBase block)
+                value = ResolveValue(block);
+
+            return value switch
+            {
+                double d => d,
+                float f => f,
+                int i => i,
+                long l => l,
+                decimal m => (double)m,
+                string s when double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out double parsed) => parsed,
+                _ => defaultVal
+            };
+        }
+
+        protected internal static long ResolveLong(object? value, long defaultVal = 0L)
+        {
+            if (value is BlockBase block)
+                value = ResolveValue(block);
+
+            return value switch
+            {
+                long l => l,
+                int i => i,
+                float f => (long)f,
+                double d => (long)d,
+                decimal m => (long)m,
+                string s when long.TryParse(s, NumberStyles.Integer, CultureInfo.InvariantCulture, out long parsed) => parsed,
+                _ => defaultVal
+            };
+        }
+
+        protected internal static T ResolveTyped<T>(object? value, T defaultVal = default!)
+        {
+            if (value is BlockBase block)
+                value = ResolveValue(block);
+
+            return value is T typed ? typed : defaultVal;
+        }
+
+        protected internal static T ResolveEnum<T>(object? value, T defaultVal = default!) where T : struct, Enum
+        {
+            if (value is BlockBase block)
+                value = ResolveValue(block);
+
+            return value switch
+            {
+                T typed => typed,
+                string text when Enum.TryParse(text, out T parsed) => parsed,
+                _ => defaultVal
+            };
+        }
+
+        protected internal static Vector2 ResolveVector2(object? value, Vector2 defaultVal = default)
+        {
+            if (value is BlockBase block)
+                value = ResolveValue(block);
+
+            return value is Vector2 vector ? vector : defaultVal;
+        }
+
+        protected internal static Vector3 ResolveVector3(object? value, Vector3 defaultVal = default)
+        {
+            if (value is BlockBase block)
+                value = ResolveValue(block);
+
+            return value is Vector3 vector ? vector : defaultVal;
         }
 
         protected internal static object? ResolveValue(object? value, Player? player = null)

@@ -42,6 +42,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// The configured <see cref="TargetType"/> for this target.
             /// </summary>
+            [BlockyBlock(
+                "target_type",
+                UnityTooltip = "The shooting target variant.",
+                UnityExplanation = "Changing the type respawns the target with the new prefab.")
+            ]
             [YamlMember(Alias = "TargetType")]
             [BinaryProperty(Name = "TargetType")]
             [ToolGunSetting("Target Type")]

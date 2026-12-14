@@ -98,8 +98,11 @@ namespace ThaumielMapEditor.ToolGun
             base.OnChanged(player, oldItem, newItem, changedToThisItem);
         }
 
-        public override void OnPicked(Player player, Item item)
+        public override void OnPicked(Player player, Item? item)
         {
+            if (item == null)
+                return;
+
             if (!SettingsBySerial.TryGetValue(item.Serial, out ToolGunSettings settings))
             {
                 settings = new ToolGunSettings(this, item.CurrentOwner);

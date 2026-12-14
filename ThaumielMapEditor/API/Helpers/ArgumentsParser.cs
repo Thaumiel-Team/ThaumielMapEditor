@@ -23,7 +23,7 @@ using InventorySystem.Items;
 
 namespace ThaumielMapEditor.API.Helpers
 {
-    public class ArgumentsParser
+    public partial class ArgumentsParser
     {
         private const int CacheCapacity = 256;
 
@@ -143,7 +143,7 @@ namespace ThaumielMapEditor.API.Helpers
                 };
         }
 
-        private static readonly Dictionary<string, Func<Dictionary<string, object>, object?>> BlockParsers = new()
+        private static readonly Dictionary<string, Func<Dictionary<string, object>, object?>> ManualBlockParsers = new()
         {
             ["math_number"] = d => new MathNumberBlock { Num = ParseFloat(d, "NUM") },
             ["text"] = d => new TextBlock { Text = GetString(d, "TEXT") },
@@ -155,15 +155,6 @@ namespace ThaumielMapEditor.API.Helpers
             ["unity_vec3_zero"] = d => new UnityVec3ZeroBlock(),
             ["unity_vec3_up"] = d => new UnityVec3UpBlock(),
             ["player_list"] = d => new PlayerListBlock(),
-            ["speaker_pause"] = d => new SpeakerPauseBlock { Target = ParseValue(d.GetValueOrDefault("Speaker")) },
-            ["speaker_unpause"] = d => new SpeakerUnpauseBlock { Target = ParseValue(d.GetValueOrDefault("Speaker")) },
-            ["door_open"] = d => new OpenDoorBlock { Target = ParseValue(d.GetValueOrDefault("Door")) },
-            ["door_close"] = d => new CloseDoorBlock { Target = ParseValue(d.GetValueOrDefault("Door")) },
-            ["door_lock"] = d => new LockDoorBlock { Target = ParseValue(d.GetValueOrDefault("Door")) },
-            ["door_unlock"] = d => new UnlockDoorBlock { Target = ParseValue(d.GetValueOrDefault("Door")) },
-            ["door_is_open"] = d => new DoorIsOpenBlock { Target = ParseValue(d.GetValueOrDefault("Door")) },
-            ["door_is_closed"] = d => new DoorIsClosedBlock { Target = ParseValue(d.GetValueOrDefault("Door")) },
-            ["door_is_opening"] = d => new DoorIsOpeningBlock { Target = ParseValue(d.GetValueOrDefault("Door")) },
 
             ["math_arithmetic"] = d => new MathArithmeticBlock
             {
@@ -322,24 +313,7 @@ namespace ThaumielMapEditor.API.Helpers
                 IsServerSide = ParseBool(d, "isServerSide")
             },
 
-            ["primitive_set_position"] = d => ParsePrimitiveVector(d, "position"),
-            ["primitive_set_rotation"] = d => ParsePrimitiveVector(d, "rotation"),
-            ["primitive_set_scale"] = d => ParsePrimitiveVector(d, "scale"),
-
-            ["primitive_set_color"] = d => new PrimitiveColorBlock
-            {
-                Target = ParseValue(d.GetValueOrDefault("Primitive")),
-                R = ParseFloat(d, "r", 1f),
-                G = ParseFloat(d, "g", 1f),
-                B = ParseFloat(d, "b", 1f),
-                A = ParseFloat(d, "a", 1f)
-            },
-
-            ["primitive_set_type"] = d => new PrimitiveStateBlock { Target = ParseValue(d.GetValueOrDefault("Primitive")), SettingType = "type", StringValue = GetString(d, "primitiveType") },
-            ["primitive_set_flags"] = d => new PrimitiveStateBlock { Target = ParseValue(d.GetValueOrDefault("Primitive")), SettingType = "flags", StringValue = GetString(d, "primitiveFlags") },
             ["get_primitive_property"] = d => new PrimitiveGetPropertyBlock { Target = ParseValue(d.GetValueOrDefault("Primitive")), Property = GetString(d, "Property") },
-            ["primitive_set_static"] = d => new PrimitiveStateBlock { Target = ParseValue(d.GetValueOrDefault("Primitive")), SettingType = "static", BoolValue = ParseBool(d, "isStatic") },
-            ["primitive_set_smoothing"] = d => new PrimitiveStateBlock { Target = ParseValue(d.GetValueOrDefault("Primitive")), SettingType = "smoothing", ByteValue = (byte)ParseFloat(d, "movementSmoothing") },
 
             ["schematic_spawn"] = d => new SchematicSpawnBlock
             {
@@ -541,39 +515,14 @@ namespace ThaumielMapEditor.API.Helpers
             },
 
             ["texttoy_create"] = d => new TextToyCreateBlock { Name = GetString(d, "name") },
-            ["texttoy_set_text"] = d => new TextToySetTextBlock { Target = ParseValue(d.GetValueOrDefault("TextToy")), Text = GetString(d, "text") },
             ["get_texttoy_property"] = d => new TextToyGetPropertyBlock { Target = ParseValue(d.GetValueOrDefault("TextToy")), Property = GetString(d, "Property") },
-
-            ["texttoy_set_display_size"] = d => new TextToySetDisplaySizeBlock
-            {
-                Target = ParseValue(d.GetValueOrDefault("TextToy")),
-                X = ParseFloatAny(d, 1f, "width", "x"),
-                Y = ParseFloatAny(d, 1f, "height", "y")
-            },
 
             ["waypoint_create"] = d => new WaypointCreateBlock { Name = GetString(d, "name") },
             ["get_waypoint_property"] = d => new WaypointGetPropertyBlock { Target = ParseValue(d.GetValueOrDefault("Waypoint")), Property = GetString(d, "Property") },
-            ["waypoint_set_visualize_bounds"] = d => new WaypointSetVisualizeBoundsBlock { Target = ParseValue(d.GetValueOrDefault("Waypoint")), VisualizeBounds = ParseBool(d, "visualizeBounds") },
-            ["waypoint_set_priority"] = d => new WaypointSetPriorityBlock { Target = ParseValue(d.GetValueOrDefault("Waypoint")), Priority = ParseFloat(d, "priority") },
-
-            ["waypoint_set_bounds_size"] = d => new WaypointSetBoundsSizeBlock
-            {
-                Target = ParseValue(d.GetValueOrDefault("Waypoint")),
-                X = ParseFloat(d, "x", 1f),
-                Y = ParseFloat(d, "y", 1f),
-                Z = ParseFloat(d, "z", 1f)
-            },
 
             ["speaker_create"] = d => new SpeakerCreateBlock { Name = GetString(d, "name") },
             ["get_speaker_property"] = d => new SpeakerGetPropertyBlock { Target = ParseValue(d.GetValueOrDefault("Speaker")), Property = GetString(d, "Property") },
-            ["speaker_set_volume"] = d => new SpeakerSetVolumeBlock { Target = ParseValue(d.GetValueOrDefault("Speaker")), Volume = ParseFloat(d, "volume", 100f) },
-            ["speaker_set_is_spatial"] = d => new SpeakerSetIsSpatialBlock { Target = ParseValue(d.GetValueOrDefault("Speaker")), IsSpatial = ParseBool(d, "isSpatial") },
-            ["speaker_set_min_distance"] = d => new SpeakerSetMinDistanceBlock { Target = ParseValue(d.GetValueOrDefault("Speaker")), MinDistance = ParseFloat(d, "minDistance", 1f) },
-            ["speaker_set_max_distance"] = d => new SpeakerSetMaxDistanceBlock { Target = ParseValue(d.GetValueOrDefault("Speaker")), MaxDistance = ParseFloat(d, "maxDistance", 10f) },
-            ["speaker_set_loop"] = d => new SpeakerSetLoopBlock { Target = ParseValue(d.GetValueOrDefault("Speaker")), Loop = ParseBool(d, "loop") },
-            ["speaker_set_path"] = d => new SpeakerSetPathBlock { Target = ParseValue(d.GetValueOrDefault("Speaker")), Path = GetString(d, "path") },
 
-            ["speaker_play"] = d => new SpeakerPlayBlock { Target = ParseValue(d.GetValueOrDefault("Speaker")), FilePath = GetString(d, "filepath") },
 
             ["door_find_by_name"] = d => new FindDoorByNameBlock { Name = GetString(d, "name") },
 
@@ -585,12 +534,6 @@ namespace ThaumielMapEditor.API.Helpers
                 IsLocked = ParseBool(d, "isLocked"),
                 RequireAllPermissions = ParseBool(d, "requireAllPermissions"),
                 Bypass2176 = ParseBool(d, "bypass2176")
-            },
-
-            ["door_set_permissions"] = d => new SetDoorPermsBlock
-            {
-                Target = ParseValue(d.GetValueOrDefault("Door")),
-                Perms = Enum.TryParse(GetString(d, "perms"), out DoorPermissionFlags perms) ? perms : default
             },
 
             ["get_door_property"] = d => new DoorGetPropertyBlock
@@ -1099,6 +1042,19 @@ namespace ThaumielMapEditor.API.Helpers
             ["math_is_infinity"] = d => new MathIsInfinityBlock { VALUE = ParseValue(d.GetValueOrDefault("VALUE")) },
         };
 
+        private static readonly Dictionary<string, Func<Dictionary<string, object>, object?>> BlockParsers = CreateBlockParsers();
+
+        private static Dictionary<string, Func<Dictionary<string, object>, object?>> CreateBlockParsers()
+        {
+            Dictionary<string, Func<Dictionary<string, object>, object?>> parsers = new(StringComparer.Ordinal);
+
+            foreach (KeyValuePair<string, Func<Dictionary<string, object>, object?>> entry in ManualBlockParsers)
+                parsers[entry.Key] = entry.Value;
+
+            AddGeneratedBlockParsers(parsers);
+            return parsers;
+        }
+
         internal static object? ParseBlock(Dictionary<string, object> dict)
         {
             if (!dict.TryGetValue("type", out object? typeObj))
@@ -1119,18 +1075,6 @@ namespace ThaumielMapEditor.API.Helpers
                 EventType = eventType,
                 ParamName = paramName,
                 Stack = ParseStack(d, "DO")
-            };
-        }
-
-        private static PrimitiveVectorBlock ParsePrimitiveVector(Dictionary<string, object> d, string targetProperty)
-        {
-            return new PrimitiveVectorBlock
-            {
-                TargetProperty = targetProperty,
-                Target = ParseValue(d.GetValueOrDefault("Primitive")),
-                X = ParseFloat(d, "x"),
-                Y = ParseFloat(d, "y"),
-                Z = ParseFloat(d, "z")
             };
         }
 

@@ -125,6 +125,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the intensity of the light.
             /// </summary>
+            [BlockyBlock(
+                "light_intensity",
+                UnityTooltip = "The intensity of this light.",
+                UnityExplanation = "Higher values make the light brighter.")
+            ]
             [ToolGunSetting("Intensity", Min = 0f, Max = 8f)]
             public float Intensity
             {
@@ -139,6 +144,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the range of the light.
             /// </summary>
+            [BlockyBlock(
+                "light_range",
+                UnityTooltip = "The range of this light.",
+                UnityExplanation = "The distance the light reaches.")
+            ]
             [ToolGunSetting("Range", Min = 0f, Max = 60f)]
             public float Range
             {
@@ -167,6 +177,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the shadow type used by the light.
             /// </summary>
+            [BlockyBlock(
+                "light_shadows",
+                UnityTooltip = "The shadow type used by this light.",
+                UnityExplanation = "Controls whether the light casts hard or soft shadows.")
+            ]
             [ToolGunSetting("Shadows")]
             public LightShadows Shadows
             {
@@ -181,6 +196,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the strength of the shadows cast by the light.
             /// </summary>
+            [BlockyBlock(
+                "light_shadow_strength",
+                UnityTooltip = "The shadow strength of this light.",
+                UnityExplanation = "Higher values make shadows darker.")
+            ]
             [ToolGunSetting("Shadow Strength", Min = 0f, Max = 1f)]
             public float ShadowStrength
             {
@@ -195,6 +215,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the type of the light.
             /// </summary>
+            [BlockyBlock(
+                "light_type",
+                UnityTooltip = "The type of this light.",
+                UnityExplanation = "Switches between spot, directional, point and area lights.")
+            ]
             [ToolGunSetting("Light Type")]
             public LightType Type
             {
@@ -209,6 +234,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the outer spot angle of the light.
             /// </summary>
+            [BlockyBlock(
+                "light_spot_angle",
+                UnityTooltip = "The outer spot angle of this light.",
+                UnityExplanation = "Only applies when the light type is spot.")
+            ]
             [ToolGunSetting("Spot Angle", Min = 1f, Max = 179f)]
             public float SpotAngle
             {

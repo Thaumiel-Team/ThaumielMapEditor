@@ -60,6 +60,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// The <see cref="LockerType"/> variant for this locker.
             /// Setting this on a spawned locker respawns it in place with the new prefab
             /// </summary>
+            [BlockyBlock(
+                "locker_type",
+                UnityTooltip = "The locker prefab type.",
+                UnityExplanation = "Changing the type respawns the locker with the new prefab.")
+            ]
             [YamlMember(Alias = "LockerType")]
             [BinaryProperty(Name = "LockerType")]
             public LockerType Type
@@ -87,6 +92,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// The <see cref="PersonnelLockerType"/> variant for this locker.
             /// Setting this on a spawned locker respawns it in place with the new prefab
             /// </summary>
+            [BlockyBlock(
+                "locker_personnel_type",
+                UnityTooltip = "The personnel locker variant.",
+                UnityExplanation = "Only used when the locker type is a personnel locker.")
+            ]
             [YamlMember(Alias = "PersonnelType")]
             [BinaryProperty(Name = "PersonnelType")]
             public PersonnelLockerType PersonnelType
@@ -230,6 +240,10 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// Respawns this locker in place with the current <see cref="Type"/> prefab.
             /// Called automatically when <see cref="Type"/> changes on an already spawned locker.
             /// </summary>
+            [BlockyBlock(
+                "locker_respawn",
+                UnityTooltip = "Respawns this locker with its current prefab.",
+                UnityExplanation = "Recreates the locker in place.")]
             public void Respawn()
             {
                 GameLocker? prefab = GetPrefabFromType(Type);
@@ -265,6 +279,10 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Populates the runtime locker chambers based on the serialized <see cref="Chambers"/> data.
             /// </summary>
+            [BlockyBlock(
+                "locker_populate_chambers",
+                UnityTooltip = "Populates the locker chambers with their configured items.",
+                UnityExplanation = "Fills the chambers using the serialized chamber data.")]
             public void PopulateChambers()
             {
                 if (Base == null || Base.Chambers == null)
@@ -295,12 +313,15 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Removes all items currently spawned in the locker chambers.
             /// </summary>
+            [BlockyBlock(
+                "locker_clear_chambers",
+                UnityTooltip = "Removes all items from the locker chambers.",
+                UnityExplanation = "Clears the contents of every chamber.")]
             public void ClearChambers()
             {
                 if (Base == null)
                     return;
                     
-                // no LabAPI wrapper
                 foreach (MapGeneration.Distributors.LockerChamber chamber in Base.Chambers)
                 {
                     foreach (ItemPickupBase item in chamber.Content)
@@ -314,7 +335,9 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 }
 
                 if (Base is MapGeneration.Distributors.Locker locker)
+                {
                     locker.Loot = [];
+                }
                 else if (Base is PersonnelLocker personnelLocker)
                     personnelLocker.Loots = [];
             }
@@ -322,18 +345,29 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets the number of runtime chambers on the spawned locker prefab, or 0 when not spawned.
             /// </summary>
+            [BlockyBlock(
+                "locker_chamber_count",
+                UnityTooltip = "The number of chambers in this locker.")]
             public int ChamberCount => Base?.Chambers?.Length ?? 0;
 
             /// <summary>
             /// Removes the serialized chamber definition for the given index.
             /// </summary>
             /// <returns><see langword="true"/> when an entry was removed.</returns>
+            [BlockyBlock(
+                "locker_remove_chamber",
+                UnityTooltip = "Removes a serialized chamber from this locker by index.",
+                UnityExplanation = "The index starts at zero.")]
             public bool RemoveChamber(int index) =>
                 Chambers.RemoveAll(c => c.Index == (uint)index) > 0;
 
             /// <summary>
             /// Clears runtime chambers and repopulates them from the serialized <see cref="Chambers"/> data.
             /// </summary>
+            [BlockyBlock(
+                "locker_refresh_chambers",
+                UnityTooltip = "Clears and repopulates the locker chambers.",
+                UnityExplanation = "Refreshes every chamber from the serialized chamber data.")]
             public void RefreshChambers()
             {
                 ClearChambers();

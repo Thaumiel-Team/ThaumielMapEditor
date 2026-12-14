@@ -50,6 +50,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets whether players can use this <see cref="Server"/> instance.
             /// </summary>
+            [BlockyBlock(
+                "workstation_allow_interactions",
+                UnityTooltip = "Whether players can use this workstation.",
+                UnityExplanation = "When disabled the workstation cannot be interacted with.")
+            ]
             [YamlMember(Alias = "AllowInteractions")]
             [BinaryProperty(Name = "AllowInteractions")]
             [ToolGunSetting("Allow Interactions")]

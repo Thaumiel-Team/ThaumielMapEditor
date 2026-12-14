@@ -37,11 +37,23 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             [YamlMember(Alias = "RoleType")]
             [BinaryProperty(Name = "RoleType")]
             [ToolGunSetting("Role Type", Key = "Role", Group = "Ragdoll", Header = "Ragdoll")]
+            [BlockyBlock(
+                "ragdoll_spawner_roletype",
+                UnityTooltip = "The type of roles ragdoll to be spawned.",
+                UnityExplanation = "The roletype whose ragdoll will be spawned.",
+                UnityMessage = "Role: %1")
+            ]
             public RoleTypeId RoleType { get; set; }
 
             [YamlMember(Alias = "Chance")]
             [BinaryProperty(Name = "Chance")]
             [ToolGunSetting("Spawn Chance", Key = "Chance", Group = "Ragdoll", Header = "Ragdoll", Min = 0f, Max = 100f)]
+            [BlockyBlock(
+                "ragdoll_spawner_chance",
+                UnityTooltip = "The chance the ragdoll will spawn.",
+                UnityExplanation = "The chance this spawner will spawn a ragdoll.",
+                UnityMessage = "Pause Speaker: %1")
+            ]
             public float SpawnChance { get; set; }
 
             [YamlMember(Alias = "DeathReason")]

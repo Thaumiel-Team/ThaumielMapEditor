@@ -13,7 +13,17 @@
     <DebugType>embedded</DebugType>
     <SolutionDir Condition="'$(SolutionDir)' == '' or '$(SolutionDir)' == '*Undefined*'">$(MSBuildProjectDirectory)/../</SolutionDir>
     <RepoRoot>$(MSBuildProjectDirectory)/../</RepoRoot>
+    <EmitCompilerGeneratedFiles Condition="'$(EmitCompilerGeneratedFiles)' == ''">true</EmitCompilerGeneratedFiles>
+    <CompilerGeneratedFilesOutputPath Condition="'$(CompilerGeneratedFilesOutputPath)' == ''">$(BaseIntermediateOutputPath)generated</CompilerGeneratedFilesOutputPath>
+    <UnityBlockyPackageDir Condition="'$(UnityBlockyPackageDir)' == ''">C:\Users\Superuser\source\repos\TME-Unity-Editor-Packages\Blocky</UnityBlockyPackageDir>
+    <UnityBlockyDefsDir Condition="'$(UnityBlockyDefsDir)' == ''">$(UnityBlockyPackageDir)\Scripts\Networking\Definitions</UnityBlockyDefsDir>
+    <UnityEnumsDir Condition="'$(UnityEnumsDir)' == ''">C:\Users\Superuser\ThaumielMapEditor\Assets\Scripts\Enums</UnityEnumsDir>
   </PropertyGroup>
+
+  <ItemGroup>
+    <CompilerVisibleProperty Include="UnityEnumsDir" />
+    <CompilerVisibleProperty Include="UnityBlockyDefsDir" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.*" />
@@ -23,6 +33,9 @@
     <PackageReference Include="Costura.Fody" Version="6.0.0" PrivateAssets="all" />
     <PackageReference Include="Lib.Harmony" Version="2.4.3" />
     <PackageReference Include="SecretLabNAudio.Core" Version="2.2.0-beta.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Generators\Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
   </ItemGroup>
   <ItemGroup>
     <!--Dependencies-->
