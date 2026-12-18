@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using LabApi.Features.Wrappers;
 using ThaumielMapEditor.API.Blocks;
 using ThaumielMapEditor.API.Enums;
@@ -126,7 +127,7 @@ namespace ThaumielMapEditor.API.Data
         /// <param name="schematicId">The schematic id to find.</param>
         /// <param name="schematic">The schematic, or <see langword="null"/>.</param>
         /// <returns><see langword="true"/> if the schematic was found.</returns>
-        public bool TryGetSchematic(uint schematicId, out SchematicData? schematic)
+        public bool TryGetSchematic(uint schematicId, [NotNullWhen(true)] out SchematicData? schematic)
         {
             schematic = GetSchematic(schematicId);
             return schematic != null;
@@ -284,7 +285,7 @@ namespace ThaumielMapEditor.API.Data
         /// <param name="objectId">The object id to find.</param>
         /// <param name="obj">The found object, or <see langword="null"/>.</param>
         /// <returns><see langword="true"/> if the object was found.</returns>
-        public bool TryGetObject<T>(int objectId, out T? obj) where T : ObjectBase
+        public bool TryGetObject<T>(int objectId, [NotNullWhen(true)] out T? obj) where T : ObjectBase
         {
             obj = GetObject<T>(objectId);
             return obj != null;
@@ -296,7 +297,7 @@ namespace ThaumielMapEditor.API.Data
         /// <param name="objectId">The object id to find.</param>
         /// <param name="obj">The found object, or <see langword="null"/>.</param>
         /// <returns><see langword="true"/> if the object was found.</returns>
-        public bool TryGetObject(int objectId, out ObjectBase? obj)
+        public bool TryGetObject(int objectId, [NotNullWhen(true)] out ObjectBase? obj)
         {
             obj = GetObject(objectId);
             return obj != null;

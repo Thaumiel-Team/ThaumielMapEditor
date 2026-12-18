@@ -7,9 +7,12 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Hazards;
 using InventorySystem.Items;
+using LabApi.Features.Wrappers;
+using LabApiExtensions.FakeExtension;
 using Mirror;
 using PlayerRoles;
 using ThaumielMapEditor.API.Attributes;
@@ -25,7 +28,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
     {
         public static HashSet<Server> Instances = [];
 
-        public static bool TryGetInstance(MetalGateHazard bse, out Server? inst)
+        public static bool TryGetInstance(MetalGateHazard bse, [NotNullWhen(true)] out Server? inst)
         {
             inst = GetInstance(bse);
             return inst != null;
@@ -64,9 +67,9 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             public ItemFlags ItemTriggers { get; set; } = ItemFlags.Metal;
 
             /// <summary>
-            /// Gets or sets the <see cref="Team"/>'s that will always trigger the alarm. 
+            /// Gets or sets the <see cref="Team"/>'s that will always trigger the alarm. Without allocating a new array when setting.
             /// </summary>
-            public IEnumerable<Team> TriggerTeams
+            public Team[] TriggerTeamsNoAlloc
             {
                 get;
                 set
@@ -75,25 +78,43 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                     if (Base == null)
                         return;
 
-                    Base.Teams = value.ToArray();
+                    Base.Teams = value;
                 }
             } = [Team.ChaosInsurgency, Team.FoundationForces];
+
+            /// <summary>
+            /// Gets or sets the <see cref="Team"/>'s that will always trigger the alarm. 
+            /// </summary>
+            public IEnumerable<Team> TriggerTeams
+            {
+                get => TriggerTeamsNoAlloc;
+                set => TriggerTeamsNoAlloc = value.ToArray();
+            }
+
+            /// <summary>
+            /// Gets or sets the <see cref="RoleTypeId"/>'s that will always trigger the alarm. Without allocating a new array when setting.
+            /// </summary>
+            public RoleTypeId[] TriggerRolesNoAlloc
+            {
+                get;
+                set
+                {
+                    field = value;
+                    if (Base == null)
+                        return;
+
+                    Base.Roles = value;
+                }
+            } = [];
 
             /// <summary>
             /// Gets or sets the <see cref="RoleTypeId"/>'s that will always trigger the alarm. 
             /// </summary>
             public IEnumerable<RoleTypeId> TriggerRoles
             {
-                get;
-                set
-                {
-                    field = value;
-                    if (Base == null)
-                        return;
-
-                    Base.Roles = value.ToArray();
-                }
-            } = [];
+                get => TriggerRolesNoAlloc;
+                set => TriggerRolesNoAlloc = value.ToArray();
+            }
 
             /// <summary>
             /// Gets or sets whether roles like <see cref="RoleTypeId.Scp3114"/> or <see cref="RoleTypeId.Scp953"/> will trigger the alarm if their disguised role is in <see cref="TriggerTeams"/> or <see cref="TriggerRoles"/>.
@@ -133,6 +154,33 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// </summary>
             /// <param name="trigger">The object that triggered this alarm.</param>
             public void PlayAlarm(object trigger) => Base?.ServerActivateAlarm(trigger);
+
+            /// <summary>
+            /// Plays the alarm for only this <see cref="Player"/>
+            /// </summary>
+            /// <param name="player">The player to play the alarm for.</param>
+            public void PlayAlarmForPlayer(Player player)
+            {
+                if (Base == null)
+                    return;
+
+                player.SendFakeRPC(Base, -110717364);
+            }
+
+            /// <summary>
+            /// Plays the alarm for only these <see cref="Player"/>'s
+            /// </summary>
+            /// <param name="players">The players to play the alarm for.</param>
+            public void PlayAlarmForPlayers(IEnumerable<Player> players)
+            {
+                if (Base == null)
+                    return;
+
+                foreach (Player player in players)
+                {
+                    player.SendFakeRPC(Base, -110717364);
+                }
+            }
 
             internal void InvokeEntered(Collider collider) => OnObjectEntered?.Invoke(collider);
 

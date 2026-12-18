@@ -11,6 +11,14 @@ namespace ThaumielMapEditor.API.Helpers.Networking
 {
     public class GetCreditsRequest : NetworkRequest
     {
+        public GetCreditsRequest()
+        {
+            if (string.IsNullOrEmpty(Main.Instance.Config.GithubToken))
+                return;
+
+            Headers["Authorization:"] = $"Bearer {Main.Instance.Config.GithubToken}";
+        }
+
         public override string Name => nameof(GetCreditsRequest);
 
         public override RequestType Method => RequestType.Get;

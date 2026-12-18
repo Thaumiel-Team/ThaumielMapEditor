@@ -13,7 +13,9 @@ using LabApi.Loader.Features.Yaml.CustomConverters;
 using MapGeneration;
 using Mirror;
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
 using System.Threading;
@@ -97,6 +99,16 @@ namespace ThaumielMapEditor.API.Helpers
         public static Dictionary<LODZone, SchematicData> SchematicLODZones = [];
 
         /// <summary>
+        /// Tracks schematics that are currently being destroyed.
+        /// </summary>
+        private static readonly ConcurrentDictionary<SchematicData, byte> DestroyingSchematics = new();
+
+        /// <summary>
+        /// The maximum number of objects spawned or destroyed per main thread dispatch.
+        /// </summary>
+        private const int ObjectBatchSize = 50;
+
+        /// <summary>
         /// Caches resolved animator controllers so asset bundles are only scanned once per animator.
         /// A <see langword="null"/> value means the animator was previously not found.
         /// </summary>
@@ -143,6 +155,7 @@ namespace ThaumielMapEditor.API.Helpers
         {
             MapsById.Clear();
             SchematicsById.Clear();
+            DestroyingSchematics.Clear();
             AnimatorControllerCache.Clear();
             BundleControllerCache.Clear();
             SchematicLODZones.Clear();
@@ -202,17 +215,154 @@ namespace ThaumielMapEditor.API.Helpers
             if (data == null)
                 return false;
 
+            if (!DestroyingSchematics.TryAdd(data, 0))
+                return false;
+
             SchematicDestroyingEventArgs destroying = new(data);
             SchematicHandler.OnSchematicDestroying(destroying);
             if (!destroying.IsAllowed)
+            {
+                DestroyingSchematics.TryRemove(data, out _);
                 return false;
+            }
 
             SchematicsById.Remove(data.Id);
-            data.DestroyInternal();
-
-            SchematicDestroyed?.Invoke(data);
-            SchematicHandler.OnSchematicDestroyed(new(data));
+            _ = DestroySchematicBatchedAsync(data);
             return true;
+        }
+
+        private static async Task DestroySchematicBatchedAsync(SchematicData schematicData)
+        {
+            try
+            {
+                await Task.Run(async () =>
+                {
+                    while (schematicData.SpawnedClientObjects.Count > 0 || schematicData.SpawnedServerObjects.Count > 0)
+                    {
+                        TaskCompletionSource<bool> batchTcs = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+                        try
+                        {
+                            MainThreadDispatcher.Dispatch(() =>
+                            {
+                                try
+                                {
+                                    int remaining = ObjectBatchSize;
+                                    List<ClientObject> clientBatch = [];
+                                    List<ServerObject> serverBatch = [];
+
+                                    for (int i = 0; i < remaining && i < schematicData.SpawnedClientObjects.Count; i++)
+                                        clientBatch.Add(schematicData.SpawnedClientObjects[schematicData.SpawnedClientObjects.Count - 1 - i]);
+
+                                    remaining -= clientBatch.Count;
+
+                                    for (int i = 0; i < remaining && i < schematicData.SpawnedServerObjects.Count; i++)
+                                        serverBatch.Add(schematicData.SpawnedServerObjects[schematicData.SpawnedServerObjects.Count - 1 - i]);
+
+                                    foreach (ClientObject client in clientBatch)
+                                    {
+                                        if (!schematicData.SpawnedClientObjects.Contains(client))
+                                            continue;
+
+                                        try
+                                        {
+                                            schematicData.DestroyClientObjectInternal(client);
+                                        }
+                                        catch (Exception ex)
+                                        {
+                                            LogManager.Error($"Exception destroying client object {client?.ObjectId} in '{schematicData.FileName}': {ex}");
+                                        }
+                                        finally
+                                        {
+                                            schematicData.SpawnedClientObjects.Remove(client);
+                                        }
+                                    }
+
+                                    foreach (ServerObject server in serverBatch)
+                                    {
+                                        if (!schematicData.SpawnedServerObjects.Contains(server))
+                                            continue;
+
+                                        try
+                                        {
+                                            schematicData.DestroyServerObjectInternal(server);
+                                        }
+                                        catch (Exception ex)
+                                        {
+                                            LogManager.Error($"Exception destroying server object {server?.ObjectId} in '{schematicData.FileName}': {ex}");
+                                        }
+                                        finally
+                                        {
+                                            schematicData.SpawnedServerObjects.Remove(server);
+                                        }
+                                    }
+                                }
+                                catch (Exception ex)
+                                {
+                                    LogManager.Error($"Exception during object destroying batch: {ex}");
+                                }
+                                finally
+                                {
+                                    batchTcs.TrySetResult(true);
+                                }
+                            });
+                        }
+                        catch (Exception ex)
+                        {
+                            LogManager.Error($"Failed to dispatch destroy batch for '{schematicData.FileName}': {ex.Message}");
+                            batchTcs.TrySetResult(true);
+                        }
+
+                        await Task.WhenAny(batchTcs.Task, Task.Delay(30000));
+
+                        if (!batchTcs.Task.IsCompleted)
+                        {
+                            LogManager.Error($"Timed out waiting for destroy batch for '{schematicData.FileName}'.");
+                            break;
+                        }
+                    }
+
+                    TaskCompletionSource<bool> completionTcs = new(TaskCreationOptions.RunContinuationsAsynchronously);
+                    try
+                    {
+                        MainThreadDispatcher.Dispatch(() =>
+                        {
+                            try
+                            {
+                                schematicData.DestroyInternal();
+                                SchematicDestroyed?.Invoke(schematicData);
+                                SchematicHandler.OnSchematicDestroyed(new(schematicData));
+                            }
+                            catch (Exception ex)
+                            {
+                                LogManager.Error($"Exception completing schematic destroy: {ex}");
+                            }
+                            finally
+                            {
+                                completionTcs.TrySetResult(true);
+                            }
+                        });
+                    }
+                    catch (Exception ex)
+                    {
+                        LogManager.Error($"Failed to dispatch destroy completion for '{schematicData.FileName}': {ex.Message}");
+                        completionTcs.TrySetResult(true);
+                    }
+
+                    await Task.WhenAny(completionTcs.Task, Task.Delay(30000));
+
+                    if (!completionTcs.Task.IsCompleted)
+                        LogManager.Error($"Timed out waiting for destroy completion for '{schematicData.FileName}'.");
+                });
+            }
+            catch (Exception ex)
+            {
+                LogManager.Error($"Exception while destroying schematic '{schematicData.FileName}' in background: {ex}");
+            }
+            finally
+            {
+                DestroyingSchematics.TryRemove(schematicData, out _);
+            }
         }
 
         private static bool IsYamlFile(string path)
@@ -415,12 +565,12 @@ namespace ThaumielMapEditor.API.Helpers
         /// <param name="id">The id to get</param>
         /// <param name="schematic">The <see cref="SchematicData"/> if found</param>
         /// <returns><see langword="true"/> if found else returns <see langword="false"/> if not</returns>
-        public static bool TryGetSchematicById(uint id, out SchematicData schematic)
+        public static bool TryGetSchematicById(uint id, [NotNullWhen(true)] out SchematicData? schematic)
         {
             SchematicData? data = GetSchematicById(id);
             if (data == null)
             {
-                schematic = null!;
+                schematic = null;
                 return false;
             }
 
@@ -573,7 +723,7 @@ namespace ThaumielMapEditor.API.Helpers
                     while (spawnQueue.Count > 0)
                     {
                         List<(int id, uint parentNetId)> currentBatch = [];
-                        while (spawnQueue.Count > 0 && currentBatch.Count < 50)
+                        while (spawnQueue.Count > 0 && currentBatch.Count < ObjectBatchSize)
                         {
                             (int currentId, uint parentNetId) = spawnQueue.Dequeue();
                             if (visited.Add(currentId))

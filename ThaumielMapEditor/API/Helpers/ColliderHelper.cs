@@ -485,13 +485,13 @@ namespace ThaumielMapEditor.API.Helpers
             collider.transform.localScale = new Vector3(Math.Abs(primitive.Scale.x), Math.Abs(primitive.Scale.y), Math.Abs(primitive.Scale.z));
 
             MeshCollider mesh = collider.AddComponent<MeshCollider>();
-            if (!ToyByMesh.TryGetValue(primitive.PrimitiveType, out Mesh? toyMesh))
+            if (!ToyByMesh.TryGetValue(primitive.PrimitiveToyType, out Mesh? toyMesh))
             {
-                PrimitiveToyMeshPair? pair = FastResourcesDatabase.GetFirst<PrimitiveToyMeshPair>(p => p.Type == primitive.PrimitiveType);
+                PrimitiveToyMeshPair? pair = FastResourcesDatabase.GetFirst<PrimitiveToyMeshPair>(p => p.Type == primitive.PrimitiveToyType);
                 
                 toyMesh = pair?.Mesh;
                 if (toyMesh != null)
-                    ToyByMesh[primitive.PrimitiveType] = toyMesh;
+                    ToyByMesh[primitive.PrimitiveToyType] = toyMesh;
             }
 
             if (toyMesh != null)

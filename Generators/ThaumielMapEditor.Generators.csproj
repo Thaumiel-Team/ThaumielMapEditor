@@ -4,8 +4,8 @@
     <TargetFramework>netstandard2.0</TargetFramework>
 	  <LangVersion>14</LangVersion>
     <OutputType>Library</OutputType>
-    <RootNamespace>Generators</RootNamespace>
-    <AssemblyName>Generators</AssemblyName>
+    <RootNamespace>ThaumielMapEditor.Generators</RootNamespace>
+    <AssemblyName>ThaumielMapEditor.Generators</AssemblyName>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
 	  <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
     <NoWarn>RS2008;RS1035</NoWarn>

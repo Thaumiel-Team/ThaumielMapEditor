@@ -10,6 +10,7 @@ using AdminToys;
 using LabApi.Features.Wrappers;
 using Mirror;
 using ThaumielMapEditor.API.Attributes;
+using ThaumielMapEditor.API.Binary.Attributes;
 using ThaumielMapEditor.API.Components;
 using ThaumielMapEditor.API.Data;
 using ThaumielMapEditor.API.Enums;
@@ -111,8 +112,20 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the primitive shape.
             /// </summary>
+            [Obsolete("Use PrimitiveToyType instead.")]
+            public PrimitiveType PrimitiveType
+            {
+                get => (PrimitiveType)PrimitiveToyType;
+                set => PrimitiveToyType = (PrimitiveToyType)value;
+            }
+
+            /// <summary>
+            /// Gets or sets the primitive shape.
+            /// </summary>
+            [YamlMember(Alias = "PrimitiveType")]
+            [BinaryProperty(Name = "PrimitiveType")]
             [ToolGunSetting("Primitive Type", Key = "Type")]
-            public PrimitiveToyType PrimitiveType
+            public PrimitiveToyType PrimitiveToyType
             {
                 get => definition.PrimitiveType;
                 set
@@ -154,7 +167,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             {
                 if (Enum.TryParse(primitiveType, out PrimitiveToyType value))
                 {
-                    PrimitiveType = value;
+                    PrimitiveToyType = value;
                 }
                 else
                     LogManager.Warn($"Failed to parse PrimitiveToyType from '{primitiveType}'.");
@@ -191,7 +204,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 Base = primitive;
                 Object = primitive.gameObject;
                 primitive.PrimitiveFlags = PrimitiveFlags;
-                primitive.PrimitiveType = PrimitiveType;
+                primitive.PrimitiveType = PrimitiveToyType;
                 primitive.MaterialColor = Color;
                 primitive.gameObject.transform.position = ApplyTransform ? Position : Vector3.zero;
                 primitive.gameObject.transform.rotation = ApplyTransform ? Rotation : Quaternion.identity;
@@ -215,7 +228,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 Base = primitive;
                 Object = primitive.gameObject;
                 primitive.PrimitiveFlags = PrimitiveFlags;
-                primitive.PrimitiveType = PrimitiveType;
+                primitive.PrimitiveType = PrimitiveToyType;
                 primitive.MaterialColor = Color;
                 primitive.gameObject.transform.position = Position;
                 primitive.gameObject.transform.rotation = Rotation;
@@ -267,7 +280,19 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             /// <summary>
             /// Gets or sets the primitive shape.
             /// </summary>
-            public PrimitiveToyType PrimitiveType
+            [Obsolete("Use PrimitiveToyType instead.")]
+            public PrimitiveType PrimitiveType
+            {
+                get => (PrimitiveType)PrimitiveToyType;
+                set => PrimitiveToyType = (PrimitiveToyType)value;
+            }
+
+            /// <summary>
+            /// Gets or sets the primitive shape.
+            /// </summary>
+            [YamlMember(Alias = "PrimitiveType")]
+            [BinaryProperty(Name = "PrimitiveType")]
+            public PrimitiveToyType PrimitiveToyType
             {
                 get => definition.PrimitiveType;
                 set
@@ -313,7 +338,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             {
                 if (Enum.TryParse(primitiveType, out PrimitiveToyType value))
                 {
-                    PrimitiveType = value;
+                    PrimitiveToyType = value;
                 }
                 else
                     LogManager.Warn($"Failed to parse PrimitiveToyType from '{primitiveType}'.");
@@ -347,7 +372,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
 
                 foreach (LODZone zone in zones)
                 {
-                    if (zone == null || zone.Collider == null || !zone.PrimitivestoUnload.Contains(PrimitiveType))
+                    if (zone == null || zone.Collider == null || !zone.PrimitivestoUnload.Contains(PrimitiveToyType))
                         continue;
 
                     if (zone.Collider.bounds.Contains(player.Position))
@@ -365,7 +390,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             protected override void WriteSyncVars(NetworkWriter payloadWriter)
             {
                 base.WriteSyncVars(payloadWriter);
-                payloadWriter.WriteInt((int)PrimitiveType);
+                payloadWriter.WriteInt((int)PrimitiveToyType);
                 payloadWriter.WriteColor(Color);
                 payloadWriter.WriteByte((byte)PrimitiveFlags);
             }
@@ -390,7 +415,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             protected override void WriteDerivedSyncVars(NetworkWriter writer, SyncFlags flags)
             {
                 if (flags.HasFlagFast(SyncFlags.PrimitiveType))
-                    writer.WriteInt((int)PrimitiveType);
+                    writer.WriteInt((int)PrimitiveToyType);
 
                 if (flags.HasFlagFast(SyncFlags.Color))
                     writer.WriteColor(Color);

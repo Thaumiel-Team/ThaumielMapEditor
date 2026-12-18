@@ -7,6 +7,7 @@
 
 using YamlDotNet.Serialization;
 using ThaumielMapEditor.API.Helpers;
+using System.Diagnostics.CodeAnalysis;
 
 namespace ThaumielMapEditor.API.Data
 {
@@ -42,7 +43,7 @@ namespace ThaumielMapEditor.API.Data
         /// </summary>
         /// <param name="schematic">The spawned schematic, or <see langword="null"/>.</param>
         /// <returns><see langword="true"/> if the schematic was found.</returns>
-        public bool TryGetSchematic(out SchematicData? schematic)
+        public bool TryGetSchematic([NotNullWhen(true)] out SchematicData? schematic)
         {
             schematic = GetSchematic();
             return schematic != null;

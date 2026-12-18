@@ -54,7 +54,7 @@ namespace ThaumielMapEditor.API.Components
 
             foreach (Primitive.Client prim in Schematic.GetClientObject<Primitive.Client>())
             {
-                if (!PrimitivestoUnload.Contains(prim.PrimitiveType))
+                if (!PrimitivestoUnload.Contains(prim.PrimitiveToyType))
                     continue;
 
                 prim.SpawnForPlayer(player);
@@ -71,7 +71,7 @@ namespace ThaumielMapEditor.API.Components
 
             foreach (Primitive.Client prim in Schematic.GetClientObject<Primitive.Client>())
             {
-                if (!PrimitivestoUnload.Contains(prim.PrimitiveType))
+                if (!PrimitivestoUnload.Contains(prim.PrimitiveToyType))
                     continue;
 
                 prim.DestroyForPlayer(player);

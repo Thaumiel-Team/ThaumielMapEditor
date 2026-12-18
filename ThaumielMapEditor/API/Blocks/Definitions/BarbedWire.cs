@@ -6,6 +6,7 @@
 // -----------------------------------------------------------------------
 
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using Hazards;
 using LabApi.Features.Wrappers;
 using Mirror;
@@ -25,7 +26,7 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
     {
         public static HashSet<Server> Instances { get; internal set; } = [];
 
-        public static bool TryGetInstance(BarbedWireHazard bse, out Server? inst)
+        public static bool TryGetInstance(BarbedWireHazard bse, [NotNullWhen(true)] out Server? inst)
         {
             inst = GetInstance(bse);
             return inst != null;

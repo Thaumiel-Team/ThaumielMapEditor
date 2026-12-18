@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using MEC;
 using System.Linq;
+using System.Diagnostics.CodeAnalysis;
 
 namespace ThaumielMapEditor.API.Helpers
 {

@@ -81,7 +81,7 @@ namespace ThaumielMapEditor.API.Helpers.BlockParser
                 "Position" => client?.Position ?? server!.Position,
                 "Base" => server?.Base!,
                 "Color" => ToHex(client?.Color ?? server!.Color),
-                "PrimitiveType" => client?.PrimitiveType ?? server!.PrimitiveType,
+                "PrimitiveType" => client?.PrimitiveToyType ?? server!.PrimitiveToyType,
                 "PrimitiveFlags" => client?.PrimitiveFlags ?? server!.PrimitiveFlags,
                 "NetId" => client?.NetId ?? server!.NetId,
                 "IsStatic" => client?.IsStatic ?? server!.IsStatic,

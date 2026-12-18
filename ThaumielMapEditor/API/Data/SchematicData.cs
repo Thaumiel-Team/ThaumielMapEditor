@@ -20,6 +20,7 @@ using UnityEngine;
 using ThaumielMapEditor.API.Enums;
 using ThaumielMapEditor.API.Serialization;
 using Mirror;
+using System.Diagnostics.CodeAnalysis;
 
 namespace ThaumielMapEditor.API.Data
 {
@@ -416,7 +417,7 @@ namespace ThaumielMapEditor.API.Data
         /// <param name="name">The object name to find.</param>
         /// <param name="obj">The found object, or <see langword="null"/>.</param>
         /// <returns><see langword="true"/> if the object was found.</returns>
-        public bool TryGetObjectByName(string name, out ObjectBase? obj)
+        public bool TryGetObjectByName(string name, [NotNullWhen(true)] out ObjectBase? obj)
         {
             obj = GetObjectByName(name);
             return obj != null;
@@ -429,7 +430,7 @@ namespace ThaumielMapEditor.API.Data
         /// <param name="name">The object name to find.</param>
         /// <param name="obj">The found object, or <see langword="null"/>.</param>
         /// <returns><see langword="true"/> if the object was found.</returns>
-        public bool TryGetObjectByName<T>(string name, out T? obj) where T : ObjectBase
+        public bool TryGetObjectByName<T>(string name, [NotNullWhen(true)] out T? obj) where T : ObjectBase
         {
             obj = GetObjectByName<T>(name);
             return obj != null;
@@ -492,7 +493,7 @@ namespace ThaumielMapEditor.API.Data
         /// <param name="objectId">The object id to find.</param>
         /// <param name="obj">The found object, or <see langword="null"/>.</param>
         /// <returns><see langword="true"/> if the object was found.</returns>
-        public bool TryGetObject(int objectId, out ObjectBase? obj)
+        public bool TryGetObject(int objectId, [NotNullWhen(true)] out ObjectBase? obj)
         {
             obj = GetObject(objectId);
             return obj != null;
@@ -579,7 +580,7 @@ namespace ThaumielMapEditor.API.Data
         /// <param name="objectId">The object id to find.</param>
         /// <param name="obj">The found object, or <see langword="null"/>.</param>
         /// <returns><see langword="true"/> if the object was found.</returns>
-        public bool TryGetObject<T>(int objectId, out T? obj) where T : ObjectBase
+        public bool TryGetObject<T>(int objectId, [NotNullWhen(true)] out T? obj) where T : ObjectBase
         {
             obj = GetObject<T>(objectId);
             return obj != null;
@@ -1195,14 +1196,14 @@ namespace ThaumielMapEditor.API.Data
             }
         }
 
-        private void DestroyClientObjectInternal(ClientObject clientObject)
+        internal void DestroyClientObjectInternal(ClientObject clientObject)
         {
             ColliderHelper.DestroyClientObjectColliders(clientObject, this);
             clientObject.DestroyForAllPlayers();
             SpawnedClientObjects.Remove(clientObject);
         }
 
-        private void DestroyServerObjectInternal(ServerObject serverObject)
+        internal void DestroyServerObjectInternal(ServerObject serverObject)
         {
             try
             {

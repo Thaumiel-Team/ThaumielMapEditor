@@ -1,5 +1,5 @@
 <Solution>
-  <Project Path="Generators/Generators.csproj" />
+  <Project Path="Generators/ThaumielMapEditor.Generators.csproj" />
   <Project Path="ThaumielMapEditor.ToolGun/ThaumielMapEditor.ToolGun.csproj" />
   <Project Path="ThaumielMapEditor/ThaumielMapEditor.csproj" />
 </Solution>

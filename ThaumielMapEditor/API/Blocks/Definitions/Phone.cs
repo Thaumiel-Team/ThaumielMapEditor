@@ -5,15 +5,17 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System.Collections.Generic;
+using LabApi.Features.Wrappers;
 using Mirror;
 using PlayerRoles.Voice.LandlinePhones;
+using System.Collections.Generic;
 using ThaumielMapEditor.API.Attributes;
 using ThaumielMapEditor.API.Data;
 using ThaumielMapEditor.API.Enums;
 using ThaumielMapEditor.API.Helpers;
 using ThaumielMapEditor.API.Serialization;
 using YamlDotNet.Serialization;
+using static PlayerRoles.Voice.LandlinePhones.LandlineCallManager;
 using static PlayerRoles.Voice.LandlinePhones.LandlinePhone;
 
 namespace ThaumielMapEditor.API.Blocks.Definitions
@@ -64,6 +66,37 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
             {
                 get => Base?.PhoneName ?? string.Empty;
                 set => Base?.PhoneName = value;
+            }
+
+            /// <summary>
+            /// Gets the player currently using the phone.
+            /// </summary>
+            /// <remarks>Can return null if <see cref="Base"/> is null or a player wasn't found.</remarks>
+            public Player? CurrentUser => Player.Get(LandlineCallManager.ServerGetPhoneUsers(Base));
+
+            /// <summary>
+            /// Gets all the players currently in a call.
+            /// </summary>
+            public List<Player> PlayersInCall
+            {
+                get
+                {
+                    List<Player> players = [];
+
+                    foreach (PhoneUser user in LandlineCallManager.ServerPhoneUsers)
+                    {
+                        Player? player = Player.Get(user.Player);
+                        if (player == null)
+                        {
+                            LogManager.Warn($"Could not resolve a Player for phone user {user.Player}.");
+                            continue;
+                        }
+
+                        players.Add(player);
+                    }
+
+                    return players;
+                }
             }
 
             /// <summary>

@@ -20,7 +20,7 @@
     <PackageReference Include="SecretAPI" Version="4.0.0-beta.1" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Generators\Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\Generators\ThaumielMapEditor.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
 	  
     <!--Dependencies-->
     <Reference Include="LabApiExtensions" Publicize="true" HintPath="../ThaumielMapEditor/deps/LabApiExtensions.dll" />

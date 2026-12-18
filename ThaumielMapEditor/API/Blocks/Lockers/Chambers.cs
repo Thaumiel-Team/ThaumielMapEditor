@@ -38,5 +38,7 @@ namespace ThaumielMapEditor.API.Blocks.Lockers
         WallCabinetMainChamber = 0,
         WallCabinetLowerShelf = 1,
         WallCabinetUpperShelf = 2,
+        PersonnelLockerCabinet = 0,
+        PersonnelLockerDrawer = 1
     }
 }

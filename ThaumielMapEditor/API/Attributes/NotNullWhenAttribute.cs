@@ -5,18 +5,11 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System;
-
-namespace ThaumielMapEditor.API.Attributes
+namespace System.Diagnostics.CodeAnalysis
 {
     [AttributeUsage(AttributeTargets.Parameter, Inherited = false)]
-    public sealed class NotNullWhenAttribute : Attribute
+    internal sealed class NotNullWhenAttribute(bool returnValue) : Attribute
     {
-        public bool ReturnValue { get; }
-        
-        public NotNullWhenAttribute(bool returnValue)
-        {
-            ReturnValue = returnValue;
-        }
+        public bool ReturnValue { get; } = returnValue;
     }
 }

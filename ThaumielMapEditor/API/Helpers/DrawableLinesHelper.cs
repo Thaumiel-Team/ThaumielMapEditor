@@ -434,7 +434,7 @@ namespace ThaumielMapEditor.API.Helpers
 
             ColliderType type = obj switch
             {
-                Primitive.Server prim => prim.PrimitiveType switch
+                Primitive.Server prim => prim.PrimitiveToyType switch
                 {
                     PrimitiveToyType.Sphere => ColliderType.Sphere,
                     PrimitiveToyType.Capsule or PrimitiveToyType.Cylinder => ColliderType.Capsule,
@@ -611,11 +611,11 @@ namespace ThaumielMapEditor.API.Helpers
                     player.SendBoundsToPlayer(new Bounds(cullingPosition, ClampSize(culling.BoundsSize)), duration, color);
                     break;
 
-                case Primitive.Client prim when prim.PrimitiveType == PrimitiveToyType.Sphere && Mathf.Max(scale.x, Mathf.Max(scale.y, scale.z)) > 0f:
+                case Primitive.Client prim when prim.PrimitiveToyType == PrimitiveToyType.Sphere && Mathf.Max(scale.x, Mathf.Max(scale.y, scale.z)) > 0f:
                     player.SendSphereToPlayer(position, ClampRadius(Mathf.Max(scale.x, Mathf.Max(scale.y, scale.z)) * 0.5f), duration, color);
                     break;
 
-                case Primitive.Client prim when prim.PrimitiveType is PrimitiveToyType.Capsule or PrimitiveToyType.Cylinder:
+                case Primitive.Client prim when prim.PrimitiveToyType is PrimitiveToyType.Capsule or PrimitiveToyType.Cylinder:
                     DrawCapsuleApproximate(player, position, scale, duration, color);
                     break;
 

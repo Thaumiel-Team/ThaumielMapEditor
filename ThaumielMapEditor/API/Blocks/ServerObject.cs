@@ -11,6 +11,7 @@ using MapGeneration.Distributors;
 using Mirror;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using ThaumielMapEditor.API.Components.Tools;
 using ThaumielMapEditor.API.Data;
 using ThaumielMapEditor.API.Enums;
@@ -247,7 +248,7 @@ namespace ThaumielMapEditor.API.Blocks
         /// <typeparam name="T">The tool type to find.</typeparam>
         /// <param name="tool">The found tool, or <see langword="null"/>.</param>
         /// <returns><see langword="true"/> if the tool was found.</returns>
-        public bool TryGetTool<T>(out T? tool) where T : ToolBase
+        public bool TryGetTool<T>([NotNullWhen(true)] out T? tool) where T : ToolBase
         {
             if (GetTool<T>() is T typed)
             {

@@ -249,6 +249,11 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
                 }
             }
 
+            [BlockyBlock(
+                "generator_last_activator",
+                UnityTooltip = "The player that last activated the generator.",
+                UnityExplanation = "The player that last activated the generator.")
+            ]
             public Player? LastActivator
             {
                 get
@@ -258,6 +263,24 @@ namespace ThaumielMapEditor.API.Blocks.Definitions
 
                     return Player.Get(Base.LastActivator.Hub);
                 }
+            }
+
+            /// <summary>
+            /// Whether or not the <see cref="Player"/> can use the switch on this generator.
+            /// </summary>
+            /// <param name="player">The player to check</param>
+            /// <returns><see langword="true"/> if the <paramref name="player"/> can use this generator's switch otherwise false.</returns>
+            [BlockyBlock(
+                "generator_can_use",
+                UnityTooltip = "Whether or not the player can use this generators switch.",
+                UnityExplanation = "Whether or not the player can use this generators switch.")
+            ]
+            public bool CanUse(Player player)
+            {
+                if (Base == null)
+                    return false;
+
+                return Base.CanSwitch(player.ReferenceHub);
             }
 
             /// <summary>

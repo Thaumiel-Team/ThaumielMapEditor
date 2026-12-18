@@ -6,6 +6,7 @@
 // -----------------------------------------------------------------------
 
 using DisplayKit.Elements;
+using DisplayKit.Enums;
 using LabApi.Features.Extensions.DisplayKit;
 using LabApi.Features.Wrappers;
 using ThaumielMapEditor.API.Blocks;
@@ -29,23 +30,47 @@ namespace ThaumielMapEditor.ToolGun.Utilities
         public ToolGunSettings Settings { get; set; }
         private DisplayElement RoomRow { get; set; }
         private DisplayText RoomValue { get; set; }
-        private DisplayElement SelectionRow { get; set; }
-        private DisplayText SelectionType { get; set; }
-        private DisplayText SelectionName { get; set; }
         private DisplayElement PositionRow { get; set; }
         private DisplayText PositionValue { get; set; }
-        private DisplayElement SpawnRow { get; set; }
+        private DisplayElement SelectionBadge { get; set; }
+        private DisplayText SelectionBadgeText { get; set; }
+        private DisplayText SelectionType { get; set; }
+        private DisplayText SelectionName { get; set; }
+        private DisplayElement SpawnVariantRow { get; set; }
         private DisplayText SpawnType { get; set; }
         private DisplayText SpawnVariant { get; set; }
 #pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
 
-        private const float FontSize = 22f;
+        private const float FontSize = 18f;
+        private const float LabelFontSize = 12f;
+        private const float SectionFontSize = 11f;
+        private const float HeaderFontSize = 20f;
+        private const float BadgeFontSize = 11f;
+        private const float LabelWidth = 84f;
         private const int MaxNameLength = 64;
         private const float CanvasLeftPercent = 2f;
         private const float CanvasTopPercent = 10f;
 
+        private static readonly Color PanelColor = new(0.055f, 0.065f, 0.085f, 0.88f);
+        private static readonly Color PanelBorderColor = new(0.32f, 0.36f, 0.44f, 0.65f);
+        private static readonly Color AccentColor = new(1f, 0.79f, 0.24f, 1f);
+        private static readonly Color LabelColor = new(0.61f, 0.67f, 0.77f, 1f);
+        private static readonly Color ValueColor = new(0.95f, 0.97f, 1f, 1f);
+        private static readonly Color SecondaryValueColor = new(0.78f, 0.83f, 0.91f, 1f);
+        private static readonly Color MutedValueColor = new(0.53f, 0.58f, 0.67f, 1f);
+        private static readonly Color SectionTitleColor = new(0.86f, 0.90f, 0.96f, 0.95f);
+        private static readonly Color DividerColor = new(0.42f, 0.47f, 0.56f, 0.38f);
+        private static readonly Color ServerBadgeBackground = new(0.22f, 0.48f, 0.92f, 0.35f);
+        private static readonly Color ServerBadgeText = new(0.68f, 0.84f, 1f, 1f);
+        private static readonly Color ClientBadgeBackground = new(0.18f, 0.68f, 0.48f, 0.35f);
+        private static readonly Color ClientBadgeText = new(0.68f, 0.96f, 0.82f, 1f);
+        private static readonly Color NoneBadgeBackground = new(0.42f, 0.46f, 0.53f, 0.35f);
+        private static readonly Color NoneBadgeText = new(0.72f, 0.75f, 0.81f, 1f);
+
         private DisplayCanvas? Canvas { get; set; }
-        private bool SelectionIsNone { get; set; }
+        private SelectionKind? DisplayedSelectionKind { get; set; }
+        private bool? DisplayedHasRoom { get; set; }
+        private bool? DisplayedHasVariant { get; set; }
         private bool UpdateNeeded { get; set; } = true;
 
         private Vector3 PrevPos { get; set; }
@@ -54,6 +79,13 @@ namespace ThaumielMapEditor.ToolGun.Utilities
         private ObjectType PrevType { get; set; }
         private ServerObject? PrevSelectedServer { get; set; }
         private ClientObject? PrevSelectedClient { get; set; }
+
+        private enum SelectionKind
+        {
+            None,
+            Server,
+            Client,
+        }
 
         public void Init(Player player, ToolGun toolgun, ToolGunSettings settings)
         {
@@ -110,33 +142,143 @@ namespace ThaumielMapEditor.ToolGun.Utilities
 
             Canvas = DisplayCanvas.CreateFullscreen();
 
-            DisplayElement container = Canvas
+            DisplayElement panel = Canvas
                 .AddElement()
                 .PositionAbsolute()
                 .PlaceTopLeft(Length.Percent(CanvasTopPercent), Length.Percent(CanvasLeftPercent))
-                .FlexColumn();
+                .FlexColumn()
+                .WithWidth(Length.Percent(30f))
+                .WithMinWidth(360f)
+                .WithMaxWidth(560f)
+                .WithPadding(14f, 16f)
+                .WithBackground(PanelColor)
+                .WithBorder(1f, PanelBorderColor)
+                .WithBorderLeft(3f, AccentColor)
+                .WithBorderRadius(6f);
 
-            RoomRow = container.AddElement().FlexRow();
-            RoomRow.AddText("Room Local Pos - ", Color.white, FontSize);
-            RoomValue = RoomRow.AddText(string.Empty, Color.yellow, FontSize);
+            BuildHeader(panel);
 
-            SelectionRow = container.AddElement().FlexRow();
-            SelectionRow.AddText("Selected ", Color.white, FontSize);
-            SelectionType = SelectionRow.AddText(string.Empty, Color.yellow, FontSize);
-            SelectionName = SelectionRow.AddText(string.Empty, Color.yellow, FontSize);
+            AddSectionHeader(panel, "SELECTION", false);
 
-            PositionRow = container.AddElement().FlexRow();
-            PositionRow.AddText("Pos - ", Color.white, FontSize);
-            PositionValue = PositionRow.AddText(string.Empty, Color.yellow, FontSize);
+            DisplayElement targetRow = AddRow(panel, "TARGET");
+            DisplayElement targetValue = targetRow.AddElement()
+                .FlexRow()
+                .AlignItemsCenter()
+                .WithFlexGrow(1f)
+                .WithFlexShrink(1f)
+                .WithOverflow(Overflow.Hidden);
 
-            SpawnRow = container.AddElement().FlexRow();
-            SpawnRow.AddText("Spawning Type - ", Color.white, FontSize);
-            SpawnType = SpawnRow.AddText(string.Empty, Color.yellow, FontSize);
-            SpawnVariant = SpawnRow.AddText(string.Empty, Color.yellow, FontSize);
+            SelectionBadge = targetValue.AddElement()
+                .FlexRow()
+                .AlignItemsCenter()
+                .WithPadding(1f, 6f)
+                .WithBorderRadius(3f)
+                .WithMarginRight(6f)
+                .WithBackground(NoneBadgeBackground)
+                .WithFlexShrink(0f);
 
-            SelectionIsNone = false;
+            SelectionBadgeText = SelectionBadge.AddText("NONE", NoneBadgeText, BadgeFontSize, FontType.RobotoBold).WithLetterSpacing(0.5f);
+            SelectionType = targetValue.AddText(string.Empty, ValueColor, FontSize, FontType.RobotoMedium).WithFlexShrink(0f);
+            SelectionName = targetValue.AddText(string.Empty, AccentColor, FontSize, FontType.RobotoRegular)
+                .WithMarginLeft(5f)
+                .WithFlexShrink(1f)
+                .WithTextWrap(WhiteSpace.NoWrap)
+                .WithTextOverflow(TextOverflow.Ellipsis);
+
+            PositionRow = AddRow(panel, "POSITION");
+            PositionValue = AddRowValue(PositionRow, FontType.RobotoMonoRegular, ValueColor);
+
+            RoomRow = AddRow(panel, "ROOM");
+            RoomValue = AddRowValue(RoomRow, FontType.RobotoMonoRegular, SecondaryValueColor);
+
+            AddSectionHeader(panel, "SPAWNING", true);
+
+            DisplayElement spawnTypeRow = AddRow(panel, "TYPE");
+            SpawnType = AddRowValue(spawnTypeRow, FontType.RobotoMedium, AccentColor);
+
+            SpawnVariantRow = AddRow(panel, "VARIANT");
+            SpawnVariant = AddRowValue(SpawnVariantRow, FontType.RobotoMonoRegular, SecondaryValueColor);
+
+            DisplayedSelectionKind = null;
+            DisplayedHasRoom = null;
+            DisplayedHasVariant = null;
+            UpdateNeeded = true;
+
             RefreshCanvas();
             Canvas.Spawn(Player);
+        }
+
+        private static void BuildHeader(DisplayElement panel)
+        {
+            DisplayElement header = panel.AddElement()
+                .FlexRow()
+                .AlignItemsCenter()
+                .WithMarginBottom(7f);
+
+            header.AddElement()
+                .WithWidth(4f)
+                .WithHeight(18f)
+                .WithMarginRight(8f)
+                .WithBackground(AccentColor)
+                .WithBorderRadius(2f)
+                .WithFlexShrink(0f);
+
+            header.AddText("TOOLGUN", AccentColor, HeaderFontSize, FontType.RobotoBold)
+                .WithLetterSpacing(1.1f)
+                .WithFlexShrink(0f);
+
+            header.AddElement()
+                .WithFlexGrow(1f);
+
+            panel.AddElement()
+                .WithHeight(1f)
+                .WithBackground(DividerColor)
+                .WithMarginBottom(9f);
+        }
+
+        private static void AddSectionHeader(DisplayElement panel, string title, bool spaced)
+        {
+            DisplayElement row = panel.AddElement()
+                .FlexRow()
+                .AlignItemsCenter()
+                .WithMarginBottom(6f);
+
+            if (spaced)
+                row = row.WithMarginTop(8f);
+
+            row.AddText(title, SectionTitleColor, SectionFontSize, FontType.RobotoBold)
+                .WithLetterSpacing(1.2f)
+                .WithFlexShrink(0f);
+
+            row.AddElement()
+                .WithHeight(1f)
+                .WithMarginLeft(8f)
+                .WithBackground(DividerColor);
+        }
+
+        private static DisplayElement AddRow(DisplayElement parent, string label)
+        {
+            DisplayElement row = parent.AddElement()
+                .FlexRow()
+                .AlignItemsCenter()
+                .WithMarginBottom(4f);
+
+            row.AddText(label, LabelColor, LabelFontSize, FontType.RobotoMedium)
+                .WithWidth(LabelWidth)
+                .WithLetterSpacing(0.4f)
+                .WithFlexShrink(0f);
+
+            return row;
+        }
+
+        private static DisplayText AddRowValue(DisplayElement row, FontType font, Color color)
+        {
+            return row.AddText(string.Empty, color, FontSize, font)
+                .WithFlexGrow(1f)
+                .WithFlexShrink(1f)
+                .WithTextWrap(WhiteSpace.NoWrap)
+                .WithTextOverflow(TextOverflow.Ellipsis)
+                .WithOverflow(Overflow.Hidden);
         }
 
         private void DestroyCanvas()
@@ -161,26 +303,44 @@ namespace ThaumielMapEditor.ToolGun.Utilities
         private void RefreshRoom()
         {
             bool hasRoom = PrevRoom != null;
-            RoomRow.WithDisplayStyle(hasRoom);
+
+            if (DisplayedHasRoom != hasRoom)
+            {
+                DisplayedHasRoom = hasRoom;
+                RoomRow.WithDisplayStyle(hasRoom);
+            }
 
             if (hasRoom)
-                SetText(RoomValue, PrevRoom!.LocalPosition(PrevPos).ToString());
+                SetText(RoomValue, FormatVector(PrevRoom!.LocalPosition(PrevPos)));
         }
 
         private void RefreshSelection()
         {
+            SelectionKind kind;
+            string badge;
+            string type;
+            string name;
+
             if (Settings.SelectedServer is { } server)
             {
-                SetSelectionType($"[Server] {server.ObjectType}", none: false);
+                kind = SelectionKind.Server;
+                badge = "SERVER";
+                type = server.ObjectType.ToString();
+                name = string.IsNullOrEmpty(server.Name)
+                    ? $"net {server.NetId}"
+                    : ToolGunMenu.SanitizeDisplayText(server.Name, MaxNameLength);
 
-                string name = string.IsNullOrEmpty(server.Name) ? $"net {server.NetId}" : ToolGunMenu.SanitizeDisplayText(server.Name, MaxNameLength);
-                SetText(SelectionName, string.IsNullOrEmpty(name) ? string.Empty : $" {name}");
-                PositionRow.WithDisplayStyle(true);
+                if (string.IsNullOrEmpty(name))
+                    name = $"net {server.NetId}";
+
                 SetText(PositionValue, FormatPosition(server.Position));
             }
             else if (Settings.SelectedClient is { } client)
             {
-                string name = client switch
+                kind = SelectionKind.Client;
+                badge = "CLIENT";
+                type = client.ObjectType.ToString();
+                name = client switch
                 {
                     Primitive.Client prim when !string.IsNullOrEmpty(prim.Name) => ToolGunMenu.SanitizeDisplayText(prim.Name, MaxNameLength),
                     Capybara.Client capy when !string.IsNullOrEmpty(capy.Name) => ToolGunMenu.SanitizeDisplayText(capy.Name, MaxNameLength),
@@ -191,38 +351,70 @@ namespace ThaumielMapEditor.ToolGun.Utilities
                     _ => $"id {client.ObjectId}",
                 };
 
-                SetSelectionType($"[Client] {client.ObjectType}", none: false);
-
                 if (string.IsNullOrEmpty(name))
                     name = $"id {client.ObjectId}";
 
-                SetText(SelectionName, $" {name}");
-                PositionRow.WithDisplayStyle(true);
                 SetText(PositionValue, FormatPosition(client.Position));
             }
             else
             {
-                SetSelectionType("none", none: true);
-                SetText(SelectionName, string.Empty);
-                PositionRow.WithDisplayStyle(false);
+                kind = SelectionKind.None;
+                badge = "NONE";
+                type = "No target selected";
+                name = string.Empty;
+            }
+
+            ApplySelectionKind(kind);
+            SetText(SelectionBadgeText, badge);
+            SetText(SelectionType, type);
+            SetText(SelectionName, name);
+        }
+
+        private void ApplySelectionKind(SelectionKind kind)
+        {
+            if (DisplayedSelectionKind == kind)
+                return;
+
+            DisplayedSelectionKind = kind;
+            PositionRow.WithDisplayStyle(kind != SelectionKind.None);
+
+            switch (kind)
+            {
+                case SelectionKind.Server:
+                    SelectionBadge.WithBackground(ServerBadgeBackground);
+                    SelectionBadgeText.WithTextColor(ServerBadgeText);
+                    SelectionType.WithTextColor(ValueColor);
+                    break;
+
+                case SelectionKind.Client:
+                    SelectionBadge.WithBackground(ClientBadgeBackground);
+                    SelectionBadgeText.WithTextColor(ClientBadgeText);
+                    SelectionType.WithTextColor(ValueColor);
+                    break;
+
+                default:
+                    SelectionBadge.WithBackground(NoneBadgeBackground);
+                    SelectionBadgeText.WithTextColor(NoneBadgeText);
+                    SelectionType.WithTextColor(MutedValueColor);
+                    break;
             }
         }
 
         private void RefreshSpawnType()
         {
             SetText(SpawnType, Settings.SelectedObjectType.ToString());
-            SetText(SpawnVariant, Settings.SpawnVariantLabel());
-        }
 
-        private void SetSelectionType(string value, bool none)
-        {
-            SetText(SelectionType, value);
+            string variant = Settings.SpawnVariantLabel().Trim(' ', '(', ')');
+            bool hasVariant = !string.IsNullOrEmpty(variant);
 
-            if (SelectionIsNone == none)
-                return;
+            if (DisplayedHasVariant != hasVariant)
+            {
+                DisplayedHasVariant = hasVariant;
+                SpawnVariantRow.WithDisplayStyle(hasVariant);
+            }
 
-            SelectionIsNone = none;
-            SelectionType.Text.Color(none ? Color.grey : Color.yellow);
+            if (hasVariant)
+                SetText(SpawnVariant, variant);
         }
 
         private string FormatPosition(Vector3 position)
@@ -238,8 +430,11 @@ namespace ThaumielMapEditor.ToolGun.Utilities
                 distance = float.NaN;
             }
 
-            return $"{FormatFloat(position.x)}, {FormatFloat(position.y)}, {FormatFloat(position.z)} ({FormatFloat(distance)}m)";
+            return $"{FormatVector(position)}  \u00B7  {FormatFloat(distance)} m";
         }
+
+        private static string FormatVector(Vector3 value) =>
+            $"{FormatFloat(value.x)}, {FormatFloat(value.y)}, {FormatFloat(value.z)}";
 
         private static void SetText(DisplayText text, string value)
         {

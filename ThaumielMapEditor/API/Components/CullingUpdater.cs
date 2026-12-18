@@ -154,7 +154,7 @@ namespace ThaumielMapEditor.API.Components
             HashSet<PrimitiveToyType> unload = zone.PrimitivestoUnload.ToHashSet();
             foreach (Primitive.Client primitive in schematic.GetClientObject<Primitive.Client>())
             {
-                if (unload.Contains(primitive.PrimitiveType))
+                if (unload.Contains(primitive.PrimitiveToyType))
                     result.Add(primitive);
             }
         }
